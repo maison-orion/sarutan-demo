@@ -8,7 +8,7 @@
     --ease: cubic-bezier(.2, .7, .2, 1);
     --pop: cubic-bezier(.2, 1.3, .3, 1);
   }
-  /* ダーク（既定）。TikTak は動画の上に白文字を載せるので、ライトモードでも常にこの配色 */
+  /* ダーク（既定）。TickTock は動画の上に白文字を載せるので、ライトモードでも常にこの配色 */
   :root, .view.tiktak {
     --bg: #050914; --bg-rgb: 5, 9, 20; --bg-2: #0b1433;
     --ink-rgb: 243, 246, 255; --card-rgb: 16, 28, 72; --accent-rgb: 90, 200, 255; --line-rgb: 130, 170, 255;
@@ -20,7 +20,6 @@
     --tabbar: rgba(6, 10, 24, .88); --surface-1: #152657; --surface-2: #0a1230; --surface-3: #070c22;
     --sheet-1: #13214d; --sheet-2: #0a1230; --glow: #0f1d4a; --on-ink: #0a1230;
     --scrim: rgba(2, 5, 14, .55); --shadow: rgba(0, 0, 0, .45); --mark: #f6b73c;
-    --sky-1: #081230; --sky-2: #1a2f72; --cloud: rgba(206, 220, 255, .9); --globe-1: #3a63d6; --globe-2: #142a72; --globe-3: #0a1230;
   }
   /* ライト（仕様書 10/1）。クリーム地に紺の文字 */
   :root[data-theme="light"] {
@@ -34,7 +33,6 @@
     --tabbar: rgba(255, 255, 255, .92); --surface-1: #ffffff; --surface-2: #f7f9ff; --surface-3: #e8eefb;
     --sheet-1: #ffffff; --sheet-2: #f3f6fd; --glow: #dce8ff; --on-ink: #ffffff;
     --scrim: rgba(20, 37, 74, .38); --shadow: rgba(40, 60, 110, .2); --mark: #e39a16;
-    --sky-1: #7fb9f2; --sky-2: #dff0ff; --cloud: rgba(255, 255, 255, .96); --globe-1: #5b9cf0; --globe-2: #2a62c8; --globe-3: #1b3f8f;
   }
   * { box-sizing: border-box; }
   html { background: var(--bg); }
@@ -117,27 +115,26 @@
   }
   @media (max-width: 900px) { .studio-note { display: none; } }
 
-  /* ---------- 起動の演出: 雲の上から、ことばの世界（Word Sphere）へ降りていく（参考: 支給動画の「上空から降りる」動き） ---------- */
-  .splash { position: absolute; inset: 0; z-index: 100; overflow: hidden; background: var(--sky-1); transition: opacity .45s ease, visibility .45s; --logo-ink: #14254a; }
+  /* ---------- 起動の演出（11/12 MTG）: アルファベットが集まって球体になり、その中へ入っていく ---------- */
+  .splash {
+    position: absolute; inset: 0; z-index: 100; overflow: hidden; background: rgb(var(--op-bg2)); transition: opacity .45s ease, visibility .45s;
+    --op-bg1: 17, 28, 70; --op-bg2: 3, 5, 13; --op-face: 238, 243, 255; --op-dark: 44, 58, 112; --op-core: 12, 20, 54; --op-glow: 90, 200, 255; --op-ink: 243, 246, 255;
+  }
+  :root[data-theme="light"] .splash { --op-bg1: 247, 247, 243; --op-bg2: 203, 206, 200; --op-face: 255, 255, 252; --op-dark: 138, 143, 140; --op-core: 168, 172, 168; --op-glow: 255, 255, 255; --op-ink: 20, 37, 74; }
   .splash.out { opacity: 0; visibility: hidden; }
-  .splash .sky { position: absolute; inset: 0; background: linear-gradient(180deg, var(--sky-1), var(--sky-2)); }
-  .splash .world { position: absolute; left: 50%; top: 50%; width: 132%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%) scale(.3); opacity: 0; background: radial-gradient(circle at 50% 42%, var(--globe-1), var(--globe-2) 58%, var(--globe-3)); box-shadow: 0 0 90px rgba(var(--accent-rgb), .5), inset 0 0 80px rgba(255, 255, 255, .12); }
-  .splash .world .grid { position: absolute; inset: 0; border-radius: 50%; background: repeating-radial-gradient(circle at 50% 50%, transparent 0 9%, rgba(255, 255, 255, .14) 9% 9.4%), repeating-conic-gradient(from 0deg, transparent 0 14.6deg, rgba(255, 255, 255, .12) 14.6deg 15deg); }
-  .splash .world span { position: absolute; transform: translate(-50%, -50%); padding: 3px 10px; border: 1px solid rgba(255, 255, 255, .4); border-radius: 999px; background: rgba(255, 255, 255, .16); color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
-  .splash .clouds i { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 1.55; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, var(--cloud) 52%, transparent); filter: blur(5px); }
-  .splash .logo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--logo-ink); }
-  .splash .logo-mark { width: 92px; height: 92px; color: var(--mark); filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .25)); }
-  .splash .mark { font-size: 40px; font-weight: 800; letter-spacing: .06em; line-height: 1.1; }
-  .splash .tagline { font-size: 12px; font-weight: 600; letter-spacing: .28em; opacity: .75; }
-  .splash .skip { position: absolute; right: 18px; bottom: calc(var(--bottom-inset) + 22px); padding: 6px 10px; border: 0; background: none; color: var(--logo-ink); font-size: 12px; font-weight: 600; opacity: .7; }
-  /* 10/29: 全体で約1秒短く（3.5秒→2.5秒）。ロゴの待ちと降下を詰める */
-  .splash.go .logo, .splash.go .skip { animation: opLogo .45s .55s ease-in forwards; }
-  .splash.go .clouds i { animation: opPart 1.05s calc(.5s + var(--d)) cubic-bezier(.5, 0, .2, 1) forwards; }
-  .splash.go .world { animation: opWorld .85s .5s ease-out forwards, opDive .8s 1.35s cubic-bezier(.6, 0, .9, .5) forwards; }
-  @keyframes opLogo { to { opacity: 0; scale: 1.12; } }
-  @keyframes opPart { to { transform: translate(var(--dx), var(--dy)) scale(1.5); opacity: 0; } }
-  @keyframes opWorld { to { opacity: 1; transform: translate(-50%, -50%) scale(.62); } }
-  @keyframes opDive { from { opacity: 1; transform: translate(-50%, -50%) scale(.62); } to { opacity: 0; transform: translate(-50%, -50%) scale(4.6); } }
+  .splash .op-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .splash .op-copy { position: absolute; left: 0; right: 0; top: 69%; display: flex; flex-direction: column; align-items: center; gap: 12px; color: rgb(var(--op-ink)); opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .7s var(--ease); pointer-events: none; }
+  .splash.copy .op-copy { opacity: 1; transform: none; }
+  .splash.dive .op-copy { opacity: 0; transform: scale(1.3); transition: opacity .28s ease-in, transform .5s ease-in; }
+  .splash .op-name { display: flex; align-items: center; gap: 8px; font-size: 30px; font-weight: 800; letter-spacing: .1em; line-height: 1; }
+  .splash .op-name svg { width: 26px; height: 26px; }
+  .splash .op-tag { font-size: 11.5px; font-weight: 800; letter-spacing: .34em; margin-right: -.34em; }
+  .splash .op-tag-ja { margin-top: -4px; font-size: 11px; font-weight: 500; letter-spacing: .22em; margin-right: -.22em; opacity: .6; }
+  .splash .skip { position: absolute; right: 18px; bottom: calc(var(--bottom-inset) + 22px); padding: 6px 10px; border: 0; background: none; color: rgb(var(--op-ink)); font-size: 12px; font-weight: 600; opacity: .6; }
+  .splash.dive .skip { opacity: 0; }
+  /* 球体の中へ入ったあと、アプリの画面が奥からふわっと現れる */
+  .screen.arrive .views, .screen.arrive .tabbar { animation: opArrive .7s var(--ease) both; }
+  @keyframes opArrive { from { opacity: 0; transform: scale(1.05); } }
 
   /* ---------- views + tab bar ---------- */
   .views { position: absolute; inset: 0; bottom: calc(var(--tab-h) + var(--bottom-inset)); }
@@ -202,7 +199,7 @@
     margin-left: min(-50%, -170px);
     border-radius: 24px;
     perspective: 1200px;
-    touch-action: none;
+    touch-action: pinch-zoom;   /* 1本指の操作は今まで通り。2本指の拡大だけブラウザに任せる */
     cursor: grab;
     user-select: none;
     -webkit-user-select: none;
@@ -214,6 +211,8 @@
   .tcard.g1 .face { opacity: .55; }
   .tcard.g2 .face { opacity: .3; }
   .tcard.g1 .big { opacity: .5; font-size: 34px; }
+  /* 裏返したとき、うしろのカードの単語が意味や例文の上に透けて見えていたのを消す（読みやすさ・11/12） */
+  .deck:has(#tcard.flipped) .tcard.g1 .big { opacity: 0; }
   .tcard.flying { transition: transform .45s ease-in, opacity .4s; }
   .tcard.settle { transition: transform .45s var(--pop); }
   .tcard-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s var(--ease); }
@@ -232,12 +231,14 @@
   .face.back { transform: rotateY(180deg); }
   .face .review { position: absolute; top: 16px; left: 16px; font-size: 11px; color: var(--warn); border: 1px solid rgba(255, 200, 87, .5); border-radius: 999px; padding: 2px 8px; }
   .face .big { font-size: 40px; font-weight: 800; letter-spacing: -.02em; text-transform: uppercase; line-height: 1; text-shadow: 0 0 30px rgba(var(--accent-rgb), .35); margin: 0; }
-  .face .ipa-s { margin-top: 10px; color: var(--ink-2); font-size: 15px; }
+  .face .ipa-s { margin-top: 10px; color: var(--ink-2); font-size: calc(15px * var(--fz, 1)); }
+  .face .kana-s { margin: -6px 0 10px; color: var(--ink-2); font-size: calc(13px * var(--fz, 1)); }
+  .face .kana-s:empty { display: none; }
   .face .flip-hint { position: absolute; bottom: 18px; color: var(--ink-3); font-size: 12px; }
-  .face .m { font-size: 18px; font-weight: 500; margin: 0; }
-  .face .ex { margin: 14px 0 0; font-size: 14px; }
+  .face .m { font-size: calc(18px * var(--fz, 1)); font-weight: 500; margin: 0; }
+  .face .ex { margin: 14px 0 0; font-size: calc(16px * var(--fz, 1)); }
   .face .ex em { font-style: normal; color: var(--cyan); }
-  .face .exja { margin: 4px 0 0; font-size: 12px; color: var(--ink-2); }
+  .face .exja { margin: 4px 0 0; font-size: calc(14px * var(--fz, 1)); color: var(--ink-2); }
   .face .more { margin-top: 18px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 12px; color: var(--cyan); }
   .speak-s { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-soft); background: rgba(var(--card-rgb), .5); display: grid; place-items: center; color: var(--cyan); }
   .speak-s svg { width: 16px; height: 16px; }
@@ -256,11 +257,11 @@
   .stamp.ok { top: 22px; left: 50%; transform: translateX(-50%); color: var(--ok); text-shadow: 0 0 14px rgba(70, 224, 162, .8); }
   .stamp.no { bottom: 22px; left: 50%; transform: translateX(-50%); color: var(--no); }
   .face .ipa-s { margin: 0 0 10px; }
-  .face .ex-f { margin: 18px 0 0; font-size: 14px; color: var(--ink-2); }
+  .face .ex-f { margin: 18px 0 0; font-size: calc(16px * var(--fz, 1)); color: var(--ink-2); }
   .face .ex-f em { font-style: normal; color: var(--cyan); }
   .t-syn { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
   .t-syn .k { width: 100%; font-size: 10.5px; letter-spacing: .08em; color: var(--c-syn); }
-  .t-syn span:not(.k) { font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(95, 211, 154, .45); }
+  .t-syn span:not(.k) { font-size: calc(12px * var(--fz, 1)); padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(95, 211, 154, .45); }
   /* 十字キー（カードの下・操作の目印） */
   .dpad { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; align-items: center; gap: 4px; width: max-content; margin: 2px auto 0; }
   .dpad span { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 82px; height: 32px; padding: 0 10px; border: 1.5px solid; border-radius: 10px; background: rgba(var(--card-rgb), .45); font-size: 12px; font-weight: 700; white-space: nowrap; }
@@ -338,8 +339,8 @@
   .wrow .th img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .wrow .th::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: rgba(5, 9, 20, .55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l9 6-9 6z' fill='white'/%3E%3C/svg%3E") center/10px no-repeat; }
   .wrow .rank { display: inline-block; min-width: 18px; font-size: 11px; color: var(--ink-3); margin-right: 4px; font-variant-numeric: tabular-nums; }
-  .wrow b { display: block; font-weight: 600; font-size: 16px; }
-  .wrow .m { display: block; font-size: 12px; color: var(--ink-2); }
+  .wrow b { display: block; font-weight: 600; font-size: calc(16px * var(--fz, 1)); }
+  .wrow .m { display: block; font-size: calc(12px * var(--fz, 1)); color: var(--ink-2); }
   .wrow .right { display: flex; align-items: center; gap: 8px; }
   .freq { font-size: 11px; color: var(--ink-2); border: 1px solid var(--line-soft); border-radius: 999px; padding: 4px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .st { width: 8px; height: 8px; border-radius: 50%; background: transparent; }
@@ -408,11 +409,45 @@
   .start-btn { display: block; width: 100%; padding: 15px; border: 0; border-radius: 16px; background: linear-gradient(90deg, var(--cyan), var(--violet)); color: #fff; font-size: 17px; font-weight: 800; letter-spacing: .08em; box-shadow: 0 12px 30px rgba(var(--accent-rgb), .35); transition: transform .1s; }
   .start-btn:active { transform: scale(.98); }
   .start-btn:disabled { opacity: .4; box-shadow: none; }
-  .tcard.ja .big { font-size: 26px; line-height: 1.35; letter-spacing: 0; text-transform: none; }
+  .tcard.ja .big { font-size: calc(26px * var(--fz, 1)); line-height: 1.35; letter-spacing: 0; text-transform: none; }
   .tcard.ja .speak-s { display: none; }
   .face .ans { display: block; margin: 0 auto; padding: 0; border: 0; background: none; color: inherit; font-size: 36px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; text-transform: uppercase; }
   .face .ans.speaking { color: var(--cyan); }
-  .face .ans-ipa { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--ink-2); }
+  .face .ans-ipa { display: block; margin-top: 4px; font-size: calc(14px * var(--fz, 1)); font-weight: 400; color: var(--ink-2); }
+  .face .ans-kana { display: block; margin-top: 2px; font-size: calc(13px * var(--fz, 1)); font-weight: 400; color: var(--ink-2); }
+  /* カタカナ読み（実際の発音に寄せた読み）。強く読むところは太字 */
+  .kana { color: var(--ink-2); font-weight: 400; letter-spacing: .02em; }
+  .kana b { font-weight: 800; color: var(--ink); }
+  /* 背の低い画面で文字を大きくしたときは、Test のカードの中を縦に詰める */
+  @container (max-height: 700px) {
+    .face { padding: 16px 16px; }
+    .face .ex-f { margin-top: 10px; }
+    .face .ex { margin-top: 8px; }
+    .face .exja { margin-top: 2px; }
+    .face .more { margin-top: 8px; padding: 6px 12px; }
+    .t-syn { margin-top: 8px; gap: 4px; }
+    .t-syn span:not(.k) { padding: 2px 8px; }
+    .face .ex, .face .ex-f, .face .m { line-height: 1.4; }
+    .face .exja { line-height: 1.35; }
+    /* 文字を大きめ／特大にした背の低い画面では、十字キーを1行に詰めて、そのぶんカードを高くする */
+    .screen:not([data-fz="std"]) .deck { height: clamp(260px, calc(100cqh - 258px - var(--top-inset)), 410px); }
+    .screen:not([data-fz="std"]) .dpad { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: auto; margin: 0 auto; }
+    .screen:not([data-fz="std"]) .dpad span { min-width: 0; height: 28px; padding: 0 9px; }
+    .screen:not([data-fz="std"]) .dpad .mid { display: none; }
+  }
+  /* 文字を大きめ／特大にしたときは、カードの中を少し詰める（類義語の見出しは同じ行に） */
+  .screen:not([data-fz="std"]) .face { padding: 16px 14px; }
+  .screen:not([data-fz="std"]) .t-syn .k { width: auto; align-self: center; }
+  .screen:not([data-fz="std"]) .face .ans-kana { margin-top: 0; }
+  .screen[data-fz="xl"] .face .ans { font-size: 30px; }
+  .screen:not([data-fz="std"]) .face .more { margin-top: 12px; }
+  .screen:not([data-fz="std"]) .face .ex { margin-top: 10px; }
+  .screen:not([data-fz="std"]) .t-syn { margin-top: 10px; }
+  @container (max-height: 700px) {
+    .screen:not([data-fz="std"]) .face .more { margin-top: 8px; }
+    .screen:not([data-fz="std"]) .face .ex { margin-top: 6px; }
+    .screen:not([data-fz="std"]) .t-syn { margin-top: 6px; }
+  }
   .deck.finished { height: auto; }
   .deck.finished .done { padding-top: 6px; }
   #view-test:has(.deck.finished) #t-sub, #view-test:has(.deck.finished) .tprog { display: none; }
@@ -631,12 +666,12 @@
   .yt-k span { font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
   .yt-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #000; }
   .yt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .yt-line { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+  .yt-line { margin: 8px 0 0; font-size: calc(12.5px * var(--fz, 1)); line-height: 1.6; color: var(--ink-2); }
   .yt-line em { font-style: normal; font-weight: 700; color: var(--cyan); }
-  .yt-title { margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); }
+  .yt-title { margin: 4px 0 0; font-size: calc(11.5px * var(--fz, 1)); line-height: 1.5; color: var(--ink-2); }
 
   /* ---------- 単語ページ: 中央＋四隅（仕様書 2026-09-23） ---------- */
-  .detail { position: absolute; inset: 0; z-index: 20; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; background: radial-gradient(120% 70% at 50% 42%, var(--glow) 0%, var(--bg) 72%); animation: rise .38s var(--ease); }
+  .detail { position: absolute; inset: 0; z-index: 20; overflow: hidden; touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; background: radial-gradient(120% 70% at 50% 42%, var(--glow) 0%, var(--bg) 72%); animation: rise .38s var(--ease); }
   .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-soft); background: rgba(var(--card-rgb), .45); display: grid; place-items: center; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform .1s, color .2s; }
   .icon-btn svg { width: 18px; height: 18px; }
   .corner { position: absolute; z-index: 3; width: 142px; height: 142px; padding: 0; border: 0; color: var(--c); display: flex; transition: transform .25s var(--pop), filter .2s; }
@@ -681,30 +716,46 @@
   .ja-say { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border: 1px solid var(--c); border-radius: 999px; background: none; color: var(--c); font-size: 12px; font-weight: 700; white-space: nowrap; }
   .ja-say svg { width: 15px; height: 15px; }
   .ja-say.speaking { background: var(--c); color: var(--on-ink); }
-  .ja-text p { margin: 0 0 10px; font-size: 14px; line-height: 1.8; }
-  .sp-ety { margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(var(--card-rgb), .5); font-size: 12px; line-height: 1.65; }
+  .ja-text p { margin: 0 0 10px; font-size: calc(14px * var(--fz, 1)); line-height: 1.8; }
+  .sp-ety { margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(var(--card-rgb), .5); font-size: calc(12px * var(--fz, 1)); line-height: 1.65; }
   .sp-ety .k { display: block; margin-bottom: 2px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; color: var(--c-core); }
   .d-top { position: absolute; left: 50%; top: calc(var(--top-inset) - 4px); transform: translateX(-50%); z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .d-count { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  /* 動画ボタン: 左上の「品詞」と右上の「類義語」の間。YouTube 風の再生マークは自作（ロゴは使わない） */
+  .d-yt { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px 4px 7px; border: 1px solid var(--line); border-radius: 999px; background: rgba(var(--card-rgb), .6); color: var(--ink); font-size: 12px; font-weight: 700; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform .1s; }
+  .d-yt[hidden] { display: none; }
+  .d-yt:active { transform: scale(.96); }
+  .d-yt svg { width: 22px; height: 16px; flex: none; }
   .d-center { position: absolute; left: 20px; right: 20px; top: max(calc(var(--top-inset) + 90px), 128px); bottom: 150px; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: transform .35s var(--pop); }
   .d-center.panning { transition: none; }
-  .d-clip { position: relative; flex: none; width: clamp(150px, calc((100dvh - 520px) * 1.78), 300px); max-width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2); box-shadow: 0 16px 40px rgba(0, 0, 0, .5); }
+  .d-clip { position: relative; flex: none; width: clamp(96px, calc((100dvh - 520px) * 1.78 / var(--fz, 1)), 300px); max-width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2); box-shadow: 0 16px 40px rgba(0, 0, 0, .5); }
   .d-clip img, .d-clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .d-clip video { opacity: 0; transition: opacity .35s; }
   .d-clip video.on { opacity: 1; }
   .d-clip .d-play { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; display: grid; place-items: center; background: rgba(5, 9, 20, .6); opacity: 0; transition: opacity .2s; }
   .d-clip .d-play svg { width: 18px; height: 18px; margin-left: 2px; }
   .d-clip.paused .d-play { opacity: 1; }
-  .d-ipa { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 2px 6px; background: none; border: 0; color: var(--ink-2); font-size: 16px; }
+  .d-ipa { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 2px 6px; background: none; border: 0; color: var(--ink-2); font-size: calc(16px * var(--fz, 1)); }
+  .d-kana { margin: 0; font-size: calc(14px * var(--fz, 1)); line-height: 1.35; }
+  .d-kana:empty { display: none; }
   .d-ipa svg { width: 20px; height: 20px; color: var(--cyan); }
   .d-ipa.speaking svg { animation: pulse .6s ease-in-out infinite alternate; }
   .d-word { margin: 2px 0 0; font-size: var(--word-size); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; text-shadow: 0 0 30px rgba(var(--accent-rgb), .35); }
   .d-word::first-letter { text-transform: uppercase; }
-  .d-meaning { margin: 8px 0 0; font-size: 16px; font-weight: 600; }
+  .d-meaning { margin: 8px 0 0; font-size: min(calc(16px * var(--fz, 1)), 5.2cqw);   /* 左右の矢印にかからない幅まで */ font-weight: 600; }
   .d-rule { width: 56%; margin: 14px 0 12px; border: 0; border-top: 1px solid var(--line); }
-  .d-ex { margin: 0; font-size: 15px; }
+  .d-ex { margin: 0; font-size: calc(17px * var(--fz, 1)); }
   .d-ex em { font-style: normal; font-weight: 700; color: var(--cyan); }
-  .d-exja { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-2); }
+  .d-exja { margin: 4px 0 0; font-size: calc(14.5px * var(--fz, 1)); color: var(--ink-2); }
+  /* 背の低い画面（360×640 など）では、文字を大きくしても四隅・閉じる・Tips に重ならないよう、中央の余白と行間を詰める */
+  @container (max-height: 700px) {
+    .d-ipa { margin-top: 6px; }
+    .d-meaning { margin-top: 4px; line-height: 1.35; }
+    .d-rule { margin: 8px 0; }
+    .d-ex { line-height: 1.4; }
+    .d-exja { margin-top: 2px; line-height: 1.35; }
+    .d-clip { width: clamp(96px, calc((100dvh - 520px) * 1.78 / (var(--fz, 1) * var(--fz, 1))), 300px); }   /* 文字が大きいぶん動画を小さく */
+  }
   .monkey { position: absolute; left: 50%; bottom: calc(var(--bottom-inset) + 18px); transform: translateX(-50%); z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 0; background: none; border: 0; color: var(--c-tips); font-size: 11px; font-weight: 700; }
   .monkey svg { color: var(--mark); width: 52px; height: 52px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .45)); animation: float 3.6s ease-in-out infinite; }
   .d-bottom { position: absolute; left: 50%; bottom: calc(var(--bottom-inset) + 92px); z-index: 4; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; }
@@ -714,7 +765,7 @@
   .arrow.prev { left: 6px; }
   .arrow.next { right: 6px; }
 
-  /* 四隅のポップアップ（品詞の違い・類義語・解説・覚え方） */
+  /* 四隅のポップアップ（品詞・類義語・解説・覚え方・動画） */
   .sheet-wrap { position: absolute; inset: 0; z-index: 30; }
   .sheet-scrim { position: absolute; inset: 0; background: var(--scrim); animation: fade .2s; }
   .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 78%; overflow-y: auto; padding: 16px 20px calc(var(--bottom-inset) + 26px); border-top: 3px solid var(--c); border-radius: 24px 24px 0 0; background: linear-gradient(180deg, var(--sheet-1), var(--sheet-2)); box-shadow: 0 -20px 50px rgba(0, 0, 0, .5); animation: sheetUp .32s var(--ease); }
@@ -724,21 +775,21 @@
   .sheet-head h2 { flex: 1; margin: 0; font-size: 18px; font-weight: 800; }
   .sheet-ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--c); background: rgba(255, 255, 255, .06); }
   .sheet-ic svg { width: 24px; height: 24px; }
-  .sh-lead { margin: 0 0 6px; font-size: 12.5px; color: var(--ink-2); }
+  .sh-lead { margin: 0 0 6px; font-size: calc(12.5px * var(--fz, 1)); color: var(--ink-2); }
   .forms, .syns { list-style: none; margin: 0; padding: 0; }
   .forms li { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
   .forms li.me .say { color: var(--c); }
-  .say { padding: 0; background: none; border: 0; color: var(--ink); font-size: 16px; font-weight: 700; text-align: left; }
+  .say { padding: 0; background: none; border: 0; color: var(--ink); font-size: calc(16px * var(--fz, 1)); font-weight: 700; text-align: left; }
   .say.speaking { color: var(--cyan); }
   .pos { padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 10.5px; color: var(--ink-2); white-space: nowrap; }
-  .forms .m, .syns .m { font-size: 13px; color: var(--ink-2); }
+  .forms .m, .syns .m { font-size: calc(13px * var(--fz, 1)); color: var(--ink-2); }
   .syns li { padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
   .syns .top { display: flex; align-items: baseline; gap: 10px; }
-  .syns .diff { margin: 4px 0 0; font-size: 12px; line-height: 1.6; color: var(--ink-3); }
-  .sheet-body > p { margin: 0 0 10px; font-size: 14px; line-height: 1.8; }
-  .nuance-box { margin-top: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 12.5px; line-height: 1.6; }
+  .syns .diff { margin: 4px 0 0; font-size: calc(12px * var(--fz, 1)); line-height: 1.6; color: var(--ink-3); }
+  .sheet-body > p { margin: 0 0 10px; font-size: calc(14px * var(--fz, 1)); line-height: 1.8; }
+  .nuance-box { margin-top: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: calc(12.5px * var(--fz, 1)); line-height: 1.6; }
   .nuance-box .k { margin-right: 8px; font-size: 10.5px; letter-spacing: .08em; color: var(--c); }
-  .bubble { padding: 14px 16px; border: 1px solid rgba(224, 162, 106, .45); border-radius: 16px; background: rgba(224, 162, 106, .13); font-size: 15px; line-height: 1.8; }
+  .bubble { padding: 14px 16px; border: 1px solid rgba(224, 162, 106, .45); border-radius: 16px; background: rgba(224, 162, 106, .13); font-size: calc(15px * var(--fz, 1)); line-height: 1.8; }
   .sh-note { margin: 10px 0 0; font-size: 11.5px; color: var(--ink-3); }
 
   /* コアイメージ（別ページ・Word Sphere） */
@@ -748,26 +799,28 @@
   .sp-head { justify-content: space-between; }
   .sp-label { padding-right: 6px; font-size: 13px; font-weight: 700; color: var(--c-core); }
   .sp-done { flex: none; margin-top: 12px; background: var(--bg-2); box-shadow: none; }
-  .sp-map { position: relative; flex: 1 0 530px; margin-top: 6px; }
+  .sp-map { position: relative; flex: 1 0 calc(530px * (.5 + .5 * var(--fz, 1))); margin-top: 6px; }
   .sp-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
   .sp-lines line { stroke: rgba(var(--accent-rgb), .4); stroke-width: 1.2; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
-  .sp-core { position: absolute; left: 50%; top: 50%; z-index: 2; width: 196px; height: 196px; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; overflow: hidden; border: 1px solid rgba(var(--line-rgb), .5); border-radius: 50%; background: var(--bg-2); text-align: center; box-shadow: 0 0 0 8px rgba(var(--accent-rgb), .06), 0 0 50px rgba(var(--accent-rgb), .25); }
+  .sp-core { position: absolute; left: 50%; top: 50%; z-index: 2; width: calc(196px * (.4 + .6 * var(--fz, 1))); height: calc(196px * (.4 + .6 * var(--fz, 1))); transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; overflow: hidden; border: 1px solid rgba(var(--line-rgb), .5); border-radius: 50%; background: var(--bg-2); text-align: center; box-shadow: 0 0 0 8px rgba(var(--accent-rgb), .06), 0 0 50px rgba(var(--accent-rgb), .25); }
   .sp-core .sp-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .26; }
   .sp-core > :not(.sp-bg) { position: relative; }
   .sp-word { padding: 0; background: none; border: 0; color: var(--ink); font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
   .sp-word.speaking { color: var(--cyan); }
-  .sp-ipa { margin-top: 4px; font-size: 12px; color: var(--ink-2); }
+  .sp-ipa { margin-top: 4px; font-size: calc(12px * var(--fz, 1)); color: var(--ink-2); }
+  .sp-kana { margin-top: 1px; font-size: calc(11px * var(--fz, 1)); }
+  .sp-kana:empty { display: none; }
   .sp-k { margin-top: 10px; font-size: 10px; letter-spacing: .1em; color: var(--c-core); }
-  .sp-phrase { margin-top: 2px; font-size: 13px; text-wrap: balance; font-weight: 800; line-height: 1.35; }
-  .sp-sub { margin-top: 3px; font-size: 10.5px; line-height: 1.35; color: var(--ink-2); }
+  .sp-phrase { margin-top: 2px; font-size: calc(13px * var(--fz, 1)); text-wrap: balance; font-weight: 800; line-height: 1.35; }
+  .sp-sub { margin-top: 3px; font-size: calc(10.5px * var(--fz, 1)); line-height: 1.35; color: var(--ink-2); }
   .sp-sense { position: absolute; z-index: 3; width: 47%; max-width: 176px; padding: 10px 10px 11px; transform: translate(-50%, -50%); border: 1px solid var(--line); color: inherit; font: inherit; border-radius: 18px; background: rgba(var(--card-rgb), .78); text-align: center; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: spIn .45s var(--ease) both; animation-delay: var(--d); }
   .sp-ic { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-bottom: 4px; border-radius: 50%; background: rgba(var(--accent-rgb), .12); color: var(--cyan); }
   .sp-ic svg { width: 17px; height: 17px; }
   .sp-sense.speaking { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .25); }
-  .sp-sense b { display: block; font-size: 13px; line-height: 1.35; }
-  .sp-sense .en { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.4; }
+  .sp-sense b { display: block; font-size: calc(13px * var(--fz, 1)); line-height: 1.35; }
+  .sp-sense .en { display: block; margin-top: 4px; font-size: calc(11.5px * var(--fz, 1)); line-height: 1.4; }
   .sp-sense .en em { font-style: normal; font-weight: 700; color: var(--cyan); }
-  .sp-sense .ja { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.4; color: var(--ink-2); }
+  .sp-sense .ja { display: block; margin-top: 2px; font-size: calc(10.5px * var(--fz, 1)); line-height: 1.4; color: var(--ink-2); }
   .sp-tag { margin: 6px 0 0; text-align: center; font-size: 11.5px; color: var(--ink-3); }
   @keyframes sheetUp { from { transform: translateY(40%); opacity: 0; } }
   @keyframes spIn { from { opacity: 0; scale: .85; } }
@@ -789,9 +842,9 @@
     100% { opacity: 0; transform: translate(var(--dx), -340px) scale(.3) rotate(120deg); }
   }
 
-  /* ---------- TikTak: 縦フィード（TikTok オマージュ） ---------- */
+  /* ---------- TickTock: 縦フィード ---------- */
   .view.tiktak { padding: 0; overflow: hidden; background: #000; }
-  .tk-feed { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .35s var(--pop); }
+  .tk-feed { position: absolute; inset: 0; touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; transition: transform .35s var(--pop); }
   .tk-feed.dragging { transition: none; }
   .tk-item { position: absolute; inset: 0; overflow: hidden; background: #000; transform: translateY(calc(var(--k) * 100%)); transition: transform .5s var(--ease); }
   .tk-poster, .tk-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -802,6 +855,9 @@
   .tk-top .seg { pointer-events: auto; position: relative; background: none; border: 0; padding: 6px 2px; color: rgba(255, 255, 255, .62); font: inherit; font-size: 15px; font-weight: 700; letter-spacing: .02em; }
   .tk-top .seg[aria-pressed="true"] { color: #fff; }
   .tk-top .seg[aria-pressed="true"]::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 0; height: 2px; border-radius: 2px; background: #fff; }
+  /* 切り替えの速さ（5秒→4秒→3秒）を試すボタン */
+  .tk-tempo { pointer-events: auto; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); padding: 4px 11px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; background: rgba(0, 0, 0, .32); color: #fff; font: inherit; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tk-tempo:active { transform: translateY(-50%) scale(.95); }
   .tk-count { position: absolute; right: 16px; color: rgba(255, 255, 255, .7); font-size: 12px; font-variant-numeric: tabular-nums; }
   .tk-hint { position: absolute; left: 50%; top: calc(var(--top-inset) + 48px); transform: translateX(-50%); z-index: 4; padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .5); color: rgba(255, 255, 255, .85); font-size: 12px; width: max-content; max-width: calc(100% - 32px); text-align: center; line-height: 1.4; transition: opacity .5s; pointer-events: none; }
   .tk-hint.off { opacity: 0; }
@@ -817,17 +873,20 @@
   .tk-user { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
   .tk-user .tk-freq { padding: 2px 8px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; color: rgba(255, 255, 255, .72); font-size: 11px; font-weight: 500; }
   .tk-word { margin-top: 6px; font-size: 44px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
-  .tk-ipa { margin-top: 2px; color: rgba(255, 255, 255, .75); font-size: 13px; }
-  .tk-meaning { margin-top: 10px; font-size: 18px; font-weight: 700; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s var(--ease); }
-  .tk-ex { margin: 6px 0 0; color: rgba(255, 255, 255, .82); font-size: 13px; line-height: 1.5; opacity: 0; transition: opacity .35s .1s; }
+  .tk-ipa { margin-top: 2px; color: rgba(255, 255, 255, .75); font-size: calc(13px * var(--fz, 1)); }
+  .tk-ipa .kana { margin-left: 6px; color: rgba(255, 255, 255, .72); font-size: .92em; }
+  .tk-ipa .kana b { color: #fff; }
+  .tk-meaning { margin-top: 10px; font-size: calc(18px * var(--fz, 1)); font-weight: 700; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s var(--ease); }
+  .tk-ex { margin: 6px 0 0; color: rgba(255, 255, 255, .9); font-size: calc(16px * var(--fz, 1)); font-weight: 500; line-height: 1.45; opacity: 0; transition: opacity .35s .1s; }
+  .tk-exja { margin: 3px 0 0; color: rgba(255, 255, 255, .72); font-size: calc(13px * var(--fz, 1)); line-height: 1.45; opacity: 0; transition: opacity .35s .1s; }
   .tk-ex em { font-style: normal; font-weight: 700; color: var(--cyan); }
   .tk-item.revealed .tk-meaning { opacity: 1; transform: none; }
-  .tk-item.revealed .tk-ex { opacity: 1; }
+  .tk-item.exon .tk-ex, .tk-item.revealed .tk-ex, .tk-item.revealed .tk-exja { opacity: 1; }
   .tk-tags { margin-top: 8px; color: rgba(255, 255, 255, .7); font-size: 12px; }
   .tk-pause { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, .42); color: #fff; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .tk-pause svg { width: 36px; height: 36px; margin-left: 4px; }
   .view.tiktak.paused .tk-pause { opacity: 1; }
-  /* TikTak: 流れる単語に わかった／わからない をタップ → My単語帳 */
+  /* TickTock: 流れる単語に わかった／わからない をタップ → My単語帳 */
   .tk-act.rate.ok .ring { color: var(--ok); border-color: rgba(70, 224, 162, .55); }
   .tk-act.rate.no .ring { color: var(--no); border-color: rgba(255, 107, 139, .55); }
   .tk-stamp { position: absolute; left: 50%; top: 40%; z-index: 6; transform: translate(-50%, -50%) rotate(-8deg) scale(.6); padding: 8px 18px; border: 3px solid; border-radius: 10px; background: rgba(0, 0, 0, .45); font-size: 28px; font-weight: 800; letter-spacing: .04em; opacity: 0; pointer-events: none; transition: opacity .2s, transform .28s var(--pop); }
@@ -889,8 +948,8 @@
     <h1>さる単</h1>
     <p>英語学習者の、英語学習者による、英語学習者のための単語帳。動く試作です。</p>
     <ol>
-      <li><b>Words</b> → 単語をタップ。四隅（品詞の違い／類義語／コアイメージと語源／解説）とサルの Tips。例文も音声で聞けて、解説は方言でも</li>
-      <li><b>TikTak</b> → 5秒で次の単語へ。右の「わかった／わからない」で仕分け</li>
+      <li><b>Words</b> → 単語をタップ。四隅（品詞／類義語／コアイメージと語源／解説）、上の「動画」、サルの Tips。例文も音声で聞けて、解説は方言でも</li>
+      <li><b>TickTock</b> → 5秒で次の単語へ。右の「わかった／わからない」で仕分け</li>
       <li><b>Test</b> → 出題を設定してスタート。↑わかった ←惜しい ↓わからない →解説。終わると結果カード（シェアできる）と復習</li>
       <li><b>Progress</b> → 連続日数と1日の目標・ごほうび（アイコンの飾り・名前のバッジ・称号）・学習記録・スペシャル画像</li>
     </ol>
@@ -900,15 +959,13 @@
   <div class="phone">
     <div class="screen" id="screen">
 
-      <!-- 起動の演出: 雲の上から Word Sphere へ降りていく -->
+      <!-- 起動の演出: アルファベットが集まって球体になり、その中へ入る -->
       <div class="splash" id="splash">
-        <div class="sky" aria-hidden="true"></div>
-        <div class="world" id="op-world" aria-hidden="true"></div>
-        <div class="clouds" id="op-clouds" aria-hidden="true"></div>
-        <div class="logo" aria-hidden="true">
-          <svg class="logo-mark"><use href="#i-monkey"/></svg>
-          <div class="mark">さる単</div>
-          <div class="tagline">Word Sphere</div>
+        <canvas class="op-cv" id="op-cv" aria-hidden="true"></canvas>
+        <div class="op-copy" aria-hidden="true">
+          <div class="op-name"><svg><use href="#i-monkey"/></svg>さる単</div>
+          <div class="op-tag">WORDS BUILD WORLDS.</div>
+          <div class="op-tag-ja">言葉が、世界を広げる。</div>
         </div>
         <button class="skip" type="button" id="op-skip">スキップ</button>
       </div>
@@ -965,6 +1022,7 @@
                   <span class="review" id="t-review" hidden>復習</span>
                   <button class="speak-s" type="button" id="t-speak" aria-label="発音を聞く"><svg><use href="#i-speaker"/></svg></button>
                   <div class="ipa-s" id="t-ipa">/ɪkˈsplɔːr/</div>
+                  <div class="kana-s kana" id="t-kana"></div>
                   <h3 class="big" id="t-word">explore</h3>
                   <p class="ex-f" id="t-exf"></p>
                   <span class="flip-hint">タップで意味を見る</span>
@@ -1003,15 +1061,16 @@
           </div>
         </section>
 
-        <!-- TikTak: 5秒で次の単語へ流れる縦フィード -->
+        <!-- TickTock: 5秒で次の単語へ流れる縦フィード -->
         <section class="view tiktak" id="view-tiktak" aria-labelledby="h-tiktak">
-          <h2 id="h-tiktak" class="sr-only">TikTak</h2>
+          <h2 id="h-tiktak" class="sr-only">TickTock</h2>
           <div class="tk-top">
+            <button class="tk-tempo" type="button" id="tk-tempo" aria-label="切り替えの速さ。いまは5秒。押すと4秒"><span id="tk-tempo-t">5秒</span></button>
             <button class="seg" type="button" data-order="random" aria-pressed="true">ランダム</button>
             <button class="seg" type="button" data-order="freq" aria-pressed="false">頻出順</button>
             <span class="tk-count" id="tk-count" aria-live="polite"></span>
           </div>
-          <div class="tk-rv" id="tk-rv" hidden><span>復習 1/3・TikTakで高速復習</span><button class="go" type="button" id="tk-rv-next">Wordsで詳しく →</button><button class="x" type="button" id="tk-rv-x" aria-label="復習をやめる"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+          <div class="tk-rv" id="tk-rv" hidden><span>復習 1/3・TickTockで高速復習</span><button class="go" type="button" id="tk-rv-next">Wordsで詳しく →</button><button class="x" type="button" id="tk-rv-x" aria-label="復習をやめる"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
           <div class="tk-hint" id="tk-hint">5秒で次へ。右のボタンで仕分け／タップで一時停止</div>
           <div class="tk-feed" id="tk-feed"></div>
           <div class="tk-pause" aria-hidden="true"><svg><use href="#i-play"/></svg></div>
@@ -1079,7 +1138,7 @@
             <div class="sp-demo"><button class="ghost-btn" type="button" id="sp-add">＋30分 進める（デモ）</button><button class="link-btn" type="button" id="sp-reset">戻す</button></div>
           </div>
           <p class="demo-note" id="demo-note">学習日数・連続記録・正答率には、デモ用の仮の記録が入っています。</p>
-          <p class="version">さる単 デモ v0.7.3（11/6 更新）</p>
+          <p class="version">さる単 デモ v0.8（11/12 更新）</p>
         </section>
 
         <!-- アカウント・設定（Progress のユーザーカードから開く下層ページ） -->
@@ -1107,6 +1166,14 @@
               <button class="seg-btn" type="button" data-theme-opt="dark" aria-pressed="true">ダーク</button>
               <button class="seg-btn" type="button" data-theme-opt="light" aria-pressed="false">ライト</button>
               <button class="seg-btn" type="button" data-theme-opt="auto" aria-pressed="false">端末に合わせる</button>
+            </div>
+          </div>
+          <div class="setting stack">
+            <div class="lbl">文字の大きさ<small>単語・例文・意味などの文字に効きます</small></div>
+            <div class="seg" role="group" aria-label="文字の大きさ">
+              <button class="seg-btn" type="button" data-fz-opt="std" aria-pressed="true">標準</button>
+              <button class="seg-btn" type="button" data-fz-opt="lg" aria-pressed="false">大きめ</button>
+              <button class="seg-btn" type="button" data-fz-opt="xl" aria-pressed="false">特大</button>
             </div>
           </div>
           <div class="setting stack">
@@ -1149,7 +1216,7 @@
 
       <nav class="tabbar" aria-label="メイン">
         <button class="tab" type="button" data-tab="words" aria-current="page"><span class="ic"><svg aria-hidden="true"><use href="#i-words"/></svg></span>Words</button>
-        <button class="tab" type="button" data-tab="tiktak"><span class="ic"><svg aria-hidden="true"><use href="#i-tiktak"/></svg></span>TikTak</button>
+        <button class="tab" type="button" data-tab="tiktak"><span class="ic"><svg aria-hidden="true"><use href="#i-tiktak"/></svg></span>TickTock</button>
         <button class="tab" type="button" data-tab="test"><span class="ic"><svg aria-hidden="true"><use href="#i-test"/></svg></span>Test</button>
         <button class="tab" type="button" data-tab="profile"><span class="ic"><svg aria-hidden="true"><use href="#i-progress"/></svg></span>Progress</button>
       </nav>
@@ -1181,12 +1248,13 @@
       <section class="detail" id="detail" hidden aria-label="単語ページ">
         <img class="d-back" id="d-back" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
         <div class="d-sphere" aria-hidden="true"><i></i><i></i><i></i></div>
-        <button class="corner tl" type="button" data-corner="tl"><span class="c-in"><svg class="c-ic" aria-hidden="true"><use href="#i-doc"/></svg>品詞の違い<svg class="c-ar" aria-hidden="true"><use href="#i-left"/></svg></span></button>
+        <button class="corner tl" type="button" data-corner="tl"><span class="c-in"><svg class="c-ic" aria-hidden="true"><use href="#i-doc"/></svg>品詞<svg class="c-ar" aria-hidden="true"><use href="#i-left"/></svg></span></button>
         <button class="corner tr" type="button" data-corner="tr"><span class="c-in"><svg class="c-ic" aria-hidden="true"><use href="#i-rings"/></svg>類義語<svg class="c-ar" aria-hidden="true"><use href="#i-right"/></svg></span></button>
         <button class="corner bl" type="button" data-corner="bl"><span class="c-in"><svg class="c-ic" aria-hidden="true"><use href="#i-bulb"/></svg>コアイメージ<svg class="c-ar" aria-hidden="true"><use href="#i-left"/></svg></span></button>
         <button class="corner br" type="button" data-corner="br"><span class="c-in"><svg class="c-ic" aria-hidden="true"><use href="#i-book"/></svg>解説<svg class="c-ar" aria-hidden="true"><use href="#i-right"/></svg></span></button>
         <div class="d-top">
           <span class="d-count" id="d-count"></span>
+          <button class="d-yt" type="button" id="d-yt" data-act="yt" hidden aria-label="ちかさんの動画を見る"><svg viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="5" fill="#ff3d3d"/><path d="M9.6 4.4v8.2L16.6 8.5z" fill="#fff"/></svg>動画</button>
         </div>
         <div class="d-center" id="d-center">
           <button class="d-clip" id="d-clip" type="button" data-act="play" aria-label="動画を再生・一時停止">
@@ -1195,6 +1263,7 @@
             <span class="d-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
           </button>
           <button class="d-ipa" type="button" data-act="speak" aria-label="発音を聞く"><svg aria-hidden="true"><use href="#i-speaker"/></svg><span id="d-ipa"></span></button>
+          <p class="d-kana kana" id="d-kana"></p>
           <h1 class="d-word" id="d-word">explore</h1>
           <p class="d-meaning" id="d-meaning"></p>
           <hr class="d-rule">
@@ -1289,7 +1358,7 @@
 
   const WORDS = [
     {
-      id: 'explore', word: 'explore', ipa: '/ɪkˈsplɔːr/', meaning: '探検する・探索する', freq: 41, at: '0:03',
+      id: 'explore', word: 'explore', ipa: '/ɪkˈsplɔːr/', kana: 'イクス[プロー]ァ', meaning: '探検する・探索する', freq: 41, at: '0:03',
       img: '{{IMG:explore}}', vid: '{{VID:explore}}',
       ex: { en: "Let's [explore] the city together.", ja: '一緒に街を探検しよう。' },
       chips: [['unknown land', '未知の土地', 'globe'], ['keep walking', '歩き続ける', 'path'], ['look around', '見て回る', 'eye']],
@@ -1312,7 +1381,7 @@
       }
     },
     {
-      id: 'qualified', word: 'qualified', ipa: '/ˈkwɑːlɪfaɪd/', meaning: '必要な資格・能力・経験がある', freq: 12, at: '1:12',
+      id: 'qualified', word: 'qualified', ipa: '/ˈkwɑːlɪfaɪd/', kana: '[クワー]リファイド', meaning: '必要な資格・能力・経験がある', freq: 12, at: '1:12',
       img: '{{IMG:qualified}}', vid: '{{VID:qualified}}',
       ex: { en: 'She is highly [qualified] for the position.', ja: '彼女は、その職務に十分な能力と経験があります。' },
       chips: [['experience', '経験', 'globe'], ['skills', '能力', 'star'], ['certification', '資格', 'badge']],
@@ -1335,7 +1404,7 @@
       }
     },
     {
-      id: 'reliable', word: 'reliable', ipa: '/rɪˈlaɪəbəl/', meaning: '信頼できる・頼りになる', freq: 27, at: '0:48',
+      id: 'reliable', word: 'reliable', ipa: '/rɪˈlaɪəbəl/', kana: 'リ[ライ]アボー', meaning: '信頼できる・頼りになる', freq: 27, at: '0:48',
       img: '{{IMG:reliable}}', vid: '{{VID:reliable}}',
       ex: { en: 'He is [reliable] and always keeps his promises.', ja: '彼は信頼でき、いつも約束を守ります。' },
       chips: [['keeps promises', '約束を守る', 'check'], ['on time', '時間を守る', 'clock'], ['consistent', 'いつも安定している', 'wave']],
@@ -1358,7 +1427,7 @@
       }
     },
     {
-      id: 'silly', word: 'silly', ipa: '/ˈsɪli/', meaning: 'おどけた・ふざけた・ばかげた', freq: 33, at: '2:05',
+      id: 'silly', word: 'silly', ipa: '/ˈsɪli/', kana: '[スィ]リー', meaning: 'おどけた・ふざけた・ばかげた', freq: 33, at: '2:05',
       img: '{{IMG:silly}}', vid: '{{VID:silly}}',
       ex: { en: 'We took some [silly] pictures together.', ja: '私たちは一緒に、おどけた写真を撮りました。' },
       chips: [['funny pose', 'おどけたポーズ', 'camera'], ['playful', 'ふざけて楽しい', 'smile'], ['not serious', '真面目ではない', 'spark']],
@@ -1381,7 +1450,7 @@
       }
     },
     {
-      id: 'afford', word: 'afford', ipa: '/əˈfɔːrd/', meaning: '〜する余裕がある', freq: 19, at: '0:31',
+      id: 'afford', word: 'afford', ipa: '/əˈfɔːrd/', kana: 'ア[フォー]ド', meaning: '〜する余裕がある', freq: 19, at: '0:31',
       img: '{{IMG:afford}}', vid: '{{VID:afford}}',
       ex: { en: "I can't [afford] a new laptop right now.", ja: '今は、新しいノートパソコンを買う余裕がない。' },
       chips: [['budget', '予算', 'wallet'], ['price tag', '値札', 'tag'], ['savings', '貯金', 'coin']],
@@ -1404,7 +1473,7 @@
       }
     },
     {
-      id: 'genuine', word: 'genuine', ipa: '/ˈdʒenjuɪn/', meaning: '本物の・心からの', freq: 24, at: '1:40',
+      id: 'genuine', word: 'genuine', ipa: '/ˈdʒenjuɪn/', kana: '[ジェ]ニュイン', meaning: '本物の・心からの', freq: 24, at: '1:40',
       img: '{{IMG:genuine}}', vid: '{{VID:genuine}}',
       ex: { en: 'She gave me a [genuine] smile.', ja: '彼女は、心からの笑顔を見せてくれた。' },
       chips: [['real', '本物', 'check'], ['from the heart', '心から', 'heart'], ['no faking', '偽りなし', 'shield']],
@@ -1440,7 +1509,7 @@
 
   /* ---------- state + storage ---------- */
   const KEY = 'sarutan-demo:v1';
-  const state = { tab: 'words', sort: 'alpha', q: '', dialect: 'std', notify: true, theme: 'dark', ratings: {}, bin: 'ok', binSort: 'alpha', binQ: '',
+  const state = { tab: 'words', sort: 'alpha', q: '', dialect: 'std', notify: true, theme: 'dark', fz: 'std', tkSec: 5, ratings: {}, bin: 'ok', binSort: 'alpha', binQ: '',
     user: { name: 'さる単ユーザー', email: 'demo@example.com', plan: 'メンバー' },
     testPrefs: { scope: 'all', dir: 'en', order: 'random' },
     reward: { frame: 'glow', badge: 'fire7', goal: 10 },
@@ -1452,6 +1521,8 @@
     if (typeof saved.notify === 'boolean') state.notify = saved.notify;
     if (saved.ratings) state.ratings = saved.ratings;
     if (saved.theme) state.theme = saved.theme;
+    if (['std', 'lg', 'xl'].includes(saved.fz)) state.fz = saved.fz;
+    if ([3, 4, 5].includes(saved.tkSec)) state.tkSec = saved.tkSec;
     if (saved.user) Object.assign(state.user, saved.user);
     if (saved.testPrefs) Object.assign(state.testPrefs, saved.testPrefs);
     if (saved.reward) Object.assign(state.reward, saved.reward);
@@ -1459,7 +1530,7 @@
     if (saved.log && saved.log.days) state.log = saved.log;
   } catch (e) { /* storage unavailable: run from defaults */ }
   const save = () => {
-    try { localStorage.setItem(KEY, JSON.stringify({ dialect: state.dialect, notify: state.notify, theme: state.theme, ratings: state.ratings, user: state.user, testPrefs: state.testPrefs, reward: state.reward, coach: state.coach, log: state.log })); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ dialect: state.dialect, notify: state.notify, theme: state.theme, fz: state.fz, tkSec: state.tkSec, ratings: state.ratings, user: state.user, testPrefs: state.testPrefs, reward: state.reward, coach: state.coach, log: state.log })); } catch (e) { /* ignore */ }
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -1469,6 +1540,8 @@
   const byId = id => WORDS.find(w => w.id === id);
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const exHtml = en => esc(en).replace(/\[([^\]]+)\]/g, '<em>$1</em>');
+  // カタカナ読み: [ ] の中が強く読むところ → 太字
+  const kanaHtml = w => (w && w.kana ? esc(w.kana).replace(/\[([^\]]+)\]/g, '<b>$1</b>') : '');
   const buzz = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* ignore */ } };
   let toastTimer = null;
   const toast = msg => {
@@ -1481,19 +1554,157 @@
   new ResizeObserver(syncSize).observe(screen);
 
   /* ---------- splash ---------- */
-  // 起動の演出: ロゴ → 雲が割れる → 上空から Word Sphere へ降りていく → アプリ。スキップ可
+  // 起動の演出（11/12 MTG）: アルファベットが四方から集まって球体になる → 言葉の球体の中へ入る → アプリ。スキップ可
   const splash = $('#splash');
-  const OP_CLOUDS = [[18, 12, 78], [70, 8, 86], [48, 26, 70], [8, 38, 72], [88, 34, 80], [30, 50, 66], [70, 54, 74], [50, 44, 60], [12, 68, 82], [88, 72, 78], [44, 78, 88], [66, 92, 80], [20, 94, 74], [50, 62, 58]];
-  $('#op-clouds').innerHTML = OP_CLOUDS.map(([x, y, w], k) => `<i style="--x:${x}%;--y:${y}%;--w:${w}%;--dx:${((x - 50) * 3.2).toFixed(0)}%;--dy:${((y - 50) * 2.6).toFixed(0)}%;--d:${(k % 5) * 45}ms"></i>`).join('');
-  $('#op-world').innerHTML = '<i class="grid"></i>' + [['explore', 50, 30], ['afford', 24, 44], ['genuine', 76, 42], ['reliable', 30, 66], ['silly', 70, 68], ['qualified', 50, 54]].map(([t, x, y]) => `<span style="left:${x}%;top:${y}%">${t}</span>`).join('');
+  const OP_T = { gather: 1400, copy: 1000, dive: 2050, end: 2850 };   // ミリ秒。集まる → 題が出る → 中へ入る → 終わり
+  const op = { raf: 0, t0: 0, items: null, pal: null, ctx: null, w: 0, h: 0, dpr: 1, font: '' };
+  const opClamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const opBuild = () => {
+    let seed = 20261112;
+    const R = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const unit = () => { const z = R() * 2 - 1, a = R() * 6.2832, r = Math.sqrt(1 - z * z); return [r * Math.cos(a), r * Math.sin(a), z]; };
+    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+    const ABC = 'AAABCDDEEEEFGHIIKLLMNNOOOPRRSSSTTTUVWXYZ';
+    const items = [];
+    const add = (p, size, tone, stray) => {
+      const d = norm(p), t = unit();
+      const n = norm([d[0] + t[0] * .38, d[1] + t[1] * .38, d[2] + t[2] * .38]);   // 面はだいたい外向き。少しずつ傾ける
+      const u = norm(cross(n, unit())), v = cross(n, u);
+      const far = unit(), dist = 3 + R() * 3.6;
+      items.push({ ch: ABC[R() * ABC.length | 0], p, n, u, v, size, tone, stray, from: stray ? p : [far[0] * dist, far[1] * dist * .8, far[2] * dist], ax: unit(), spin: 2 + R() * 3.2, delay: R() * .42 });
+    };
+    const shell = (count, rad, smin, smax, tone) => {
+      for (let i = 0; i < count; i++) {
+        const y = 1 - (i + .5) / count * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996 + R() * .25;
+        add([r * Math.cos(a) * rad, y * rad, r * Math.sin(a) * rad], smin + R() * (smax - smin), tone, false);
+      }
+    };
+    shell(150, 1, .3, .47, 1);       // 外側
+    shell(70, .78, .26, .36, .78);   // すき間を埋める内側
+    for (let i = 0; i < 22; i++) { const d = unit(), dist = 1.75 + R() * 1.9; add([d[0] * dist, d[1] * dist, d[2] * dist], .09 + R() * .13, .7, true); }   // まわりに漂う文字
+    return items;
+  };
+  const opSetup = () => {
+    const cv = $('#op-cv');
+    op.w = splash.clientWidth || 390; op.h = splash.clientHeight || 844;
+    op.dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(op.w * op.dpr); cv.height = Math.round(op.h * op.dpr);
+    op.ctx = cv.getContext('2d');
+    const cs = getComputedStyle(splash);
+    const tri = k => cs.getPropertyValue(k).split(',').map(Number);
+    op.pal = { bg1: tri('--op-bg1'), bg2: tri('--op-bg2'), face: tri('--op-face'), dark: tri('--op-dark'), core: tri('--op-core'), glow: tri('--op-glow'), app: getComputedStyle(screen).getPropertyValue('--bg-rgb').split(',').map(Number) };
+    op.font = `800 100px ${document.fonts && document.fonts.check('800 100px Sora') ? 'Sora' : '"Avenir Next", "Helvetica Neue", Arial'}, sans-serif`;
+    if (!op.items) op.items = opBuild();
+  };
+  const opDraw = t => {
+    const c = op.ctx, W = op.w, H = op.h, P = op.pal;
+    const col = (a, k = 1) => `rgba(${a[0] | 0},${a[1] | 0},${a[2] | 0},${k})`;
+    const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+    splash.classList.toggle('copy', t >= OP_T.copy && t < OP_T.dive);
+    splash.classList.toggle('dive', t >= OP_T.dive);
+    c.setTransform(op.dpr, 0, 0, op.dpr, 0, 0);
+    c.globalAlpha = 1;
+    const cx = W / 2, cy = H * .41;
+    const bg = c.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .78);
+    bg.addColorStop(0, col(P.bg1)); bg.addColorStop(1, col(P.bg2));
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+
+    const dp = opClamp((t - OP_T.dive) / (OP_T.end - OP_T.dive));
+    const D = 3.4, camZ = -D + 3.8 * dp * dp * dp;          // 球の中心を通り過ぎるところまで寄る
+    const grow = 1 + .5 * dp * dp;                          // 入るときに球が少し開く
+    const land = t > OP_T.gather ? Math.exp(-(t - OP_T.gather) / 160) * .05 : 0;   // 集まりきった瞬間に、きゅっと締まる
+    const Rpx = Math.min(W * .37, H * .25), f = Rpx * D;
+    const ry = .5 + t * .00045, cyr = Math.cos(ry), syr = Math.sin(ry), ct = Math.cos(.24), st = Math.sin(.24);
+    const rot = a => { const x = a[0] * cyr + a[2] * syr, z0 = a[2] * cyr - a[0] * syr; return [x, a[1] * ct - z0 * st, a[1] * st + z0 * ct]; };
+    const turn = (a, k, co, si) => { const d = (k[0] * a[0] + k[1] * a[1] + k[2] * a[2]) * (1 - co); return [a[0] * co + (k[1] * a[2] - k[2] * a[1]) * si + k[0] * d, a[1] * co + (k[2] * a[0] - k[0] * a[2]) * si + k[1] * d, a[2] * co + (k[0] * a[1] - k[1] * a[0]) * si + k[2] * d]; };
+
+    // 球の芯（すき間の奥）と、まわりの光
+    const gp = opClamp(t / OP_T.gather * 1.5 - .45) * (1 - opClamp(dp * 1.6));
+    if (gp > 0) {
+      const zc = -camZ, rc = Rpx * (D / zc) * grow;
+      const halo = c.createRadialGradient(cx, cy, rc * .6, cx, cy, rc * 2.1);
+      halo.addColorStop(0, col(P.glow, .2 * gp)); halo.addColorStop(1, col(P.glow, 0));
+      c.fillStyle = halo; c.fillRect(0, 0, W, H);
+      const core = c.createRadialGradient(cx - rc * .2, cy - rc * .25, rc * .1, cx, cy, rc * .97);
+      core.addColorStop(0, col(mix(P.core, P.face, .16), gp)); core.addColorStop(.8, col(P.core, gp)); core.addColorStop(1, col(P.core, 0));
+      c.fillStyle = core; c.beginPath(); c.arc(cx, cy, rc, 0, 6.2832); c.fill();
+    }
+
+    const list = [];
+    for (const it of op.items) {
+      const g = it.stray ? opClamp(t / OP_T.gather - it.delay) : opClamp((t / OP_T.gather - it.delay) / .58);
+      if (g <= 0) continue;
+      const e = 1 - Math.pow(1 - g, 4), k = it.stray ? 1 + dp * .2 : grow * (1 - land);
+      let p = it.stray ? it.p : [it.from[0] + (it.p[0] * k - it.from[0]) * e, it.from[1] + (it.p[1] * k - it.from[1]) * e, it.from[2] + (it.p[2] * k - it.from[2]) * e];
+      let n = it.n, u = it.u, v = it.v;
+      if (e < 1 && !it.stray) {
+        const sw = (1 - e) * 1.5, cs = Math.cos(sw), ss = Math.sin(sw);                 // 渦を巻きながら寄ってくる
+        p = [p[0] * cs + p[2] * ss, p[1], p[2] * cs - p[0] * ss];
+        const th = (1 - e) * it.spin, co = Math.cos(th), si = Math.sin(th);              // 飛んでいる間は文字そのものも回る
+        n = turn(n, it.ax, co, si); u = turn(u, it.ax, co, si); v = turn(v, it.ax, co, si);
+      }
+      p = rot(p); n = rot(n); u = rot(u); v = rot(v);
+      let z = p[2] - camZ;
+      if (z < .16) continue;
+      let x = p[0], y = p[1];
+      if (z < 1.5) { const push = 1 + (1.5 - z) / 1.5 * 2.4; x *= push; y *= push; }     // 近づいた文字は脇へよけて、通り道が開く
+      const s = f / z;
+      const alpha = (it.stray ? .5 * e : opClamp(e * 3)) * opClamp((z - .16) / .8);
+      if (alpha <= .01) continue;
+      list.push({ it, z, sx: cx + x * s, sy: cy - y * s, s, n, u, v, alpha });
+    }
+    list.sort((a, b) => b.z - a.z);
+
+    c.font = op.font; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const LX = -.42, LY = .7, LZ = -.58;   // 左上・手前からの光
+    for (const q of list) {
+      const { it, n, u, v, s } = q;
+      const back = n[2] > 0, sg = back ? -1 : 1;
+      const lit = Math.max(0, (n[0] * LX + n[1] * LY + n[2] * LZ) * sg);
+      const depth = opClamp((q.z - (D - 1.05)) / 2.3);                                    // 奥ほど沈める
+      const shade = opClamp((.5 + .62 * lit) * it.tone * (1 - .45 * depth));
+      const face = mix(mix(P.dark, P.face, shade), P.bg1, it.stray ? .45 : depth * .28);
+      const side = mix(mix(P.dark, P.face, shade * .48), P.bg2, .08 + depth * .22);
+      const m = it.size * s / 100, px = it.size * s;
+      const th = it.size * .26 * s, ex = -n[0] * sg * th, ey = n[1] * sg * th;            // 厚みは奥向きにのびる
+      const layers = Math.max(2, Math.min(18, Math.ceil(Math.hypot(ex, ey) / 1.4)));   // 厚みの段が見えない細かさで重ねる
+      c.globalAlpha = q.alpha;
+      for (let k = layers; k >= 0; k--) {
+        const o = k / layers;
+        c.setTransform(u[0] * m * op.dpr, -u[1] * m * op.dpr, -v[0] * m * op.dpr, v[1] * m * op.dpr, (q.sx + ex * o) * op.dpr, (q.sy + ey * o) * op.dpr);
+        c.fillStyle = col(k ? side : face);
+        c.fillText(it.ch, 0, 4);
+      }
+    }
+    c.setTransform(op.dpr, 0, 0, op.dpr, 0, 0);
+    const veil = opClamp((dp - .5) / .42);   // 球の中＝アプリの世界の色へ
+    if (veil > 0) { c.globalAlpha = veil; c.fillStyle = col(P.app); c.fillRect(0, 0, W, H); }
+    c.globalAlpha = 1;
+  };
   let opTimer = null;
-  const endOpening = () => { clearTimeout(opTimer); splash.classList.add('out'); };
+  const endOpening = () => {
+    clearTimeout(opTimer);
+    if (op.raf) { cancelAnimationFrame(op.raf); op.raf = 0; }
+    if (!RM && !splash.classList.contains('out')) { screen.classList.remove('arrive'); void screen.offsetWidth; screen.classList.add('arrive'); setTimeout(() => screen.classList.remove('arrive'), 900); }
+    splash.classList.add('out');
+  };
+  const opTick = now => {
+    op.raf = 0;
+    if (!op.t0) { op.t0 = now; opSetup(); clearTimeout(opTimer); opTimer = setTimeout(endOpening, OP_T.end + 900); }   // 描き始めてから数え直す
+    const t = now - op.t0;
+    opDraw(Math.min(t, OP_T.end));
+    if (t >= OP_T.end) { endOpening(); return; }
+    op.raf = requestAnimationFrame(opTick);
+  };
   const playOpening = () => {
     clearTimeout(opTimer);
-    splash.classList.remove('out', 'go'); void splash.offsetWidth;
+    if (op.raf) { cancelAnimationFrame(op.raf); op.raf = 0; }
+    splash.classList.remove('out', 'copy', 'dive'); void splash.offsetWidth;
     if (RM) { opTimer = setTimeout(endOpening, 50); return; }
-    splash.classList.add('go');
-    opTimer = setTimeout(endOpening, 2100);
+    op.t0 = 0;
+    op.raf = requestAnimationFrame(opTick);
+    opTimer = setTimeout(endOpening, OP_T.end + 3000);   // 描画が始まらないときの保険
   };
   $('#op-skip').addEventListener('click', endOpening);
   playOpening();
@@ -1725,7 +1936,7 @@
     const risk = !today && st > 0;
     $('#streak').classList.toggle('risk', risk);
     const goalHtml = `<div class="st-goal"><span class="gk">今日の目標</span><span class="gv"><b>${Math.min(tc, goal)}</b> / ${goal}語</span><div class="bar"><i style="width:${Math.min(100, tc / goal * 100).toFixed(0)}%"></i></div><div class="seg" role="group" aria-label="1日の目標の語数">${[5, 10, 20].map(n => `<button class="seg-btn" type="button" data-goal="${n}" aria-pressed="${n === goal}">${n}語</button>`).join('')}</div></div>`;
-    $('#streak').innerHTML = `<div class="st-top"><svg class="st-flame${today ? '' : ' off'}" aria-hidden="true"><use href="#i-flame"/></svg><div class="st-num"><b>${st}</b><span>日連続</span></div><div class="st-side"><span>自己ベスト ${best}日</span><span class="st-today${today ? ' ok' : ''}">${today ? '今日の分 達成' : '今日はまだ'}</span></div></div><ol class="st-week">${week.join('')}</ol><p class="st-msg">${today ? `あと${nextS - st}日で${nextS}日連続。この調子です。` : risk ? `<span class="risk">あと<b>${Math.floor(leftMin / 60)}時間${leftMin % 60}分</b>で、${st}日連続が0日に戻ります。</span>1語だけでも大丈夫。Test か TikTak で仕分けると、つながります。` : '今日は1語だけでも大丈夫。Test か TikTak で仕分けると、連続がはじまります。'}</p>${goalHtml}`;
+    $('#streak').innerHTML = `<div class="st-top"><svg class="st-flame${today ? '' : ' off'}" aria-hidden="true"><use href="#i-flame"/></svg><div class="st-num"><b>${st}</b><span>日連続</span></div><div class="st-side"><span>自己ベスト ${best}日</span><span class="st-today${today ? ' ok' : ''}">${today ? '今日の分 達成' : '今日はまだ'}</span></div></div><ol class="st-week">${week.join('')}</ol><p class="st-msg">${today ? `あと${nextS - st}日で${nextS}日連続。この調子です。` : risk ? `<span class="risk">あと<b>${Math.floor(leftMin / 60)}時間${leftMin % 60}分</b>で、${st}日連続が0日に戻ります。</span>1語だけでも大丈夫。Test か TickTock で仕分けると、つながります。` : '今日は1語だけでも大丈夫。Test か TickTock で仕分けると、連続がはじまります。'}</p>${goalHtml}`;
     // これまでの学習記録
     const days = Object.keys(log.days); const t = log.tests; const last = t[t.length - 1]; const prev = t[t.length - 2];
     const delta = last && prev ? last.pct - prev.pct : 0;
@@ -1787,6 +1998,7 @@
     $('#notify').setAttribute('aria-pressed', String(state.notify));
     $$('[data-dialect]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dialect === state.dialect)));
     $$('[data-theme-opt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeOpt === state.theme)));
+    $$('[data-fz-opt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fzOpt === state.fz)));
     $('#dialect-sample').textContent = '例：' + byId('afford').tips[state.dialect];
   };
   const openAccount = () => { renderAccount(); $$('.view').forEach(v => v.classList.toggle('on', v === acctView)); acctView.scrollTop = 0; buzz(6); };
@@ -1799,6 +2011,14 @@
     save(); toast(pw ? '保存しました（デモではパスワードは保存しません）' : '保存しました');
   });
   $('#f-plan-btn').addEventListener('click', () => toast('プランの変更はデモでは省略しています'));
+  // 文字の大きさ（標準／大きめ／特大）: .screen の --fz に入れて、読む文字だけが calc(◯px * var(--fz)) で大きくなる
+  const FZ = { std: 1, lg: 1.15, xl: 1.3 };
+  const applyFz = () => {
+    screen.style.setProperty('--fz', String(FZ[state.fz] || 1)); screen.dataset.fz = state.fz;
+    $$('[data-fz-opt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fzOpt === state.fz)));
+  };
+  $$('[data-fz-opt]').forEach(b => b.addEventListener('click', () => { state.fz = b.dataset.fzOpt; save(); applyFz(); toast({ std: '文字の大きさを標準にしました', lg: '文字を大きめにしました', xl: '文字を特大にしました' }[state.fz]); }));
+  applyFz();
   const setTheme = t => { state.theme = t; save(); applyTheme(); };
   $$('[data-theme-opt]').forEach(b => b.addEventListener('click', () => { setTheme(b.dataset.themeOpt); toast({ dark: 'ダークモードにしました', light: 'ライトモードにしました', auto: '端末の設定に合わせます' }[state.theme]); }));
   $('#theme-quick').addEventListener('click', () => { setTheme(themeNow() === 'light' ? 'dark' : 'light'); buzz(8); });
@@ -1893,10 +2113,10 @@
   $('#t-start').addEventListener('click', () => { buzz(10); startTest(); });
   $('#t-config').addEventListener('click', () => { endReview(); showSetup(); });
 
-  // テスト後の復習セッション（仕様書 10/1）: ①TikTakで高速復習 → ②Wordsで詳しく理解 → ③もう一度ミニテスト
+  // テスト後の復習セッション（仕様書 10/1）: ①TickTockで高速復習 → ②Wordsで詳しく理解 → ③もう一度ミニテスト
   const review = { ids: [], step: 0 };
-  const RV_STEPS = ['TikTakで高速復習', 'Wordsで詳しく理解', 'もう一度ミニテスト'];
-  const RV_BTN = ['TikTakで高速復習をはじめる', 'Wordsで詳しく見る', 'ミニテストをはじめる'];
+  const RV_STEPS = ['TickTockで高速復習', 'Wordsで詳しく理解', 'もう一度ミニテスト'];
+  const RV_BTN = ['TickTockで高速復習をはじめる', 'Wordsで詳しく見る', 'ミニテストをはじめる'];
   const renderReview = none => {
     const slot = $('#rv-slot');
     if (!review.step) { slot.innerHTML = none ? '<p class="rv-none">今回は、復習したほうがよい単語はありません。この調子です。</p>' : ''; return; }
@@ -1932,8 +2152,8 @@
     $$('.stamp', tcard).forEach(s => s.style.opacity = 0);
     // 英語→日本語: 表＝発音記号・単語・英語の例文／裏＝意味。日本語→英語: 表＝意味・日本語の例文／裏＝単語（タップで発音）
     tcard.classList.toggle('ja', ja);
-    $('#t-word').textContent = ja ? w.meaning : w.word; $('#t-ipa').textContent = ja ? '' : w.ipa;
-    $('#t-meaning').innerHTML = ja ? `<button class="ans" type="button" data-say="${esc(w.word)}">${esc(w.word)}</button><span class="ans-ipa">${esc(w.ipa)}</span>` : esc(w.meaning);
+    $('#t-word').textContent = ja ? w.meaning : w.word; $('#t-ipa').textContent = ja ? '' : w.ipa; $('#t-kana').innerHTML = ja ? '' : kanaHtml(w);
+    $('#t-meaning').innerHTML = ja ? `<button class="ans" type="button" data-say="${esc(w.word)}">${esc(w.word)}</button><span class="ans-ipa">${esc(w.ipa)}</span><span class="ans-kana kana">${kanaHtml(w)}</span>` : esc(w.meaning);
     $('#t-ex').innerHTML = exHtml(w.ex.en); $('#t-exja').textContent = w.ex.ja;
     $('#t-exf').innerHTML = ja ? esc(w.ex.ja) : exHtml(w.ex.en);
     $('.flip-hint', tcard).textContent = ja ? 'タップで英語を見る' : 'タップで意味を見る';
@@ -1957,7 +2177,7 @@
       ${r.fresh.length ? `<div class="rs-new"><span>新しいごほうび：</span>${r.fresh.map(x => `<span>${esc(x.name)}</span>`).join('')}</div>` : ''}`;
     if (!RM) requestAnimationFrame(() => requestAnimationFrame(() => { const fg = $('#rs-card .fg'); if (fg) fg.style.strokeDashoffset = off.toFixed(1); }));
     // 「もう少し続けたい」「明日も開きたい」へつなぐ一言
-    $('#rs-next').textContent = tc >= goal ? `今日の目標は達成。明日も開くと${st + 1}日連続です。` : testPool().length ? `あと${goal - tc}語で、今日の目標（${goal}語）に届きます。もう一回いけそうです。` : `今日の目標まであと${goal - tc}語。TikTak で仕分けても数えられます。`;
+    $('#rs-next').textContent = tc >= goal ? `今日の目標は達成。明日も開くと${st + 1}日連続です。` : testPool().length ? `あと${goal - tc}語で、今日の目標（${goal}語）に届きます。もう一回いけそうです。` : `今日の目標まであと${goal - tc}語。TickTock で仕分けても数えられます。`;
   };
   // 結果カードを画像にする（1080×1350・SNS の縦長にそのまま載る大きさ）
   const drawShare = r => {
@@ -2117,12 +2337,13 @@
   };
   tcard.addEventListener('pointerdown', e => {
     if (e.target.closest('button')) return;
-    test.drag = { x: e.clientX, y: e.clientY, moved: false };
+    if (test.drag && !e.isPrimary) return;   // 2本目の指は使わない（2本指はピンチ拡大に任せる）
+    test.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
     tcard.classList.remove('settle');
     try { tcard.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointer */ }
   });
   tcard.addEventListener('pointermove', e => {
-    if (!test.drag) return;
+    if (!test.drag || test.drag.id !== e.pointerId) return;
     const dx = e.clientX - test.drag.x, dy = e.clientY - test.drag.y;
     if (Math.hypot(dx, dy) > 6) test.drag.moved = true;
     tcard.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx * .05}deg)`;
@@ -2134,7 +2355,7 @@
     $('.stamp.no', tcard).style.opacity = !horiz && dy > 0 ? k(dy) : 0;
   });
   const endDrag = e => {
-    if (!test.drag) return;
+    if (!test.drag || test.drag.id !== e.pointerId) return;
     const dx = e.clientX - test.drag.x, dy = e.clientY - test.drag.y;
     const moved = test.drag.moved; test.drag = null;
     const horiz = Math.abs(dx) > Math.abs(dy);
@@ -2148,7 +2369,13 @@
     if (!moved) { test.flipped = !test.flipped; tcard.classList.toggle('flipped', test.flipped); buzz(6); }
   };
   tcard.addEventListener('pointerup', endDrag);
-  tcard.addEventListener('pointercancel', endDrag);
+  // 2本指になってブラウザが操作を取り消したとき（ピンチ拡大）は、評価せずに引っぱっていたカードをそっと元の位置へ戻す
+  tcard.addEventListener('pointercancel', () => {
+    if (!test.drag) return;
+    test.drag = null;
+    tcard.classList.add('settle'); tcard.style.transform = '';
+    $$('.stamp', tcard).forEach(x => x.style.opacity = 0);
+  });
   const showInfo = () => { const id = test.queue[test.i]; if (!id) return; buzz(8); openSheet('kaisetsu', byId(id)); };
   $('#t-again').addEventListener('click', () => { endReview(); showSetup(); });
   tcard.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); speakWord(b.dataset.say, b); } });
@@ -2171,7 +2398,7 @@
     detail: {
       title: '単語ページの使い方',
       fig: `<svg viewBox="0 0 220 150"><rect x="50" y="4" width="120" height="142" rx="16" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M50 40a36 36 0 0 0 36-36H66a16 16 0 0 0-16 16z" fill="var(--c-pos)" stroke="#fff" stroke-width="2"/><path d="M170 40a36 36 0 0 1-36-36h20a16 16 0 0 1 16 16z" fill="var(--c-syn)" opacity=".4"/><path d="M50 110a36 36 0 0 1 36 36H66a16 16 0 0 1-16-16z" fill="var(--c-core)" opacity=".4"/><path d="M170 110a36 36 0 0 0-36 36h20a16 16 0 0 0 16-16z" fill="var(--c-kai)" opacity=".4"/><path d="M108 80l34 34M134 114h8v-8" stroke="var(--cyan)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="80" r="8" fill="var(--cyan)" opacity=".85"/><text x="56" y="56" font-size="11" fill="currentColor">↖ ここが開く</text><text x="6" y="22" font-size="11" fill="var(--c-pos)">品詞</text><text x="174" y="22" font-size="11" fill="var(--c-syn)">類義語</text><text x="2" y="142" font-size="11" fill="var(--c-core)">コア</text><text x="174" y="142" font-size="11" fill="var(--c-kai)">解説</text></svg>`,
-      items: ['四隅をタップすると開きます。左上＝品詞の違い、右上＝類義語、左下＝コアイメージ、右下＝解説', '指で斜めに引っぱっても開きます。地図をずらすように、引いた向きの反対側の角が開きます（右下へ引く→左上）', '左右に払うと、前後の単語へ', '下のおさるさんで、覚え方とちかさんの動画']
+      items: ['四隅をタップすると開きます。左上＝品詞、右上＝類義語、左下＝コアイメージ、右下＝解説', '指で斜めに引っぱっても開きます。地図をずらすように、引いた向きの反対側の角が開きます（右下へ引く→左上）', '左右に払うと、前後の単語へ', '上の「動画」でちかさんの動画、下のおさるさんで覚え方']
     },
     test: {
       title: 'Test の使い方',
@@ -2223,7 +2450,7 @@
   });
   video.addEventListener('playing', () => { video.classList.add('on'); clipBtn.classList.remove('paused'); });
 
-  // 四隅＝左上 品詞の違い／右上 類義語／左下 コアイメージ（別ページ）／右下 解説。サル＝おさるさんの覚え方
+  // 四隅＝左上 品詞／右上 類義語／左下 コアイメージ（別ページ）／右下 解説。サル＝おさるさんの覚え方
   const CORNERS = { tl: 'pos', tr: 'syn', bl: 'core', br: 'kaisetsu' };
   const useIc = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
   // 方言モード（仕様書 10/1）: 解説と覚え方を、標準語／関西弁／名古屋弁の文面と音声で
@@ -2239,11 +2466,13 @@
   };
   const kaiText = w => (w.kaisetsuD && w.kaisetsuD[state.dialect]) || w.kaisetsu;
   const SHEETS = {
-    pos: { t: '品詞の違い', c: 'var(--c-pos)', ic: 'i-doc', body: w => `<p class="sh-lead">${esc(w.word)} の仲間の形（タップで発音）</p><ul class="forms">${w.forms.map(f => `<li class="${f[0] === w.word ? 'me' : ''}"><button class="say" type="button" data-say="${esc(f[0])}">${esc(f[0])}</button><span class="pos">${esc(f[1])}</span><span class="m">${esc(f[2])}</span></li>`).join('')}</ul>` },
+    pos: { t: '品詞', c: 'var(--c-pos)', ic: 'i-doc', body: w => `<p class="sh-lead">${esc(w.word)} の仲間の形（タップで発音）</p><ul class="forms">${w.forms.map(f => `<li class="${f[0] === w.word ? 'me' : ''}"><button class="say" type="button" data-say="${esc(f[0])}">${esc(f[0])}</button><span class="pos">${esc(f[1])}</span><span class="m">${esc(f[2])}</span></li>`).join('')}</ul>` },
     syn: { t: '類義語', c: 'var(--c-syn)', ic: 'i-rings', body: w => `<p class="sh-lead">${esc(w.word)} と似た言葉と、その違い</p><ul class="syns">${w.syn.map(x => `<li><div class="top"><button class="say" type="button" data-say="${esc(x[0])}">${esc(x[0])}</button><span class="m">${esc(x[1])}</span></div><p class="diff">${esc(x[2])}</p></li>`).join('')}</ul>` },
     kaisetsu: { t: '解説', c: 'var(--c-kai)', ic: 'i-book', body: w => `<p class="sh-lead"><b>${esc(w.word)}</b>　${esc(w.meaning)}</p>${dialectBar('解説')}<div class="ja-text" id="ja-text">${kaiText(w).map(x => `<p>${esc(x)}</p>`).join('')}</div>${w.nuance ? `<div class="nuance-box"><span class="k">Nuance</span><b>${esc(w.nuance[0])}</b>　${esc(w.nuance[1])}</div>` : ''}${DIALECT_NOTE}` },
     share: { t: '結果をシェア', c: 'var(--cyan)', ic: 'i-share', body: x => `<img class="sh-img" src="${x.url}" alt="今回の結果の画像"><a class="ghost-btn primary sh-save" href="${x.url}" download="sarutan-${dayKey()}.png">画像を保存する</a><p class="sh-text" id="sh-text">${esc(x.text).replace(/\n/g, '<br>')}</p><button class="ghost-btn sh-copy" type="button" data-copy-share="1">文章をコピー</button><p class="sh-note">この端末では直接シェアできないため、画像を保存して SNS に投稿してください。スマホでは「結果をシェア」から、そのまま Instagram や X に送れます。</p>` },
-    tips: { t: 'おさるさんの覚え方', c: 'var(--c-tips)', ic: 'i-monkey', body: w => `<p class="sh-lead">${esc(w.word)}</p>${dialectBar('覚え方')}<div class="bubble ja-text" id="ja-text">${esc(w.tips[state.dialect])}</div>${ytHtml(w)}${DIALECT_NOTE}` }
+    tips: { t: 'おさるさんの覚え方', c: 'var(--c-tips)', ic: 'i-monkey', body: w => `<p class="sh-lead">${esc(w.word)}</p>${dialectBar('覚え方')}<div class="bubble ja-text" id="ja-text">${esc(w.tips[state.dialect])}</div>${DIALECT_NOTE}` },
+    // 動画は Tips から分けて、単語ページ上の「動画」ボタンから開く
+    yt: { t: 'ちかさんの動画', c: 'var(--c-tips)', ic: 'i-play', body: w => ytHtml(w) }
   };
   let sheetKind = null; let sheetWord = null;
   const openSheet = (k, w) => {
@@ -2256,7 +2485,7 @@
     sheetEl.hidden = false;
     $('.sheet-close', sheetEl).focus({ preventScroll: true });
   };
-  const closeSheet = () => { if (!sheetEl.hidden && 'speechSynthesis' in window) speechSynthesis.cancel(); sheetEl.hidden = true; sheetKind = null; sheetWord = null; };
+  const closeSheet = () => { if (!sheetEl.hidden && 'speechSynthesis' in window) speechSynthesis.cancel(); if (sheetKind === 'yt') $('#sheet-body').innerHTML = ''; sheetEl.hidden = true; sheetKind = null; sheetWord = null; };   // 動画は閉じたら止める
   const fillTips = w => { if (sheetKind === 'tips' && sheetWord === w) openSheet('tips', w); };
   sheetEl.addEventListener('click', e => {
     if (e.target.closest('[data-sheet="close"]')) { closeSheet(); return; }
@@ -2271,7 +2500,7 @@
   const SP_POS = [[25, 15], [75, 15], [25, 85], [75, 85]];
   const openSphere = w => {
     $('#sp-map').innerHTML = `<svg class="sp-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${SP_POS.map(q => `<line x1="50" y1="50" x2="${q[0]}" y2="${q[1]}"/>`).join('')}</svg>
-      <div class="sp-core"><img class="sp-bg" src="${w.img}" alt=""><button class="sp-word" type="button" data-say="${esc(w.word)}">${esc(w.word)}</button><span class="sp-ipa">${esc(w.ipa)}</span><span class="sp-k">コアイメージ</span><b class="sp-phrase">${esc(w.core.phrase)}</b><span class="sp-sub">${esc(w.core.sub)}</span></div>
+      <div class="sp-core"><img class="sp-bg" src="${w.img}" alt=""><button class="sp-word" type="button" data-say="${esc(w.word)}">${esc(w.word)}</button><span class="sp-ipa">${esc(w.ipa)}</span><span class="sp-kana kana">${kanaHtml(w)}</span><span class="sp-k">コアイメージ</span><b class="sp-phrase">${esc(w.core.phrase)}</b><span class="sp-sub">${esc(w.core.sub)}</span></div>
       ${w.core.senses.map((x, k) => `<button class="sp-sense" type="button" data-say="${esc(x[1].replace(/[[\]]/g, ''))}" style="left:${SP_POS[k][0]}%;top:${SP_POS[k][1]}%;--d:${k * .08}s"><span class="sp-ic">${icon(x[3])}</span><b>${esc(x[0])}</b><span class="en">${exHtml(x[1])}</span><span class="ja">${esc(x[2])}</span></button>`).join('')}`;
     $('#sp-ety').innerHTML = `<span class="k">語源</span>${esc(w.ety)}`;
     video.pause();
@@ -2306,6 +2535,8 @@
     prepareVideo(w);
     clipBtn.classList.remove('paused');
     $('#d-ipa').textContent = w.ipa;
+    $('#d-kana').innerHTML = kanaHtml(w);
+    $('#d-yt').hidden = !YT[w.id];   // 動画があるのは explore・genuine・silly
     $('#d-word').textContent = w.word;
     $('#d-meaning').textContent = w.meaning;
     $('#d-ex').innerHTML = exHtml(w.ex.en);
@@ -2342,6 +2573,7 @@
     else if (a === 'next') showWord(detail.i + 1);
     else if (a === 'speak-ex') speakWord(detail.word.ex.en.replace(/[[\]]/g, ''), b);
     else if (a === 'tips') { buzz(8); openSheet('tips', detail.word); }
+    else if (a === 'yt') { buzz(8); openSheet('yt', detail.word); }
     else if (a === 'play' && video.src) {
       if (video.paused) video.play().catch(() => {}); else video.pause();
       clipBtn.classList.toggle('paused', video.paused);
@@ -2395,14 +2627,15 @@
   detailEl.addEventListener('pointercancel', endPtr);
   detailEl.addEventListener('click', e => { if (performance.now() - detail.dragEnd < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
 
-  /* ---------- TikTak: 5秒で次の単語へ流れる縦フィード ---------- */
-  const TK_DWELL = 5000;   // 仕様書（9/23）: 5秒で下の単語に自動的に切り替わる
-  const TK_VIDEO = 3000;   // 仕様書: 単語のイメージ動画が3秒流れる（その後は止めて単語を読ませる）
-  const TK_REVEAL = 1800;  // 意味が出るまでの間（思い出す時間）
+  /* ---------- TickTock: 5秒で次の単語へ流れる縦フィード ---------- */
+  const TK_SECS = [5, 4, 3];   // 仕様書（9/23）: 5秒で下の単語に自動的に切り替わる。テンポは 5→4→3秒 と試せる（既定5秒）
+  const TK_REVEAL = .36;       // 意味が出るまでの間（思い出す時間）＝表示秒数の約36%（5秒なら1.8秒）
+  const TK_EX = .1;            // 例文は早めに出す（仕様書 11/12）＝表示秒数の約10%（5秒なら0.5秒）
+  const tkDwell = () => state.tkSec * 1000;   // 1語の表示時間。動画は止めずに、この時間でちょうど1回流れ終わるようにする
   const tkView = $('#view-tiktak');
   const tkFeed = $('#tk-feed');
   const tkBar = $('#tk-bar');
-  const tk = { list: [], i: 0, order: 'random', rvKey: '', vidDone: false, tally: { ok: 0, no: 0 }, active: false, paused: false, t0: 0, elapsed: 0, raf: null, drag: null, hinted: false };
+  const tk = { list: [], i: 0, order: 'random', rvKey: '', tally: { ok: 0, no: 0 }, active: false, paused: false, t0: 0, elapsed: 0, raf: null, drag: null, hinted: false, hintT: 0 };
   const tkItems = () => $$('.tk-item', tkFeed);
   const tkCur = () => tkItems()[tk.i];
   const tkBuild = () => {
@@ -2425,9 +2658,10 @@
         <div class="tk-caption">
           <div class="tk-user">@sarutan<span class="tk-freq">動画 ${w.freq}回</span></div>
           <div class="tk-word">${esc(w.word)}</div>
-          <div class="tk-ipa">${esc(w.ipa)}</div>
+          <div class="tk-ipa">${esc(w.ipa)}<span class="kana">${kanaHtml(w)}</span></div>
           <div class="tk-meaning">${esc(w.meaning)}</div>
           <p class="tk-ex">${exHtml(w.ex.en)}</p>
+          <p class="tk-exja">${esc(w.ex.ja)}</p>
           <div class="tk-tags">${w.meaning.split(/[・、,]/).map(m => '#' + esc(m.trim())).join(' ')} #${esc(w.net[0][0])}</div>
         </div>
       </article>`).join('');
@@ -2438,29 +2672,47 @@
     tkItems().forEach((el, k) => { el.style.setProperty('--k', k - tk.i); el.classList.toggle('cur', k === tk.i); });
     $('#tk-count').textContent = `${tk.i + 1} / ${tk.list.length} ・ ✓${tk.tally.ok} ✗${tk.tally.no}`;
   };
+  // 動画の速さ＝動画の長さ ÷ 表示秒数（0.6〜1.6）。長さが分かってから設定する → ちょうど1回流れ終わる瞬間に次の単語へ切り替わる
+  const tkRate = v => {
+    const d = v.duration;
+    if (!d || !isFinite(d)) return;
+    const r = Math.min(1.6, Math.max(.6, d / state.tkSec));
+    v.defaultPlaybackRate = r; v.playbackRate = r;
+  };
   const tkVideo = (el, w) => {
     const v = $('.tk-video', el);
     if (!w.vid || w.vidFailed) return null;
     if (!v.src) {
+      v.preload = 'auto';   // 切り替えの前に先読みしておく
       try { if (!vidCache[w.id]) vidCache[w.id] = URL.createObjectURL(b64toBlob(w.vid)); v.src = vidCache[w.id]; }
       catch (e) { v.src = w.vid; }
+      v.addEventListener('loadedmetadata', () => tkRate(v));
+      v.addEventListener('loadeddata', () => v.classList.add('on'));   // 最初の1コマが出たらポスターと差し替えておく（切り替えでちらつかない）
       v.addEventListener('playing', () => v.classList.add('on'));
       v.addEventListener('error', () => { v.classList.remove('on'); v.removeAttribute('src'); }, { once: true });
     }
+    tkRate(v);
     return v;
   };
   const tkShow = () => {
     const w = tk.list[tk.i];
     const el = tkCur();
     if (!w || !el) return;
-    tkItems().forEach(x => { if (x !== el) { $('.tk-video', x).pause(); $('.tk-video', x).classList.remove('on'); x.classList.remove('revealed', 'stamped'); } });
-    el.classList.remove('revealed');
+    // 前の語の動画は、スライド（0.5秒）の間は止めずに流し続け、スライドが終わってから止める
+    tkItems().forEach(x => {
+      if (x === el) return;
+      x.classList.remove('revealed', 'exon', 'stamped');
+      const xv = $('.tk-video', x);
+      clearTimeout(xv._tkStop);
+      if (!xv.paused) xv._tkStop = setTimeout(() => { if (tkCur() !== x) xv.pause(); }, RM ? 0 : 520);
+    });
+    el.classList.remove('revealed', 'exon');
     tkLayout();
     const v = tkVideo(el, w);
-    if (v) { try { v.currentTime = 0; } catch (e) { /* not loaded yet */ } if (!tk.paused) v.play().catch(() => {}); }
+    if (v) { clearTimeout(v._tkStop); try { v.currentTime = 0; } catch (e) { /* not loaded yet */ } if (!tk.paused) v.play().catch(() => {}); }
     const nel = tkItems()[tk.i + 1];
     if (nel) tkVideo(nel, tk.list[tk.i + 1]);   // 次の動画を先に読んでおく
-    tk.t0 = performance.now(); tk.elapsed = 0; tk.vidDone = false;
+    tk.t0 = performance.now(); tk.elapsed = 0;
     tkBar.style.width = '0%';
   };
   const tkGo = i => {
@@ -2475,10 +2727,11 @@
     tk.raf = null;
     if (!tk.active || tk.paused) return;
     const elapsed = tk.elapsed + (now - tk.t0);
-    tkBar.style.width = Math.min(100, elapsed / TK_DWELL * 100) + '%';
-    if (elapsed >= TK_REVEAL) { const el = tkCur(); if (el) el.classList.add('revealed'); }
-    if (elapsed >= TK_VIDEO && !tk.vidDone) { tk.vidDone = true; const el = tkCur(); if (el) $('.tk-video', el).pause(); }
-    if (elapsed >= TK_DWELL) tkGo(tk.i + 1);
+    const dwell = tkDwell();
+    tkBar.style.width = Math.min(100, elapsed / dwell * 100) + '%';
+    if (elapsed >= dwell * TK_EX) { const el = tkCur(); if (el) el.classList.add('exon'); }
+    if (elapsed >= dwell * TK_REVEAL) { const el = tkCur(); if (el) el.classList.add('revealed'); }
+    if (elapsed >= dwell) tkGo(tk.i + 1);
     tk.raf = requestAnimationFrame(tkTick);
   };
   const tkRun = () => { if (!tk.raf) tk.raf = requestAnimationFrame(tkTick); };
@@ -2488,7 +2741,7 @@
     tkView.classList.toggle('paused', p);
     const el = tkCur(); const v = el && $('.tk-video', el);
     if (p) { tk.elapsed += performance.now() - tk.t0; if (v) v.pause(); }
-    else { tk.t0 = performance.now(); if (v && v.src && !tk.vidDone) v.play().catch(() => {}); tkRun(); }
+    else { tk.t0 = performance.now(); if (v && v.src) v.play().catch(() => {}); tkRun(); }
   };
   const tkStart = () => {
     if (tk.active) return;
@@ -2515,18 +2768,19 @@
   });
   tkFeed.addEventListener('pointerdown', e => {
     if (e.target.closest('button')) return;
-    tk.drag = { y: e.clientY, moved: false };
+    if (tk.drag && !e.isPrimary) return;   // 2本目の指は使わない（2本指はピンチ拡大に任せる）
+    tk.drag = { id: e.pointerId, y: e.clientY, moved: false };
     tkFeed.classList.add('dragging');
     try { tkFeed.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointer */ }
   });
   tkFeed.addEventListener('pointermove', e => {
-    if (!tk.drag) return;
+    if (!tk.drag || tk.drag.id !== e.pointerId) return;
     const dy = e.clientY - tk.drag.y;
     if (Math.abs(dy) > 8) tk.drag.moved = true;
     tkFeed.style.transform = `translateY(${dy * .6}px)`;
   });
   const tkEnd = e => {
-    if (!tk.drag) return;
+    if (!tk.drag || tk.drag.id !== e.pointerId) return;
     const dy = e.clientY - tk.drag.y; const moved = tk.drag.moved; tk.drag = null;
     tkFeed.classList.remove('dragging'); tkFeed.style.transform = '';
     if (dy < -60) { buzz(8); tkGo(tk.i + 1); return; }   // 上スワイプ＝次の単語
@@ -2550,6 +2804,20 @@
       setTimeout(() => { el.classList.remove('stamped'); if (tk.active && tk.i === at) tkGo(at + 1); }, RM ? 0 : 450);
     }
     if (b.dataset.act === 'detail') { tkStop(); openDetail(tk.list, tk.i); }
+  });
+  // テンポ: 押すたびに 5秒 → 4秒 → 3秒 → 5秒。いまの語を頭から流し直して、動画の速さ・意味の出る時間・ヒントの文言を合わせる
+  const tkTempoUi = () => {
+    const s = state.tkSec; const nx = TK_SECS[(TK_SECS.indexOf(s) + 1) % TK_SECS.length];
+    $('#tk-tempo-t').textContent = s + '秒';
+    $('#tk-tempo').setAttribute('aria-label', `切り替えの速さ。いまは${s}秒。押すと${nx}秒`);
+    $('#tk-hint').textContent = `${s}秒で次へ。右のボタンで仕分け／タップで一時停止`;
+  };
+  tkTempoUi();
+  $('#tk-tempo').addEventListener('click', () => {
+    state.tkSec = TK_SECS[(TK_SECS.indexOf(state.tkSec) + 1) % TK_SECS.length]; save(); buzz(6);
+    tkTempoUi();
+    const h = $('#tk-hint'); h.classList.remove('off'); clearTimeout(tk.hintT); tk.hintT = setTimeout(() => h.classList.add('off'), 2400);
+    if (tk.active) { tkItems().forEach(el => { const v = $('.tk-video', el); if (v.src) tkRate(v); }); tkShow(); tkRun(); }
   });
   $('#tk-rv-next').addEventListener('click', () => { buzz(10); tkStop(); reviewNext(); });
   $('#tk-rv-x').addEventListener('click', () => { endReview(); tkBuild(); tk.paused = false; tkView.classList.remove('paused'); tkShow(); tkRun(); });
