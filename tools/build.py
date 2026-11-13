@@ -3,6 +3,7 @@
 
   {{IMG:name}} → assets/clip-<name>.jpg（必須）
   {{VID:name}} → assets/clip-<name>.mp4（無ければ空文字＝静止画にフォールバック）
+  {{AUD:name}} → assets/voice-<name>.mp3（無ければ空文字＝端末の読み上げにフォールバック）
 
   index.html    … <!DOCTYPE html> で包んだ完全な文書。GitHub Pages・ローカル・配布用
   artifact.html … 包まない断片。claude.ai Artifact 公開用（公開時に向こうが包む）
@@ -25,6 +26,9 @@ def data_uri(kind: str, name: str) -> str:
         if not path.exists():
             sys.exit(f"missing asset: {path}")
         return "data:image/jpeg;base64," + base64.b64encode(path.read_bytes()).decode()
+    if kind == "AUD":
+        path = ASSETS / f"voice-{name}.mp3"
+        return "data:audio/mpeg;base64," + base64.b64encode(path.read_bytes()).decode() if path.exists() else ""
     path = ASSETS / f"clip-{name}.mp4"
     if not path.exists():
         print(f"  (no video for {name}; still image only)")
@@ -47,7 +51,7 @@ def wrap(fragment: str) -> str:
 
 def main() -> None:
     html = TEMPLATE.read_text(encoding="utf-8")
-    html, n = re.subn(r"\{\{(IMG|VID):([a-z0-9_-]+)\}\}", lambda m: data_uri(m.group(1), m.group(2)), html)
+    html, n = re.subn(r"\{\{(IMG|VID|AUD):([a-z0-9_-]+)\}\}", lambda m: data_uri(m.group(1), m.group(2)), html)
     OUT_FRAGMENT.write_text(html, encoding="utf-8")
     OUT_FULL.write_text(wrap(html), encoding="utf-8")
     for out in (OUT_FULL, OUT_FRAGMENT):

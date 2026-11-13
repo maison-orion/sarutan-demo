@@ -1017,7 +1017,7 @@
     <h1>さる単</h1>
     <p>英語学習者の、英語学習者による、英語学習者のための単語帳。動く試作です。</p>
     <ol>
-      <li><b>Words</b> → 単語をタップ。四隅（品詞／類義語／コアイメージと語源／解説）、上の「動画」、サルの Tips。上に引くと動画、下に引くと Tips。例文も音声で聞けて（声は女性／男性）、解説は方言でも</li>
+      <li><b>Words</b> → 単語をタップ。四隅（品詞／類義語／コアイメージと語源／解説）、上の「動画」、サルの Tips。下に引くと動画、上に引くと Tips。例文も音声で聞けて（声は切り替えられます）、解説は方言でも</li>
       <li><b>TickTock</b> → 5秒で次の単語へ。右の「わかった／わからない」で仕分け</li>
       <li><b>Test</b> → 出題を設定してスタート。↑わかった ←惜しい ↓わからない →解説。終わると結果カード（シェアできる）と復習</li>
       <li><b>Progress</b> → 連続日数と1日の目標・ごほうび（アイコンの飾り・名前のバッジ・称号）・学習記録・スペシャル画像</li>
@@ -1218,7 +1218,7 @@
             <div class="sp-demo"><button class="ghost-btn" type="button" id="sp-add">＋30分 進める（デモ）</button><button class="link-btn" type="button" id="sp-reset">戻す</button></div>
           </div>
           <p class="demo-note" id="demo-note">学習日数・連続記録・正答率には、デモ用の仮の記録が入っています。</p>
-          <p class="version">さる単 デモ v0.9（11/13 更新）</p>
+          <p class="version">さる単 デモ v0.9.1（11/13 更新）</p>
         </section>
 
         <!-- アカウント・設定（Progress のユーザーカードから開く下層ページ） -->
@@ -1257,7 +1257,7 @@
             </div>
           </div>
           <div class="setting stack">
-            <div class="lbl">音声の声<small>デモでは端末の声です。本番は Chika さんの声（AI）と男性の声に差し替えます。</small></div>
+            <div class="lbl">音声の声<small id="voice-note">単語と例文の読み上げに使う声です。</small></div>
             <div class="seg" role="group" aria-label="音声の声">
               <button class="seg-btn" type="button" data-voice-opt="f" aria-pressed="true">女性</button>
               <button class="seg-btn" type="button" data-voice-opt="m" aria-pressed="false">男性</button>
@@ -1910,9 +1910,34 @@
   const cheerReward = r => cheer(`ごほうび「${r.name}」を手に入れた！`, `${r.kind === 'frame' ? 'アイコンのまわりに飾りがつきました' : '名前のうしろにバッジがつきました'}。Progress の「ごほうび」で、いつでも付け替えられます。`, `ごほうび<span class="nw">「${esc(r.name)}」</span>を<span class="nw">手に入れた！</span>`);
 
   /* ---------- speech ---------- */
-  // 声（女性／男性）。デモでは端末の英語の声から選ぶ。本番は録音（Chika さんの声（AI）と男性の声）に差し替える:
-  // VOICE_CLIPS に `${state.voice}:${text}` → 音声の URL を入れると、その録音を再生する（無いものは端末の読み上げ）
+  // 声（f＝Chika さん／m＝おさるさん）。単語と例文は AI で作った声を鳴らす（tools/build_voice.py が assets/voice-*.mp3 を作り、tools/build.py がうめこむ）。
+  // VOICE_CLIPS に `${state.voice}:${text}` → 音声の URL があれば、それを再生する（無いもの＝類義語など、まだ作っていない声は端末の読み上げ）
+  const VOICE_SRC = {   /* 単語ごとに [単語, 例文]。音声がまだ無いものは空文字になる */
+    f: {
+      explore: ['{{AUD:f-explore-w}}', '{{AUD:f-explore-ex}}'],
+      qualified: ['{{AUD:f-qualified-w}}', '{{AUD:f-qualified-ex}}'],
+      reliable: ['{{AUD:f-reliable-w}}', '{{AUD:f-reliable-ex}}'],
+      silly: ['{{AUD:f-silly-w}}', '{{AUD:f-silly-ex}}'],
+      afford: ['{{AUD:f-afford-w}}', '{{AUD:f-afford-ex}}'],
+      genuine: ['{{AUD:f-genuine-w}}', '{{AUD:f-genuine-ex}}']
+    },
+    m: {
+      explore: ['{{AUD:m-explore-w}}', '{{AUD:m-explore-ex}}'],
+      qualified: ['{{AUD:m-qualified-w}}', '{{AUD:m-qualified-ex}}'],
+      reliable: ['{{AUD:m-reliable-w}}', '{{AUD:m-reliable-ex}}'],
+      silly: ['{{AUD:m-silly-w}}', '{{AUD:m-silly-ex}}'],
+      afford: ['{{AUD:m-afford-w}}', '{{AUD:m-afford-ex}}'],
+      genuine: ['{{AUD:m-genuine-w}}', '{{AUD:m-genuine-ex}}']
+    }
+  };
   const VOICE_CLIPS = {};
+  WORDS.forEach(w => ['f', 'm'].forEach(g => {
+    const src = VOICE_SRC[g][w.id] || [];
+    if (src[0]) VOICE_CLIPS[g + ':' + w.word] = src[0];
+    if (src[1]) VOICE_CLIPS[g + ':' + w.ex.en.replace(/[[\]]/g, '')] = src[1];
+  }));
+  const VOICE_HAS = { f: Object.keys(VOICE_CLIPS).some(k => k.startsWith('f:')), m: Object.keys(VOICE_CLIPS).some(k => k.startsWith('m:')) };
+  const VOICE_LABEL = { f: VOICE_HAS.f ? 'Chika さん' : '女性', m: VOICE_HAS.m ? 'おさるさん' : '男性' };
   const VOICE_NAMES = {
     f: ['Samantha', 'Ava', 'Allison', 'Susan', 'Karen', 'Zira', 'Aria', 'Jenny', 'Google US English'],
     m: ['Aaron', 'Alex', 'Daniel', 'Evan', 'Nathan', 'Reed', 'Tom', 'Fred', 'David', 'Mark', 'Guy', 'Arthur', 'Google UK English Male']
@@ -2131,7 +2156,10 @@
     $$('[data-dialect]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dialect === state.dialect)));
     $$('[data-theme-opt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeOpt === state.theme)));
     $$('[data-fz-opt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fzOpt === state.fz)));
-    $$('[data-voice-opt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.voiceOpt === state.voice)));
+    $$('[data-voice-opt]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.voiceOpt === state.voice)); b.textContent = VOICE_LABEL[b.dataset.voiceOpt]; });
+    $('#voice-note').textContent = VOICE_HAS.f && VOICE_HAS.m ? '単語と例文は、Chika さんとおさるさんの声（AI で作った声）で聞けます。ほかの読み上げは端末の声です。'
+      : VOICE_HAS.f ? '単語と例文は、Chika さんの声（AI で作った声）で聞けます。男性の声は準備中で、いまは端末の声です。'
+      : 'デモでは端末の声です。本番は Chika さんの声（AI）と男性の声に差し替えます。';
     $('#dialect-sample').textContent = '例：' + byId('afford').tips[state.dialect];
     renderOnbNow();
   };
@@ -2160,7 +2188,7 @@
   $$('[data-voice-opt]').forEach(b => b.addEventListener('click', () => {
     state.voice = b.dataset.voiceOpt === 'm' ? 'm' : 'f'; save();
     $$('[data-voice-opt]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    toast(state.voice === 'm' ? '声を男性にしました' : '声を女性にしました');
+    toast(`声を${VOICE_LABEL[state.voice]}にしました`);
   }));
 
   /* ---------- はじめての流れ: レベルチェック → コース → プラン（仕様書 11/13） ---------- */
@@ -2672,7 +2700,7 @@
     detail: {
       title: '単語ページの使い方',
       fig: `<svg viewBox="0 0 220 150"><rect x="50" y="4" width="120" height="142" rx="16" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M50 40a36 36 0 0 0 36-36H66a16 16 0 0 0-16 16z" fill="var(--c-pos)" stroke="#fff" stroke-width="2"/><path d="M170 40a36 36 0 0 1-36-36h20a16 16 0 0 1 16 16z" fill="var(--c-syn)" opacity=".4"/><path d="M50 110a36 36 0 0 1 36 36H66a16 16 0 0 1-16-16z" fill="var(--c-core)" opacity=".4"/><path d="M170 110a36 36 0 0 0-36 36h20a16 16 0 0 0 16-16z" fill="var(--c-kai)" opacity=".4"/><path d="M108 80l34 34M134 114h8v-8" stroke="var(--cyan)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="80" r="8" fill="var(--cyan)" opacity=".85"/><text x="56" y="56" font-size="11" fill="currentColor">↖ ここが開く</text><text x="6" y="22" font-size="11" fill="var(--c-pos)">品詞</text><text x="174" y="22" font-size="11" fill="var(--c-syn)">類義語</text><text x="2" y="142" font-size="11" fill="var(--c-core)">コア</text><text x="174" y="142" font-size="11" fill="var(--c-kai)">解説</text><path d="M110 24V8M105 13l5-5 5 5" stroke="var(--cyan)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="110" y="36" font-size="10" text-anchor="middle" fill="var(--cyan)">動画</text><path d="M110 126v16M105 137l5 5 5-5" stroke="var(--c-tips)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="110" y="120" font-size="10" text-anchor="middle" fill="var(--c-tips)">Tips</text></svg>`,
-      items: ['四隅をタップすると開きます。左上＝品詞、右上＝類義語、左下＝コアイメージ、右下＝解説', '指で斜めに引っぱっても開きます。地図をずらすように、引いた向きの反対側の角が開きます（右下へ引く→左上）', '左右に払うと、前後の単語へ。上に引くと動画、下に引くと Tips', '上の「動画」でちかさんの動画、下のおさるさんで覚え方']
+      items: ['四隅をタップすると開きます。左上＝品詞、右上＝類義語、左下＝コアイメージ、右下＝解説', '指で斜めに引っぱっても開きます。地図をずらすように、引いた向きの反対側の角が開きます（右下へ引く→左上）', '左右に払うと、前後の単語へ。下に引くと動画、上に引くと Tips', '上の「動画」でちかさんの動画、下のおさるさんで覚え方']
     },
     test: {
       title: 'Test の使い方',
@@ -2863,19 +2891,19 @@
   });
 
   // 1本指で引っぱる（仕様書 9/23 追記: 2本指ではなく1本指）。Google Maps のように、斜めに引くと反対側の角（隠れていた面）が開く。
-  // ほぼ真横に払ったときは前後の単語へ。ほぼ真上に引くと動画、ほぼ真下に引くと Tips。引いている間は開く予定の角を光らせる。タップで開くのは今までどおり
+  // ほぼ真横に払ったときは前後の単語へ。ほぼ真下に引くと動画、ほぼ真上に引くと Tips（11/13 に上下を入れ替え）。引いている間は開く予定の角を光らせる。タップで開くのは今までどおり
   const cornerFor = (dx, dy) => (dy > 0 ? 't' : 'b') + (dx > 0 ? 'l' : 'r');
   const swipeKind = (dx, dy) => {
     const ax = Math.abs(dx); const ay = Math.abs(dy);
     if (Math.hypot(dx, dy) < 60) return null;
     if (Math.min(ax, ay) / Math.max(ax, ay) >= .45) return 'corner';   // 縦横どちらにも動いた＝斜め
     if (ax > ay) return 'word';
-    return dy < 0 ? 'up' : 'down';   // ほぼ真上＝動画、ほぼ真下＝Tips
+    return dy < 0 ? 'up' : 'down';   // ほぼ真下＝動画、ほぼ真上＝Tips
   };
   const peek = k => {
     $$('.corner', detailEl).forEach(c => c.classList.toggle('peek', c.dataset.corner === k));
-    $('#d-yt').classList.toggle('peek', k === 'up' && !$('#d-yt').hidden);   // 動画のない単語では光らせない
-    $('.monkey', detailEl).classList.toggle('peek', k === 'down');
+    $('#d-yt').classList.toggle('peek', k === 'down' && !$('#d-yt').hidden);   // 動画のない単語では光らせない
+    $('.monkey', detailEl).classList.toggle('peek', k === 'up');
   };
   detailEl.addEventListener('pointerdown', e => {
     if (detail.drag) return;   // 2本目以降の指は使わない
@@ -2901,8 +2929,8 @@
     const dx = e.clientX - d.x; const dy = e.clientY - d.y; const k = swipeKind(dx, dy);
     if (k === 'corner') openCorner(cornerFor(dx, dy));
     else if (k === 'word') showWord(detail.i + (dx < 0 ? 1 : -1));
-    else if (k === 'up' && detail.word) { buzz(10); if (YT[detail.word.id]) openSheet('yt', detail.word); else toast('この単語の動画は準備中です'); }
-    else if (k === 'down' && detail.word) { buzz(10); openSheet('tips', detail.word); }
+    else if (k === 'down' && detail.word) { buzz(10); if (YT[detail.word.id]) openSheet('yt', detail.word); else toast('この単語の動画は準備中です'); }
+    else if (k === 'up' && detail.word) { buzz(10); openSheet('tips', detail.word); }
   };
   detailEl.addEventListener('pointerup', endPtr);
   detailEl.addEventListener('pointercancel', endPtr);
