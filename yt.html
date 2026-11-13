@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ちかさんの動画</title>
+<!-- アプリ（iOS）用の中継ページ。アプリの中から YouTube を直接うめこむと「エラー 153」で再生を断られるので、
+     https のこのページを間にはさむ。受け取るのは動画の ID（v）と開始秒（start）だけ。 -->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  .yt-relay { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var v = q.get('v') || '';
+  var s = parseInt(q.get('start') || '0', 10);
+  if (!/^[A-Za-z0-9_-]{11}$/.test(v)) return;
+  if (!(s >= 0)) s = 0;
+  var f = document.createElement('iframe');
+  f.className = 'yt-relay';
+  f.src = 'https://www.youtube-nocookie.com/embed/' + v + '?start=' + s + '&playsinline=1&rel=0';
+  f.title = 'ちかさんの動画';
+  f.allow = 'encrypted-media; picture-in-picture';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.allowFullscreen = true;
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
