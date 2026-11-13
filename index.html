@@ -118,7 +118,7 @@
   }
   @media (max-width: 900px) { .studio-note { display: none; } }
 
-  /* ---------- 起動の演出（11/12 MTG）: アルファベットが集まって球体になり、その中へ入っていく ---------- */
+  /* ---------- 起動の演出（11/12 MTG・11/13 仕様書）: アルファベットが集まって球体になり、その中へ入っていく。題は「Opti-」を球体の上に大きく ---------- */
   .splash {
     position: absolute; inset: 0; z-index: 100; overflow: hidden; background: rgb(var(--op-bg2)); transition: opacity .45s ease, visibility .45s;
     --op-bg1: 17, 28, 70; --op-bg2: 3, 5, 13; --op-face: 238, 243, 255; --op-dark: 44, 58, 112; --op-core: 12, 20, 54; --op-glow: 90, 200, 255; --op-ink: 243, 246, 255;
@@ -126,13 +126,15 @@
   :root[data-theme="light"] .splash { --op-bg1: 247, 247, 243; --op-bg2: 203, 206, 200; --op-face: 255, 255, 252; --op-dark: 138, 143, 140; --op-core: 168, 172, 168; --op-glow: 255, 255, 255; --op-ink: 20, 37, 74; }
   .splash.out { opacity: 0; visibility: hidden; }
   .splash .op-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .splash .op-copy { position: absolute; left: 0; right: 0; top: 69%; display: flex; flex-direction: column; align-items: center; gap: 12px; color: rgb(var(--op-ink)); opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .7s var(--ease); pointer-events: none; }
+  .splash .op-title { position: absolute; left: 0; right: 0; top: 41%; margin: 0; text-align: center; font-family: 'Sora', var(--font); font-size: min(30cqw, 34cqh, 150px); font-weight: 800; letter-spacing: -.035em; line-height: 1; color: #fff; text-shadow: 0 2px 30px rgba(var(--op-bg2), .55); opacity: 0; transform: translateY(-50%) scale(.94); transition: opacity .55s ease, transform 1.1s var(--ease); pointer-events: none; }
+  :root[data-theme="light"] .splash .op-title { text-shadow: 0 1px 2px rgba(84, 90, 86, .3), 0 6px 30px rgba(84, 90, 86, .5); }
+  .splash.copy .op-title { opacity: 1; transform: translateY(-50%); }
+  .splash.dive .op-title { opacity: 0; transform: translateY(-50%) scale(1.6); transition: opacity .3s ease-in, transform .55s ease-in; }
+  .splash .op-copy { position: absolute; left: 22px; right: 96px; bottom: calc(var(--bottom-inset) + 26px); display: flex; flex-direction: column; align-items: flex-start; gap: 7px; color: rgb(var(--op-ink)); opacity: 0; transform: translateY(10px); transition: opacity .5s ease .12s, transform .7s var(--ease) .12s; pointer-events: none; }
   .splash.copy .op-copy { opacity: 1; transform: none; }
-  .splash.dive .op-copy { opacity: 0; transform: scale(1.3); transition: opacity .28s ease-in, transform .5s ease-in; }
-  .splash .op-name { display: flex; align-items: center; gap: 8px; font-size: 30px; font-weight: 800; letter-spacing: .1em; line-height: 1; }
-  .splash .op-name svg { width: 26px; height: 26px; }
-  .splash .op-tag { font-size: 11.5px; font-weight: 800; letter-spacing: .34em; margin-right: -.34em; }
-  .splash .op-tag-ja { margin-top: -4px; font-size: 11px; font-weight: 500; letter-spacing: .22em; margin-right: -.22em; opacity: .6; }
+  .splash.dive .op-copy { opacity: 0; transition: opacity .25s ease-in; }
+  .splash .op-tag { font-family: 'Sora', var(--font); font-size: 11.5px; font-weight: 800; letter-spacing: .3em; }
+  .splash .op-tag-ja { font-size: 10.5px; font-weight: 500; letter-spacing: .2em; opacity: .62; }
   .splash .skip { position: absolute; right: 18px; bottom: calc(var(--bottom-inset) + 22px); padding: 6px 10px; border: 0; background: none; color: rgb(var(--op-ink)); font-size: 12px; font-weight: 600; opacity: .6; }
   .splash.dive .skip { opacity: 0; }
   /* 球体の中へ入ったあと、アプリの画面が奥からふわっと現れる */
@@ -900,6 +902,71 @@
   .tk-prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
   .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+  /* ---------- はじめての人向けの流れ: レベルチェック → コース → プラン（仕様書 11/13）。起動の演出(100)より下、ほかの全部より上 ---------- */
+  .onb { position: absolute; inset: 0; z-index: 90; display: flex; flex-direction: column; overflow: hidden; background: radial-gradient(90% 50% at 85% 0%, var(--glow), transparent 70%), var(--bg); color: var(--ink); animation: fade .3s; }
+  .onb[hidden] { display: none; }
+  .onb-top { flex: none; display: flex; align-items: center; gap: 10px; padding: calc(var(--top-inset) + 2px) 14px 6px 8px; }
+  .onb-back { flex: none; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ink-2); }
+  .onb-back[hidden] { display: grid; visibility: hidden; }
+  .onb-back svg { width: 22px; height: 22px; }
+  .onb-prog { flex: 1; min-width: 0; height: 8px; border-radius: 999px; background: rgba(var(--ink-rgb), .12); overflow: hidden; }
+  .onb-prog i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), rgba(var(--accent-rgb), .55)); transition: width .35s var(--ease); }
+  .onb-skip { flex: none; min-height: 40px; padding: 0 6px; border: 0; background: none; color: var(--ink-2); font-size: calc(13px * var(--fz, 1)); font-weight: 600; }
+  .onb-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 22px 12px; display: flex; flex-direction: column; }
+  .onb-body > .onb-in { margin: auto 0; width: 100%; animation: rise .35s var(--ease) both; }
+  .onb-body > .onb-in.top { margin: 0; }
+  .onb-eyebrow { margin: 0 0 12px; font-family: 'Sora', var(--font); font-size: calc(11px * var(--fz, 1)); font-weight: 600; letter-spacing: .24em; color: var(--cyan); }
+  .onb-h, .onb-p { word-break: auto-phrase; line-break: strict; }
+  .onb-h { margin: 0; font-family: 'Sora', var(--font); font-size: calc(27px * var(--fz, 1)); font-weight: 800; line-height: 1.3; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .onb-p { margin: 12px 0 0; font-size: calc(15px * var(--fz, 1)); line-height: 1.7; color: var(--ink-2); }
+  .onb-note { margin: 14px 0 0; font-size: calc(12px * var(--fz, 1)); line-height: 1.6; color: var(--ink-3); }
+  .onb-count { margin: 0 0 18px; font-family: 'Sora', var(--font); font-size: calc(14px * var(--fz, 1)); font-weight: 600; letter-spacing: .12em; color: var(--ink-2); text-align: center; }
+  .onb-word { margin: 0; text-align: center; font-family: 'Sora', var(--font); font-size: min(calc(44px * var(--fz, 1)), 12.5cqw); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; overflow-wrap: anywhere; }
+  .onb-word-line { display: block; width: 44px; height: 3px; margin: 18px auto 0; border-radius: 3px; background: var(--cyan); opacity: .7; }
+  .onb-lv { margin: 6px 0 0; font-family: 'Sora', var(--font); font-size: min(calc(64px * var(--fz, 1)), 15cqw); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; background: linear-gradient(120deg, var(--ink) 20%, var(--cyan)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+  .onb-sub { margin: 14px 0 0; font-size: calc(15px * var(--fz, 1)); font-weight: 600; }
+  .onb-opts { display: grid; gap: 10px; margin: 18px 0 0; }
+  .onb-opt { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; padding: 13px 14px; text-align: left; color: inherit; border: 1px solid var(--line); border-radius: 16px; background: rgba(var(--card-rgb), .5); transition: border-color .2s, background .2s, transform .1s; }
+  .onb-opt:active { transform: scale(.985); }
+  .onb-opt[aria-checked="true"] { border-color: var(--cyan); background: rgba(var(--accent-rgb), .13); }
+  .onb-radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--ink-3); display: grid; place-items: center; transition: border-color .2s; }
+  .onb-radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); transform: scale(0); transition: transform .2s var(--pop); }
+  .onb-opt[aria-checked="true"] .onb-radio { border-color: var(--cyan); }
+  .onb-opt[aria-checked="true"] .onb-radio::after { transform: scale(1); }
+  .onb-opt-t { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: calc(16px * var(--fz, 1)); font-weight: 700; line-height: 1.35; }
+  .onb-opt-d { display: block; margin-top: 3px; font-size: calc(12px * var(--fz, 1)); line-height: 1.5; color: var(--ink-2); }
+  .onb-price { display: block; margin-top: 2px; font-family: 'Sora', var(--font); font-size: calc(14px * var(--fz, 1)); font-weight: 600; color: var(--ink-2); }
+  .onb-price b { font-size: calc(22px * var(--fz, 1)); font-weight: 800; color: var(--ink); }
+  .onb-badge { padding: 1px 8px; border-radius: 999px; background: var(--cyan); color: var(--on-ink); font-size: calc(11px * var(--fz, 1)); font-weight: 700; line-height: 1.6; }
+  .onb-foot { flex: none; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 22px calc(var(--bottom-inset) + 16px); }
+  .onb-foot.pair { flex-direction: row; gap: 12px; }
+  .onb-btn { flex: 1; min-height: calc(54px * var(--fz, 1)); padding: 0 18px; border: 1px solid transparent; border-radius: 16px; background: var(--cyan); color: var(--on-ink); font-size: calc(16px * var(--fz, 1)); font-weight: 700; transition: transform .1s, filter .2s, background .2s; }
+  .onb-btn:active { transform: scale(.98); }
+  .onb-btn:disabled { background: rgba(var(--ink-rgb), .12); color: var(--ink-3); cursor: default; transform: none; }
+  .onb-btn.line { background: none; border-color: var(--line); color: var(--ink); }
+  .onb-foot.pair .onb-btn { min-height: calc(60px * var(--fz, 1)); }
+  .onb-later { min-height: 40px; padding: 0 8px; border: 0; background: none; color: var(--ink-2); font-size: calc(13px * var(--fz, 1)); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .onb-now { margin: 0 0 8px; }
+  .onb-now div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--line-soft); font-size: 14px; }
+  .onb-now dt { color: var(--ink-2); flex: none; }
+  .onb-now dd { margin: 0; text-align: right; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+  .onb button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  @media (max-height: 700px) {
+    .onb-top { padding-top: calc(var(--top-inset) - 4px); }
+    .onb-body { padding-top: 6px; }
+    .onb-eyebrow { margin-bottom: 6px; }
+    .onb-h { font-size: calc(24px * var(--fz, 1)); }
+    .onb-sub { margin-top: 8px; }
+    .onb-opts { gap: 6px; margin-top: 10px; }
+    .onb-opt { padding: 8px 12px; }
+    .onb-opt-d { margin-top: 1px; }
+    .onb-p { margin-top: 8px; line-height: 1.6; }
+    .onb-foot { padding-top: 6px; padding-bottom: calc(var(--bottom-inset) + 10px); }
+  }
+  .d-yt.peek { transform: scale(1.14); filter: brightness(1.35); border-color: var(--cyan); transition: transform .2s var(--pop), filter .2s; }
+  .monkey { transition: transform .2s var(--pop), filter .2s; }
+  .monkey.peek { transform: translateX(-50%) scale(1.18); filter: brightness(1.35); }
+
   @keyframes fade { from { opacity: 0; } }
   @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
   @keyframes slideIn { from { opacity: 0; transform: translateX(36px); } }
@@ -952,7 +1019,7 @@
     <h1>さる単</h1>
     <p>英語学習者の、英語学習者による、英語学習者のための単語帳。動く試作です。</p>
     <ol>
-      <li><b>Words</b> → 単語をタップ。四隅（品詞／類義語／コアイメージと語源／解説）、上の「動画」、サルの Tips。例文も音声で聞けて、解説は方言でも</li>
+      <li><b>Words</b> → 単語をタップ。四隅（品詞／類義語／コアイメージと語源／解説）、上の「動画」、サルの Tips。上に引くと動画、下に引くと Tips。例文も音声で聞けて（声は女性／男性）、解説は方言でも</li>
       <li><b>TickTock</b> → 5秒で次の単語へ。右の「わかった／わからない」で仕分け</li>
       <li><b>Test</b> → 出題を設定してスタート。↑わかった ←惜しい ↓わからない →解説。終わると結果カード（シェアできる）と復習</li>
       <li><b>Progress</b> → 連続日数と1日の目標・ごほうび（アイコンの飾り・名前のバッジ・称号）・学習記録・スペシャル画像</li>
@@ -966,12 +1033,23 @@
       <!-- 起動の演出: アルファベットが集まって球体になり、その中へ入る -->
       <div class="splash" id="splash">
         <canvas class="op-cv" id="op-cv" aria-hidden="true"></canvas>
+        <p class="op-title" aria-hidden="true">Opti-</p>
         <div class="op-copy" aria-hidden="true">
-          <div class="op-name"><svg><use href="#i-monkey"/></svg>さる単</div>
           <div class="op-tag">WORDS BUILD WORLDS.</div>
           <div class="op-tag-ja">言葉が、世界を広げる。</div>
         </div>
         <button class="skip" type="button" id="op-skip">スキップ</button>
+      </div>
+
+      <!-- はじめての人向け: レベルチェック → コース → プラン -->
+      <div class="onb" id="onb" role="dialog" aria-modal="true" aria-label="はじめての設定" hidden>
+        <div class="onb-top">
+          <button class="onb-back" type="button" id="onb-back" aria-label="前の画面へ戻る" hidden><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+          <div class="onb-prog" id="onb-prog" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="onb-bar"></i></div>
+          <button class="onb-skip" type="button" id="onb-skip">あとで</button>
+        </div>
+        <div class="onb-body" id="onb-body"></div>
+        <div class="onb-foot" id="onb-foot"></div>
       </div>
 
       <main class="views">
@@ -1142,7 +1220,7 @@
             <div class="sp-demo"><button class="ghost-btn" type="button" id="sp-add">＋30分 進める（デモ）</button><button class="link-btn" type="button" id="sp-reset">戻す</button></div>
           </div>
           <p class="demo-note" id="demo-note">学習日数・連続記録・正答率には、デモ用の仮の記録が入っています。</p>
-          <p class="version">さる単 デモ v0.8（11/12 更新）</p>
+          <p class="version">さる単 デモ v0.9（11/13 更新）</p>
         </section>
 
         <!-- アカウント・設定（Progress のユーザーカードから開く下層ページ） -->
@@ -1181,6 +1259,13 @@
             </div>
           </div>
           <div class="setting stack">
+            <div class="lbl">音声の声<small>デモでは端末の声です。本番は Chika さんの声（AI）と男性の声に差し替えます。</small></div>
+            <div class="seg" role="group" aria-label="音声の声">
+              <button class="seg-btn" type="button" data-voice-opt="f" aria-pressed="true">女性</button>
+              <button class="seg-btn" type="button" data-voice-opt="m" aria-pressed="false">男性</button>
+            </div>
+          </div>
+          <div class="setting stack">
             <div class="lbl">解説の方言<small>単語ページの「解説」と「覚え方」に効きます</small></div>
             <div class="seg" role="group" aria-label="解説の方言">
               <button class="seg-btn" type="button" data-dialect="std" aria-pressed="true">標準語</button>
@@ -1190,7 +1275,13 @@
           </div>
           <p class="dialect-note" id="dialect-sample"></p>
           <p class="sec-title">デモ用</p>
+          <dl class="onb-now" id="onb-now" aria-label="いまの学習設定">
+            <div><dt>コース</dt><dd id="onb-now-course">未設定</dd></div>
+            <div><dt>レベル</dt><dd id="onb-now-level">未設定</dd></div>
+            <div><dt>プラン</dt><dd id="onb-now-plan">未設定</dd></div>
+          </dl>
           <div class="rows">
+            <button class="arow" type="button" id="onb-reopen"><span>レベルチェックとコース選びをもう一度</span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
             <button class="arow" type="button" id="replay-open"><span>起動の演出をもう一度見る</span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
             <button class="arow" type="button" id="coach-reset"><span>操作の説明をもう一度出す</span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
             <button class="arow" type="button" id="log-reset"><span>学習記録を最初の状態に戻す</span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
@@ -1518,6 +1609,8 @@
     testPrefs: { scope: 'all', dir: 'en', order: 'random' },
     reward: { frame: 'glow', badge: 'fire7', goal: 10 },
     coach: { detail: false, test: false },
+    onb: { done: false, level: 0, known: 0, course: '', plan: '' },
+    voice: 'f',
     log: null };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -1531,10 +1624,12 @@
     if (saved.testPrefs) Object.assign(state.testPrefs, saved.testPrefs);
     if (saved.reward) Object.assign(state.reward, saved.reward);
     if (saved.coach) Object.assign(state.coach, saved.coach);
+    if (saved.onb) Object.assign(state.onb, saved.onb);
+    if (saved.voice === 'm') state.voice = 'm';
     if (saved.log && saved.log.days) state.log = saved.log;
   } catch (e) { /* storage unavailable: run from defaults */ }
   const save = () => {
-    try { localStorage.setItem(KEY, JSON.stringify({ dialect: state.dialect, notify: state.notify, theme: state.theme, fz: state.fz, tkSec: state.tkSec, ratings: state.ratings, user: state.user, testPrefs: state.testPrefs, reward: state.reward, coach: state.coach, log: state.log })); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ dialect: state.dialect, notify: state.notify, theme: state.theme, fz: state.fz, tkSec: state.tkSec, ratings: state.ratings, user: state.user, testPrefs: state.testPrefs, reward: state.reward, coach: state.coach, onb: state.onb, voice: state.voice, log: state.log })); } catch (e) { /* ignore */ }
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -1560,7 +1655,7 @@
   /* ---------- splash ---------- */
   // 起動の演出（11/12 MTG）: アルファベットが四方から集まって球体になる → 言葉の球体の中へ入る → アプリ。スキップ可
   const splash = $('#splash');
-  const OP_T = { gather: 1400, copy: 1000, dive: 2050, end: 2850 };   // ミリ秒。集まる → 題が出る → 中へ入る → 終わり
+  const OP_T = { gather: 1700, copy: 1350, dive: 3250, end: 4200 };   // ミリ秒。集まる → 題が出る → 中へ入る → 終わり（仕様書 11/13: 4秒程度・前より約1.5秒長く）
   const op = { raf: 0, t0: 0, items: null, pal: null, ctx: null, w: 0, h: 0, dpr: 1, font: '' };
   const opClamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
   const opBuild = () => {
@@ -1817,11 +1912,46 @@
   const cheerReward = r => cheer(`ごほうび「${r.name}」を手に入れた！`, `${r.kind === 'frame' ? 'アイコンのまわりに飾りがつきました' : '名前のうしろにバッジがつきました'}。Progress の「ごほうび」で、いつでも付け替えられます。`, `ごほうび<span class="nw">「${esc(r.name)}」</span>を<span class="nw">手に入れた！</span>`);
 
   /* ---------- speech ---------- */
+  // 声（女性／男性）。デモでは端末の英語の声から選ぶ。本番は録音（Chika さんの声（AI）と男性の声）に差し替える:
+  // VOICE_CLIPS に `${state.voice}:${text}` → 音声の URL を入れると、その録音を再生する（無いものは端末の読み上げ）
+  const VOICE_CLIPS = {};
+  const VOICE_NAMES = {
+    f: ['Samantha', 'Ava', 'Allison', 'Susan', 'Karen', 'Zira', 'Aria', 'Jenny', 'Google US English'],
+    m: ['Aaron', 'Alex', 'Daniel', 'Evan', 'Nathan', 'Reed', 'Tom', 'Fred', 'David', 'Mark', 'Guy', 'Arthur', 'Google UK English Male']
+  };
+  const VOICE_PITCH = { f: 1.05, m: .6 };   // 名前で見つからないとき、既定の声の高さで違いを出す
+  let enVoices = [];
+  const loadVoices = () => {
+    try { enVoices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); } catch (e) { enVoices = []; }
+    return enVoices;
+  };
+  if ('speechSynthesis' in window) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { /* ignore */ } }   // 声の一覧は遅れて届く
+  const pickVoice = g => {
+    const list = enVoices.length ? enVoices : loadVoices();
+    for (const n of VOICE_NAMES[g]) {
+      const re = new RegExp('(^|[^A-Za-z])' + n.replace(/ /g, '\\s+') + '([^A-Za-z]|$)', 'i');
+      const v = list.find(x => re.test(x.name)); if (v) return v;
+    }
+    return null;
+  };
+  let clipAudio = null;
   const speakWord = (text, btn) => {
+    const mark = on => { if (btn) btn.classList.toggle('speaking', on); };
+    if (clipAudio) { clipAudio.pause(); clipAudio = null; }
+    const clip = VOICE_CLIPS[state.voice + ':' + text];
+    if (clip) {
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      const a = new Audio(clip); clipAudio = a;
+      a.onplay = () => mark(true); a.onended = a.onerror = () => mark(false);
+      a.play().catch(() => mark(false));
+      return;
+    }
     if (!('speechSynthesis' in window)) { toast('この端末では音声を再生できません'); return; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US'; u.rate = .9;
+    const v = pickVoice(state.voice);
+    if (v) { u.voice = v; u.lang = v.lang; u.pitch = 1; } else u.pitch = VOICE_PITCH[state.voice];
     if (btn) { u.onstart = () => btn.classList.add('speaking'); u.onend = u.onerror = () => btn.classList.remove('speaking'); }
     speechSynthesis.speak(u);
   };
@@ -2003,7 +2133,9 @@
     $$('[data-dialect]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dialect === state.dialect)));
     $$('[data-theme-opt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeOpt === state.theme)));
     $$('[data-fz-opt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fzOpt === state.fz)));
+    $$('[data-voice-opt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.voiceOpt === state.voice)));
     $('#dialect-sample').textContent = '例：' + byId('afford').tips[state.dialect];
+    renderOnbNow();
   };
   const openAccount = () => { renderAccount(); $$('.view').forEach(v => v.classList.toggle('on', v === acctView)); acctView.scrollTop = 0; buzz(6); };
   $('#me-card').addEventListener('click', openAccount);
@@ -2026,6 +2158,146 @@
   const setTheme = t => { state.theme = t; save(); applyTheme(); };
   $$('[data-theme-opt]').forEach(b => b.addEventListener('click', () => { setTheme(b.dataset.themeOpt); toast({ dark: 'ダークモードにしました', light: 'ライトモードにしました', auto: '端末の設定に合わせます' }[state.theme]); }));
   $('#theme-quick').addEventListener('click', () => { setTheme(themeNow() === 'light' ? 'dark' : 'light'); buzz(8); });
+  // 音声の声（女性／男性）: 切り替えても勝手に音は出さない
+  $$('[data-voice-opt]').forEach(b => b.addEventListener('click', () => {
+    state.voice = b.dataset.voiceOpt === 'm' ? 'm' : 'f'; save();
+    $$('[data-voice-opt]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    toast(state.voice === 'm' ? '声を男性にしました' : '声を女性にしました');
+  }));
+
+  /* ---------- はじめての流れ: レベルチェック → コース → プラン（仕様書 11/13） ---------- */
+  const ONB_WORDS = ['borrow', 'weather', 'crowded', 'explore', 'afford', 'reliable', 'genuine', 'reluctant', 'meticulous', 'ubiquitous'];
+  const ONB_LEVEL_MSG = ['', '基本の単語から始めます', '日常でよく使う単語から始めます', '言いたいことを広げる単語から始めます', 'ネイティブらしい表現から始めます'];
+  const ONB_COURSES = [
+    { id: 'travel', name: '旅行・海外生活', desc: '空港・ホテル・買い物で使う単語' },
+    { id: 'daily', name: '日常会話', desc: '友だちや同僚との会話で使う単語' },
+    { id: 'toeic', name: 'TOEIC', desc: '仕事とテストでよく出る単語' },
+    { id: 'toefl', name: 'TOEFL', desc: '留学と講義でよく出る単語' }
+  ];
+  const ONB_PLANS = [
+    { id: 'one', name: '1コース', price: 300, desc: 'えらんだコースだけ学べます' },
+    { id: 'all', name: '全コースセット', price: 500, desc: 'すべてのコースが学べます', rec: true }
+  ];
+  const ONB_UNITS = 14;   // 進み具合の目盛り: 案内1 + チェック10 + 結果1 + コース1 + プラン1
+  const onbEl = $('#onb'); const onbBody = $('#onb-body'); const onbFoot = $('#onb-foot');
+  const onb = { s: 'intro', q: 0, ans: [], level: 0, known: 0, course: '', plan: '', hist: [] };
+  const levelOf = n => (n <= 2 ? 1 : n <= 5 ? 2 : n <= 8 ? 3 : 4);
+  const courseName = id => (ONB_COURSES.find(c => c.id === id) || {}).name || '';
+  const planLabel = id => { const p = ONB_PLANS.find(x => x.id === id); return p ? `${p.name}（月${p.price}円）` : ''; };
+  function renderOnbNow() {
+    const o = state.onb;
+    $('#onb-now-course').textContent = courseName(o.course) || '未設定';
+    $('#onb-now-level').textContent = o.level ? `Level ${o.level}` : '未設定';
+    $('#onb-now-plan').textContent = planLabel(o.plan) || '未設定';
+  }
+  const onbUnit = () => (onb.s === 'intro' ? 1 : onb.s === 'check' ? 1 + onb.q + 1 : onb.s === 'result' ? 12 : onb.s === 'course' ? 13 : 14);
+  const onbGo = (s, q = 0) => { onb.hist.push({ s: onb.s, q: onb.q }); onb.s = s; onb.q = q; renderOnb(); };
+  const onbBack = () => {
+    const h = onb.hist.pop(); if (!h) return;
+    onb.s = h.s; onb.q = h.q;
+    if (onb.s === 'check') onb.ans.length = onb.q;   // 戻った問いは答え直す
+    renderOnb();
+  };
+  const optHtml = (list, cur, label) => `<div class="onb-opts" role="radiogroup" aria-label="${label}">${list.map((c, i) => `<button class="onb-opt" type="button" role="radio" aria-checked="${c.id === cur}" tabindex="${c.id === cur || (!cur && i === 0) ? 0 : -1}" data-opt="${c.id}"><span class="onb-radio" aria-hidden="true"></span><span><span class="onb-opt-t">${c.name}${c.rec ? '<span class="onb-badge">おすすめ</span>' : ''}</span>${c.price ? `<span class="onb-price">月<b>${c.price}</b>円</span>` : ''}<span class="onb-opt-d">${c.desc}</span></span></button>`).join('')}</div>`;
+  function renderOnb() {
+    const s = onb.s; const unit = onbUnit();
+    $('#onb-bar').style.width = Math.round(unit / ONB_UNITS * 100) + '%';
+    $('#onb-prog').setAttribute('aria-valuenow', String(Math.round(unit / ONB_UNITS * 100)));
+    $('#onb-back').hidden = s === 'intro';
+    let body = ''; let foot = ''; let pair = false; let focus = '';
+    if (s === 'intro') {
+      body = `<div class="onb-in"><p class="onb-eyebrow">LEVEL CHECK</p><h2 class="onb-h" id="onb-h">まず、いまの単語力をチェック</h2><p class="onb-p">10個の単語に「知ってる／知らない」で答えるだけ。30秒ほどで終わります。</p></div>`;
+      foot = `<button class="onb-btn" type="button" data-go="start">はじめる</button><button class="onb-later" type="button" data-go="later">あとでやる</button>`;
+    } else if (s === 'check') {
+      body = `<div class="onb-in"><p class="onb-count" aria-live="polite">${onb.q + 1} / ${ONB_WORDS.length}</p><h2 class="onb-word" id="onb-h" lang="en">${ONB_WORDS[onb.q]}</h2><i class="onb-word-line" aria-hidden="true"></i></div>`;
+      foot = `<button class="onb-btn line" type="button" data-ans="0">知らない</button><button class="onb-btn" type="button" data-ans="1">知ってる</button>`; pair = true;
+    } else if (s === 'result') {
+      body = `<div class="onb-in"><p class="onb-eyebrow">YOUR LEVEL</p><h2 class="onb-h" id="onb-h"><span class="sr-only">あなたのレベルは </span><span class="onb-lv">Level ${onb.level}</span></h2><p class="onb-sub">知っている単語 ${onb.known} / ${ONB_WORDS.length}</p><p class="onb-p">${ONB_LEVEL_MSG[onb.level]}</p><p class="onb-note">レベルの名前と分け方は仮のものです</p></div>`;
+      foot = `<button class="onb-btn" type="button" data-go="course">コースをえらぶ</button>`;
+    } else if (s === 'course') {
+      body = `<div class="onb-in top"><p class="onb-eyebrow">COURSE</p><h2 class="onb-h" id="onb-h">学ぶコースをえらぶ</h2><p class="onb-p">あとから設定で変えられます</p>${onb.level ? `<p class="onb-sub">Level ${onb.level} から始まります</p>` : ''}${optHtml(ONB_COURSES, onb.course, '学ぶコース')}</div>`;
+      foot = `<button class="onb-btn" type="button" data-go="plan"${onb.course ? '' : ' disabled'}>次へ</button>`;
+    } else {
+      body = `<div class="onb-in top"><p class="onb-eyebrow">PLAN</p><h2 class="onb-h" id="onb-h">プランをえらぶ</h2>${optHtml(ONB_PLANS, onb.plan, 'プラン')}<p class="onb-note">金額は仮です。デモではお支払いは発生しません。</p></div>`;
+      foot = `<button class="onb-btn" type="button" data-go="finish">このプランではじめる</button><button class="onb-later" type="button" data-go="finish-later">あとで決める</button>`;
+    }
+    onbBody.innerHTML = body; onbBody.scrollTop = 0;
+    onbFoot.innerHTML = foot; onbFoot.classList.toggle('pair', pair);
+    if (RM) $$('.onb-in', onbBody).forEach(e => { e.style.animation = 'none'; });
+    onbEl.setAttribute('aria-labelledby', 'onb-h');
+    const first = $('button:not([disabled])', onbFoot) || $('.onb-opt[tabindex="0"]', onbBody);
+    if (first) first.focus({ preventScroll: true });
+  }
+  const showOnb = () => {
+    Object.assign(onb, { s: 'intro', q: 0, ans: [], level: 0, known: 0, course: state.onb.course, plan: state.onb.plan || 'all', hist: [] });
+    if (!state.onb.plan) onb.plan = 'all';
+    onbEl.hidden = false; renderOnb();
+  };
+  const closeOnb = (msgOk) => {
+    state.onb.done = true; save(); onbEl.hidden = true; renderOnbNow();
+    if (msgOk) {
+      const c = courseName(state.onb.course); const lv = state.onb.level ? `Level ${state.onb.level}` : '';
+      if (c && lv) toast(`「${c}」コース・${lv} から始めます`);
+      else if (c) toast(`「${c}」コースから始めます`);
+      else if (lv) toast(`${lv} から始めます`);
+    }
+  };
+  const onbFinish = withPlan => {
+    const o = state.onb;
+    if (onb.level) { o.level = onb.level; o.known = onb.known; }
+    if (onb.course) o.course = onb.course;
+    if (withPlan) o.plan = onb.plan;
+    closeOnb(true);
+  };
+  onbEl.addEventListener('click', e => {
+    const opt = e.target.closest('[data-opt]');
+    if (opt) {
+      if (onb.s === 'course') onb.course = opt.dataset.opt; else onb.plan = opt.dataset.opt;
+      $$('.onb-opt', onbBody).forEach(x => { const on = x === opt; x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1; });
+      const nx = $('[data-go="plan"]', onbFoot); if (nx) nx.disabled = !onb.course;
+      buzz(6); return;
+    }
+    const a = e.target.closest('[data-ans]');
+    if (a) {
+      onb.ans[onb.q] = a.dataset.ans === '1'; buzz(6);
+      if (onb.q + 1 < ONB_WORDS.length) { onb.hist.push({ s: 'check', q: onb.q }); onb.q += 1; renderOnb(); }
+      else {
+        onb.known = onb.ans.filter(Boolean).length; onb.level = levelOf(onb.known);
+        onbGo('result');
+      }
+      return;
+    }
+    const g = e.target.closest('[data-go]');
+    if (!g) return;
+    const k = g.dataset.go; buzz(8);
+    if (k === 'start') onbGo('check', 0);
+    else if (k === 'later') onbGo('course');
+    else if (k === 'course') onbGo('course');
+    else if (k === 'plan') onbGo('plan');
+    else if (k === 'finish') onbFinish(true);
+    else if (k === 'finish-later') onbFinish(false);
+  });
+  $('#onb-back').addEventListener('click', onbBack);
+  $('#onb-skip').addEventListener('click', () => closeOnb(false));
+  // 後ろの画面に触れないよう、Tab はこの中で回す。ラジオは矢印キーで選ぶ
+  onbEl.addEventListener('keydown', e => {
+    if (e.key === 'Tab') {
+      const f = $$('button:not([disabled])', onbEl).filter(b => b.offsetParent !== null && getComputedStyle(b).visibility !== 'hidden' && b.tabIndex >= 0);
+      if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); }
+    } else if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key) && e.target.matches('.onb-opt')) {
+      const all = $$('.onb-opt', onbBody); const i = all.indexOf(e.target);
+      const n = all[(i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length];
+      e.preventDefault(); n.focus(); n.click();
+    }
+  });
+  $('#onb-reopen').addEventListener('click', () => { showOnb(); });
+  // 起動の演出が終わったら、フォーカスを最初のボタンへ（演出の中身には触らず、終わりだけ見る）
+  new MutationObserver(() => { if (splash.classList.contains('out') && !onbEl.hidden) { const f = $('button:not([disabled])', onbFoot) || $('.onb-opt[tabindex="0"]', onbBody); if (f) f.focus({ preventScroll: true }); } }).observe(splash, { attributes: true, attributeFilter: ['class'] });
+  renderOnbNow();
+  if (!state.onb.done) showOnb();
   $('#replay-open').addEventListener('click', () => playOpening());
   $('#coach-reset').addEventListener('click', () => { state.coach.detail = false; state.coach.test = false; save(); toast('次に単語ページと Test を開いたとき、説明が出ます'); });
   $('#log-reset').addEventListener('click', () => {
@@ -2401,8 +2673,8 @@
   const COACH = {
     detail: {
       title: '単語ページの使い方',
-      fig: `<svg viewBox="0 0 220 150"><rect x="50" y="4" width="120" height="142" rx="16" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M50 40a36 36 0 0 0 36-36H66a16 16 0 0 0-16 16z" fill="var(--c-pos)" stroke="#fff" stroke-width="2"/><path d="M170 40a36 36 0 0 1-36-36h20a16 16 0 0 1 16 16z" fill="var(--c-syn)" opacity=".4"/><path d="M50 110a36 36 0 0 1 36 36H66a16 16 0 0 1-16-16z" fill="var(--c-core)" opacity=".4"/><path d="M170 110a36 36 0 0 0-36 36h20a16 16 0 0 0 16-16z" fill="var(--c-kai)" opacity=".4"/><path d="M108 80l34 34M134 114h8v-8" stroke="var(--cyan)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="80" r="8" fill="var(--cyan)" opacity=".85"/><text x="56" y="56" font-size="11" fill="currentColor">↖ ここが開く</text><text x="6" y="22" font-size="11" fill="var(--c-pos)">品詞</text><text x="174" y="22" font-size="11" fill="var(--c-syn)">類義語</text><text x="2" y="142" font-size="11" fill="var(--c-core)">コア</text><text x="174" y="142" font-size="11" fill="var(--c-kai)">解説</text></svg>`,
-      items: ['四隅をタップすると開きます。左上＝品詞、右上＝類義語、左下＝コアイメージ、右下＝解説', '指で斜めに引っぱっても開きます。地図をずらすように、引いた向きの反対側の角が開きます（右下へ引く→左上）', '左右に払うと、前後の単語へ', '上の「動画」でちかさんの動画、下のおさるさんで覚え方']
+      fig: `<svg viewBox="0 0 220 150"><rect x="50" y="4" width="120" height="142" rx="16" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M50 40a36 36 0 0 0 36-36H66a16 16 0 0 0-16 16z" fill="var(--c-pos)" stroke="#fff" stroke-width="2"/><path d="M170 40a36 36 0 0 1-36-36h20a16 16 0 0 1 16 16z" fill="var(--c-syn)" opacity=".4"/><path d="M50 110a36 36 0 0 1 36 36H66a16 16 0 0 1-16-16z" fill="var(--c-core)" opacity=".4"/><path d="M170 110a36 36 0 0 0-36 36h20a16 16 0 0 0 16-16z" fill="var(--c-kai)" opacity=".4"/><path d="M108 80l34 34M134 114h8v-8" stroke="var(--cyan)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="80" r="8" fill="var(--cyan)" opacity=".85"/><text x="56" y="56" font-size="11" fill="currentColor">↖ ここが開く</text><text x="6" y="22" font-size="11" fill="var(--c-pos)">品詞</text><text x="174" y="22" font-size="11" fill="var(--c-syn)">類義語</text><text x="2" y="142" font-size="11" fill="var(--c-core)">コア</text><text x="174" y="142" font-size="11" fill="var(--c-kai)">解説</text><path d="M110 24V8M105 13l5-5 5 5" stroke="var(--cyan)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="110" y="36" font-size="10" text-anchor="middle" fill="var(--cyan)">動画</text><path d="M110 126v16M105 137l5 5 5-5" stroke="var(--c-tips)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="110" y="120" font-size="10" text-anchor="middle" fill="var(--c-tips)">Tips</text></svg>`,
+      items: ['四隅をタップすると開きます。左上＝品詞、右上＝類義語、左下＝コアイメージ、右下＝解説', '指で斜めに引っぱっても開きます。地図をずらすように、引いた向きの反対側の角が開きます（右下へ引く→左上）', '左右に払うと、前後の単語へ。上に引くと動画、下に引くと Tips', '上の「動画」でちかさんの動画、下のおさるさんで覚え方']
     },
     test: {
       title: 'Test の使い方',
@@ -2593,15 +2865,20 @@
   });
 
   // 1本指で引っぱる（仕様書 9/23 追記: 2本指ではなく1本指）。Google Maps のように、斜めに引くと反対側の角（隠れていた面）が開く。
-  // ほぼ真横に払ったときは前後の単語へ。引いている間は開く予定の角を光らせる。タップで開くのは今までどおり
+  // ほぼ真横に払ったときは前後の単語へ。ほぼ真上に引くと動画、ほぼ真下に引くと Tips。引いている間は開く予定の角を光らせる。タップで開くのは今までどおり
   const cornerFor = (dx, dy) => (dy > 0 ? 't' : 'b') + (dx > 0 ? 'l' : 'r');
   const swipeKind = (dx, dy) => {
     const ax = Math.abs(dx); const ay = Math.abs(dy);
     if (Math.hypot(dx, dy) < 60) return null;
     if (Math.min(ax, ay) / Math.max(ax, ay) >= .45) return 'corner';   // 縦横どちらにも動いた＝斜め
-    return ax > ay ? 'word' : null;
+    if (ax > ay) return 'word';
+    return dy < 0 ? 'up' : 'down';   // ほぼ真上＝動画、ほぼ真下＝Tips
   };
-  const peek = k => $$('.corner', detailEl).forEach(c => c.classList.toggle('peek', c.dataset.corner === k));
+  const peek = k => {
+    $$('.corner', detailEl).forEach(c => c.classList.toggle('peek', c.dataset.corner === k));
+    $('#d-yt').classList.toggle('peek', k === 'up' && !$('#d-yt').hidden);   // 動画のない単語では光らせない
+    $('.monkey', detailEl).classList.toggle('peek', k === 'down');
+  };
   detailEl.addEventListener('pointerdown', e => {
     if (detail.drag) return;   // 2本目以降の指は使わない
     detail.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
@@ -2614,7 +2891,7 @@
     centerEl.classList.add('panning');
     centerEl.style.transform = `translate(${dx * .45}px, ${dy * .45}px)`;
     detailEl.style.setProperty('--px', dx + 'px'); detailEl.style.setProperty('--py', dy + 'px');   // 奥行き: 背景は少し、四隅は逆向きに動く
-    peek(swipeKind(dx, dy) === 'corner' ? cornerFor(dx, dy) : null);
+    const sk = swipeKind(dx, dy); peek(sk === 'corner' ? cornerFor(dx, dy) : (sk === 'up' || sk === 'down') ? sk : null);
   });
   const endPtr = e => {
     const d = detail.drag; if (!d || d.id !== e.pointerId) return;
@@ -2626,6 +2903,8 @@
     const dx = e.clientX - d.x; const dy = e.clientY - d.y; const k = swipeKind(dx, dy);
     if (k === 'corner') openCorner(cornerFor(dx, dy));
     else if (k === 'word') showWord(detail.i + (dx < 0 ? 1 : -1));
+    else if (k === 'up' && detail.word) { buzz(10); if (YT[detail.word.id]) openSheet('yt', detail.word); else toast('この単語の動画は準備中です'); }
+    else if (k === 'down' && detail.word) { buzz(10); openSheet('tips', detail.word); }
   };
   detailEl.addEventListener('pointerup', endPtr);
   detailEl.addEventListener('pointercancel', endPtr);
