@@ -11,11 +11,11 @@
   /* ダーク（既定）。TickTock は動画の上に白文字を載せるので、ライトモードでも常にこの配色 */
   :root, .view.tiktak {
     --bg: #050914; --bg-rgb: 5, 9, 20; --bg-2: #0b1433;
-    --ink-rgb: 243, 246, 255; --card-rgb: 16, 28, 72; --accent-rgb: 90, 200, 255; --line-rgb: 130, 170, 255;
+    --ink-rgb: 243, 246, 255; --card-rgb: 16, 28, 72; --accent-rgb: 47, 220, 214; --line-rgb: 130, 170, 255;
     --glass: rgba(16, 28, 72, .58);
     --line: rgba(130, 170, 255, .32); --line-soft: rgba(130, 170, 255, .14);
     --ink: rgb(243, 246, 255); --ink-2: rgba(243, 246, 255, .66); --ink-3: rgba(243, 246, 255, .42);
-    --cyan: #5ac8ff; --violet: #9b6bff; --ok: #46e0a2; --warn: #ffc857; --no: #ff6b8b;
+    --cyan: #2fdcd6; --violet: #9b6bff; --ok: #5fe08a; --warn: #ffc857; --no: #ff6b8b;
     --c-pos: #6aa8ff; --c-syn: #5fd39a; --c-core: #ffc857; --c-kai: #b28cff; --c-tips: #e0a26a;
     --tabbar: rgba(6, 10, 24, .88); --surface-1: #152657; --surface-2: #0a1230; --surface-3: #070c22;
     --sheet-1: #13214d; --sheet-2: #0a1230; --glow: #0f1d4a; --on-ink: #0a1230;
@@ -24,11 +24,11 @@
   /* ライト（仕様書 10/1）。クリーム地に紺の文字 */
   :root[data-theme="light"] {
     --bg: #f7f4ec; --bg-rgb: 247, 244, 236; --bg-2: #e9eefb;
-    --ink-rgb: 20, 37, 74; --card-rgb: 255, 255, 255; --accent-rgb: 31, 111, 214; --line-rgb: 20, 37, 74;
+    --ink-rgb: 20, 37, 74; --card-rgb: 255, 255, 255; --accent-rgb: 7, 122, 119; --line-rgb: 20, 37, 74;
     --glass: rgba(255, 255, 255, .8);
     --line: rgba(20, 37, 74, .2); --line-soft: rgba(20, 37, 74, .1);
     --ink: rgb(20, 37, 74); --ink-2: rgba(20, 37, 74, .72); --ink-3: rgba(20, 37, 74, .5);
-    --cyan: #1f6fd6; --violet: #7b5be6; --ok: #0f8f60; --warn: #a86c00; --no: #d2325a;
+    --cyan: #077a77; --violet: #7b5be6; --ok: #0f8f60; --warn: #a86c00; --no: #d2325a;
     --c-pos: #2a73d9; --c-syn: #178a4c; --c-core: #b97a00; --c-kai: #7350d8; --c-tips: #a8601f;
     --tabbar: rgba(255, 255, 255, .92); --surface-1: #ffffff; --surface-2: #f7f9ff; --surface-3: #e8eefb;
     --sheet-1: #ffffff; --sheet-2: #f3f6fd; --glow: #dce8ff; --on-ink: #ffffff;
@@ -118,7 +118,7 @@
   /* ---------- 起動の演出（11/12 MTG・11/13 仕様書）: アルファベットが集まって球体になり、その中へ入っていく。題は「Opti-」を球体の上に大きく ---------- */
   .splash {
     position: absolute; inset: 0; z-index: 100; overflow: hidden; background: rgb(var(--op-bg2)); transition: opacity .45s ease, visibility .45s;
-    --op-bg1: 17, 28, 70; --op-bg2: 3, 5, 13; --op-face: 238, 243, 255; --op-dark: 44, 58, 112; --op-core: 12, 20, 54; --op-glow: 90, 200, 255; --op-ink: 243, 246, 255;
+    --op-bg1: 17, 28, 70; --op-bg2: 3, 5, 13; --op-face: 238, 243, 255; --op-dark: 44, 58, 112; --op-core: 12, 20, 54; --op-glow: 47, 220, 214; --op-ink: 243, 246, 255;
   }
   :root[data-theme="light"] .splash { --op-bg1: 247, 247, 243; --op-bg2: 203, 206, 200; --op-face: 255, 255, 252; --op-dark: 138, 143, 140; --op-core: 168, 172, 168; --op-glow: 255, 255, 255; --op-ink: 20, 37, 74; }
   .splash.out { opacity: 0; visibility: hidden; }
@@ -256,7 +256,7 @@
   }
   .stamp.info { top: 22px; right: 22px; color: var(--c-kai); transform: rotate(10deg); }
   .stamp.warn { top: 22px; left: 22px; color: var(--warn); transform: rotate(-10deg); }
-  .stamp.ok { top: 22px; left: 50%; transform: translateX(-50%); color: var(--ok); text-shadow: 0 0 14px rgba(70, 224, 162, .8); }
+  .stamp.ok { top: 22px; left: 50%; transform: translateX(-50%); color: var(--ok); text-shadow: 0 0 14px rgba(95, 224, 138, .8); }
   .stamp.no { bottom: 22px; left: 50%; transform: translateX(-50%); color: var(--no); }
   .face .ipa-s { margin: 0 0 10px; }
   .face .ex-f { margin: 18px 0 0; font-size: calc(16px * var(--fz, 1)); color: var(--ink-2); }
@@ -283,7 +283,7 @@
   }
   .tbtn.no { color: var(--no); border-color: rgba(255, 107, 139, .5); }
   .tbtn.warn { color: var(--warn); border-color: rgba(255, 200, 87, .5); }
-  .tbtn.ok { color: var(--ok); border-color: rgba(70, 224, 162, .5); }
+  .tbtn.ok { color: var(--ok); border-color: rgba(95, 224, 138, .5); }
   .test-foot { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 14px; color: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
   .link-btn { background: none; border: 0; color: var(--cyan); font-size: 12px; padding: 4px 6px; }
   .done { display: none; text-align: center; padding: 50px 10px 20px; }
@@ -408,7 +408,7 @@
   .opt-k { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--ink-2); }
   .opt-note { margin: 7px 0 0; font-size: 11.5px; color: var(--ink-3); }
   .t-count { margin: 22px 0 10px; text-align: center; font-size: 13px; color: var(--ink-2); }
-  .start-btn { display: block; width: 100%; padding: 15px; border: 0; border-radius: 16px; background: linear-gradient(90deg, var(--cyan), var(--violet)); color: #fff; font-size: 17px; font-weight: 800; letter-spacing: .08em; box-shadow: 0 12px 30px rgba(var(--accent-rgb), .35); transition: transform .1s; }
+  .start-btn { display: block; width: 100%; padding: 15px; border: 0; border-radius: 16px; background: linear-gradient(90deg, var(--cyan), var(--violet)); color: var(--on-ink); font-size: 17px; font-weight: 800; letter-spacing: .08em; box-shadow: 0 12px 30px rgba(var(--accent-rgb), .35); transition: transform .1s; }
   .start-btn:active { transform: scale(.98); }
   .start-btn:disabled { opacity: .4; box-shadow: none; }
   .tcard.ja .big { font-size: calc(26px * var(--fz, 1)); line-height: 1.35; letter-spacing: 0; text-transform: none; }
@@ -483,7 +483,22 @@
   .tk-rv .x svg { width: 12px; height: 12px; }
   .tk-rv.pulse .go { animation: pulse .6s ease-in-out infinite alternate; }
   .view.tiktak.rv .tk-top, .view.tiktak.rv .tk-hint { visibility: hidden; }
-  .rv-pill { padding: 12px 16px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--violet)); color: #fff; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  /* ---------- 今日やること（仕様書 11/26）: その日はじめて開いたら、3分 TickTock → ふれた単語からテスト → 結果 ---------- */
+  .onb.today { z-index: 88; }
+  .today .onb-body { padding-top: calc(var(--top-inset) + 14px); }
+  .td-steps { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+  .td-steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line-soft); border-radius: 16px; background: rgba(var(--card-rgb), .5); }
+  .td-steps i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(var(--accent-rgb), .16); color: var(--cyan); font-family: 'Sora', var(--font); font-style: normal; font-size: 15px; font-weight: 800; }
+  .td-steps b { display: block; font-size: calc(15.5px * var(--fz, 1)); font-weight: 700; line-height: 1.35; }
+  .td-steps span { display: block; margin-top: 2px; font-size: calc(12.5px * var(--fz, 1)); line-height: 1.5; color: var(--ink-2); }
+  .view.tiktak.td .tk-top, .view.tiktak.td .tk-hint { visibility: hidden; }
+  .td-chip { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0 0 12px; padding: 10px 14px; border: 1px solid rgba(var(--accent-rgb), .5); border-radius: 14px; background: rgba(var(--accent-rgb), .12); color: var(--ink); font-size: 13.5px; font-weight: 700; text-align: left; }
+  .td-chip[hidden] { display: none; }
+  .td-chip span { flex: 1; min-width: 0; }
+  .td-chip em { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+  .td-chip svg { flex: none; width: 14px; height: 14px; color: var(--cyan); }
+  @media (max-height: 700px) { .td-steps { margin-top: 12px; gap: 6px; } .td-steps li { padding: 8px 12px; } }
+  .rv-pill { padding: 12px 16px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--violet)); color: var(--on-ink); font-size: 11.5px; font-weight: 800; white-space: nowrap; }
 
   /* ---------- Progress（元 Profile）: 継続・学習記録・今月のスペシャル画像（仕様書 10/1） ---------- */
   .pg-head { display: flex; align-items: center; justify-content: space-between; }
@@ -570,11 +585,11 @@
   .av-wrap { position: relative; flex: none; width: 48px; height: 48px; --av: 48px; }
   .av-wrap .avatar { position: relative; z-index: 1; width: 100%; height: 100%; font-size: calc(var(--av) * .38); }
   .av-wrap .ring, .av-wrap .deco { position: absolute; pointer-events: none; }
-  .av-wrap[data-frame="glow"] .ring { inset: -5px; border-radius: 50%; background: conic-gradient(from var(--ga, 0deg), #fff5c8, #5ac8ff, #9b6bff, #ff8fb8, #ffe08a, #fff5c8); animation: avHue 5s linear infinite; }
+  .av-wrap[data-frame="glow"] .ring { inset: -5px; border-radius: 50%; background: conic-gradient(from var(--ga, 0deg), #fff5c8, #2fdcd6, #9b6bff, #ff8fb8, #ffe08a, #fff5c8); animation: avHue 5s linear infinite; }
   .av-wrap[data-frame="glow"] .deco { inset: -12px; background: radial-gradient(circle at 12% 22%, #fff 0 1.6px, transparent 2.4px), radial-gradient(circle at 88% 16%, #ffe08a 0 2px, transparent 3px), radial-gradient(circle at 92% 78%, #fff 0 1.4px, transparent 2.2px), radial-gradient(circle at 6% 84%, #a8fbe0 0 1.8px, transparent 2.6px); animation: avTwinkle 1.8s ease-in-out infinite alternate; }
   .av-wrap[data-frame="crown"] .ring { inset: -4px; border-radius: 50%; border: 2.5px solid #f6c443; box-shadow: 0 0 14px rgba(246, 196, 67, .55); }
   .av-wrap[data-frame="crown"] .deco { z-index: 2; left: 50%; top: calc(var(--av) * -.34); width: calc(var(--av) * .54); height: calc(var(--av) * .44); transform: translateX(-50%) rotate(-12deg); color: #f6c443; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .35)); }
-  .av-wrap[data-frame="orbit"] .ring { inset: -9px -14px; border-radius: 50%; border: 1.5px solid rgba(90, 200, 255, .8); transform: rotate(-18deg); }
+  .av-wrap[data-frame="orbit"] .ring { inset: -9px -14px; border-radius: 50%; border: 1.5px solid rgba(47, 220, 214, .8); transform: rotate(-18deg); }
   .av-wrap[data-frame="orbit"] .deco { inset: -9px -14px; transform: rotate(-18deg); animation: avSpin 6s linear infinite; }
   .av-wrap[data-frame="orbit"] .deco::after { content: ""; position: absolute; left: 50%; top: -4px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #9b6bff; box-shadow: 0 0 8px #9b6bff; }
   .av-wrap[data-frame="xmas"] .ring { inset: -6px; border-radius: 50%; background: repeating-conic-gradient(#1f9d55 0 18deg, #2fbf6b 18deg 36deg); -webkit-mask: radial-gradient(closest-side, transparent 78%, #000 80%); mask: radial-gradient(closest-side, transparent 78%, #000 80%); }
@@ -630,7 +645,7 @@
   .st-msg .risk { display: block; color: var(--no); font-weight: 700; }
   .st-msg .risk b { font-variant-numeric: tabular-nums; }
   /* リザルト画面（達成画面の作り直し・10/29）: 共有したくなる結果カード */
-  .rs-card { position: relative; overflow: hidden; margin: 0 auto 12px; max-width: 340px; padding: 14px 14px 12px; border: 1px solid rgba(90, 200, 255, .35); border-radius: 22px; background: radial-gradient(120% 90% at 85% 0%, rgba(155, 107, 255, .35), transparent 60%), radial-gradient(90% 80% at 0% 100%, rgba(90, 200, 255, .25), transparent 60%), linear-gradient(160deg, #13214d, #070c22); color: #f3f6ff; text-align: left; box-shadow: 0 18px 40px var(--shadow); }
+  .rs-card { position: relative; overflow: hidden; margin: 0 auto 12px; max-width: 340px; padding: 14px 14px 12px; border: 1px solid rgba(47, 220, 214, .35); border-radius: 22px; background: radial-gradient(120% 90% at 85% 0%, rgba(155, 107, 255, .35), transparent 60%), radial-gradient(90% 80% at 0% 100%, rgba(47, 220, 214, .25), transparent 60%), linear-gradient(160deg, #13214d, #070c22); color: #f3f6ff; text-align: left; box-shadow: 0 18px 40px var(--shadow); }
   .rs-top { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
   .rs-top svg { width: 20px; height: 20px; color: #f6b73c; }
   .rs-top span { margin-left: auto; font-weight: 600; color: rgba(243, 246, 255, .6); letter-spacing: 0; }
@@ -676,15 +691,15 @@
   .detail { position: absolute; inset: 0; z-index: 20; overflow: hidden; touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; background: radial-gradient(120% 70% at 50% 42%, var(--glow) 0%, var(--bg) 72%); animation: rise .38s var(--ease); }
   .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-soft); background: rgba(var(--card-rgb), .45); display: grid; place-items: center; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform .1s, color .2s; }
   .icon-btn svg { width: 18px; height: 18px; }
-  .corner { position: absolute; z-index: 3; width: 142px; height: 142px; padding: 0; border: 0; color: var(--c); display: flex; transition: transform .25s var(--pop), filter .2s; }
-  .corner .c-in { display: grid; justify-items: center; gap: 3px; width: 88px; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
-  .corner .c-ic { width: 30px; height: 30px; }
-  .corner .c-ar { width: 15px; height: 15px; }
+  .corner { position: absolute; z-index: 3; width: 104px; height: 104px; padding: 0; border: 0; color: var(--c); display: flex; transition: transform .25s var(--pop), filter .2s; }
+  .corner .c-in { display: grid; justify-items: center; gap: 2px; width: 68px; font-size: 11px; white-space: nowrap; font-weight: 700; letter-spacing: .02em; }
+  .corner .c-ic { width: 24px; height: 24px; }
+  .corner .c-ar { width: 12px; height: 12px; }
   .corner.tl { top: 0; left: 0; --c: var(--c-pos); background: rgba(106, 168, 255, .17); border-bottom-right-radius: 100%; align-items: flex-start; justify-content: flex-start; padding: calc(var(--top-inset) - 8px) 0 0 10px; transform-origin: top left; }
   .corner.tr { top: 0; right: 0; --c: var(--c-syn); background: rgba(95, 211, 154, .16); border-bottom-left-radius: 100%; align-items: flex-start; justify-content: flex-end; padding: calc(var(--top-inset) - 8px) 10px 0 0; transform-origin: top right; }
   .corner.bl { bottom: 0; left: 0; --c: var(--c-core); background: rgba(255, 200, 87, .15); border-top-right-radius: 100%; align-items: flex-end; justify-content: flex-start; padding: 0 0 calc(var(--bottom-inset) + 20px) 10px; transform-origin: bottom left; }
   .corner.br { bottom: 0; right: 0; --c: var(--c-kai); background: rgba(178, 140, 255, .17); border-top-left-radius: 100%; align-items: flex-end; justify-content: flex-end; padding: 0 10px calc(var(--bottom-inset) + 20px) 0; transform-origin: bottom right; }
-  @media (max-height: 700px) { .corner { width: 126px; height: 126px; } .corner .c-in { width: 80px; } }
+  @media (max-height: 700px) { .corner { width: 94px; height: 94px; } .corner .c-in { width: 64px; font-size: 10.5px; } }
   .corner:active, .corner.peek { --cs: 1.12; filter: brightness(1.35); }
   /* 奥行き（仕様書 10/1）: 背景に単語の風景と Sphere の軌道。四隅は手前に浮いたガラスの板。中央の単語が主役 */
   .d-back { position: absolute; inset: -8%; width: 116%; height: 116%; object-fit: cover; opacity: .2; filter: blur(22px) saturate(1.3); pointer-events: none; transform: translate(calc(var(--px, 0px) * .3), calc(var(--py, 0px) * .3)); transition: transform .35s var(--pop); }
@@ -711,7 +726,7 @@
   .ex-say { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-left: 6px; padding: 0; vertical-align: middle; border: 1px solid var(--line); border-radius: 50%; background: rgba(var(--card-rgb), .5); color: var(--cyan); }
   .ex-say svg { width: 15px; height: 15px; }
   .ex-say.speaking { box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .3); }
-  :root[data-theme="light"] .d-word { text-shadow: 0 8px 26px rgba(31, 111, 214, .22); }
+  :root[data-theme="light"] .d-word { text-shadow: 0 8px 26px rgba(var(--accent-rgb), .22); }
   .dl-bar { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
   .dl-bar .seg { flex: 1; }
   .dl-bar .seg-btn { padding: 7px 4px; font-size: 12px; }
@@ -780,7 +795,7 @@
   .sh-lead { margin: 0 0 6px; font-size: calc(12.5px * var(--fz, 1)); color: var(--ink-2); }
   .forms, .syns { list-style: none; margin: 0; padding: 0; }
   .forms li { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
-  .forms li.me .say { color: var(--c); }
+  .forms li.cur .say { color: var(--c); }
   .say { padding: 0; background: none; border: 0; color: var(--ink); font-size: calc(16px * var(--fz, 1)); font-weight: 700; text-align: left; }
   .say.speaking { color: var(--cyan); }
   .pos { padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 10.5px; color: var(--ink-2); white-space: nowrap; }
@@ -828,7 +843,7 @@
   @keyframes spIn { from { opacity: 0; scale: .85; } }
 
   /* Test: 「わかった」は上へ昇天していく（キラキラ） */
-  .tcard.ascend { transition: transform 1.05s cubic-bezier(.55, 0, .35, 1), opacity .95s ease-in; filter: drop-shadow(0 0 22px rgba(255, 236, 170, .85)) drop-shadow(0 0 6px rgba(70, 224, 162, .9)); }
+  .tcard.ascend { transition: transform 1.05s cubic-bezier(.55, 0, .35, 1), opacity .95s ease-in; filter: drop-shadow(0 0 22px rgba(255, 236, 170, .85)) drop-shadow(0 0 6px rgba(95, 224, 138, .9)); }
   .sparkles { position: absolute; inset: -60px 0 0; pointer-events: none; z-index: 3; }
   .sparkles i {
     position: absolute; left: var(--x); top: var(--y);
@@ -889,7 +904,7 @@
   .tk-pause svg { width: 36px; height: 36px; margin-left: 4px; }
   .view.tiktak.paused .tk-pause { opacity: 1; }
   /* TickTock: 流れる単語に わかった／わからない をタップ → My単語帳 */
-  .tk-act.rate.ok .ring { color: var(--ok); border-color: rgba(70, 224, 162, .55); }
+  .tk-act.rate.ok .ring { color: var(--ok); border-color: rgba(95, 224, 138, .55); }
   .tk-act.rate.no .ring { color: var(--no); border-color: rgba(255, 107, 139, .55); }
   .tk-stamp { position: absolute; left: 50%; top: 40%; z-index: 6; transform: translate(-50%, -50%) rotate(-8deg) scale(.6); padding: 8px 18px; border: 3px solid; border-radius: 10px; background: rgba(0, 0, 0, .45); font-size: 28px; font-weight: 800; letter-spacing: .04em; opacity: 0; pointer-events: none; transition: opacity .2s, transform .28s var(--pop); }
   .tk-stamp.ok { color: var(--ok); }
@@ -1050,6 +1065,26 @@
         <div class="onb-foot" id="onb-foot"></div>
       </div>
 
+      <div class="onb today" id="today" role="dialog" aria-modal="true" aria-labelledby="today-h" hidden>
+        <div class="onb-body">
+          <div class="onb-in">
+            <p class="onb-eyebrow">TODAY</p>
+            <h2 class="onb-h" id="today-h" tabindex="-1">今日やること</h2>
+            <p class="onb-p">3分で、<span class="nw">できるだけ多くの</span>単語にふれます。<span class="nw">何周もして、</span><span class="nw">ふれる回数をふやす</span>のがねらいです。</p>
+            <ol class="td-steps">
+              <li><i>1</i><div><b>3分間 TickTock</b><span>スワイプでどんどん次へ。さわらなくても自動で進みます</span></div></li>
+              <li><i>2</i><div><b>テスト</b><span>いまふれた単語から10問</span></div></li>
+              <li><i>3</i><div><b>結果</b><span>今日のがんばりをふり返って、いつもの画面へ</span></div></li>
+            </ol>
+            <p class="onb-note">デモは6語なので、テストは最大6問です。</p>
+          </div>
+        </div>
+        <div class="onb-foot">
+          <button class="onb-btn" type="button" id="today-go">はじめる</button>
+          <button class="onb-later" type="button" id="today-later">あとでやる</button>
+        </div>
+      </div>
+
       <main class="views">
 
         <!-- Test -->
@@ -1125,6 +1160,7 @@
               <p class="rs-next" id="rs-next"></p>
               <div id="rv-slot"></div>
               <div class="btns">
+                <button class="ghost-btn primary" type="button" id="td-home" hidden>通常の画面にもどる</button>
                 <button class="ghost-btn primary" type="button" id="t-again">もう一回</button>
                 <button class="ghost-btn" type="button" id="t-towords">Words で復習</button>
               </div>
@@ -1151,6 +1187,7 @@
             <span class="tk-count" id="tk-count" aria-live="polite"></span>
           </div>
           <div class="tk-rv" id="tk-rv" hidden><span>復習 1/3・TickTockで高速復習</span><button class="go" type="button" id="tk-rv-next">Wordsで詳しく →</button><button class="x" type="button" id="tk-rv-x" aria-label="復習をやめる"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+          <div class="tk-rv" id="tk-td" hidden><span id="tk-td-t" aria-live="off">今日やること 1/3・残り 3:00</span><button class="go" type="button" id="tk-td-next">テストへ →</button><button class="x" type="button" id="tk-td-x" aria-label="今日やることをやめる"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
           <div class="tk-hint" id="tk-hint">5秒で次へ。右のボタンで仕分け／タップで一時停止</div>
           <div class="tk-feed" id="tk-feed"></div>
           <div class="tk-pause" aria-hidden="true"><svg><use href="#i-play"/></svg></div>
@@ -1163,6 +1200,7 @@
             <h2 id="h-words">Words</h2>
             <p class="sub">タップすると単語ページが開きます</p>
           </header>
+          <button class="td-chip" type="button" id="td-chip" hidden><span>今日やること <em>3分 → テスト</em></span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
           <div class="search" id="search">
             <svg aria-hidden="true"><use href="#i-search"/></svg>
             <input type="search" id="q" placeholder="単語・意味で検索" autocomplete="off" aria-label="単語を検索">
@@ -1218,7 +1256,7 @@
             <div class="sp-demo"><button class="ghost-btn" type="button" id="sp-add">＋30分 進める（デモ）</button><button class="link-btn" type="button" id="sp-reset">戻す</button></div>
           </div>
           <p class="demo-note" id="demo-note">学習日数・連続記録・正答率には、デモ用の仮の記録が入っています。</p>
-          <p class="version">さる単 デモ v0.9.1（11/13 更新）</p>
+          <p class="version">さる単 デモ v0.10（11/30 更新）</p>
         </section>
 
         <!-- アカウント・設定（Progress のユーザーカードから開く下層ページ） -->
@@ -1280,6 +1318,7 @@
           </dl>
           <div class="rows">
             <button class="arow" type="button" id="onb-reopen"><span>レベルチェックとコース選びをもう一度</span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+            <button class="arow" type="button" id="today-reopen"><span>「今日やること」をもう一度</span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
             <button class="arow" type="button" id="replay-open"><span>起動の演出をもう一度見る</span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
             <button class="arow" type="button" id="coach-reset"><span>操作の説明をもう一度出す</span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
             <button class="arow" type="button" id="log-reset"><span>学習記録を最初の状態に戻す</span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
@@ -1609,6 +1648,7 @@
     coach: { detail: false, test: false },
     onb: { done: false, level: 0, known: 0, course: '', plan: '' },
     voice: 'f',
+    today: { shown: '', done: '' },
     log: null };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -1624,10 +1664,11 @@
     if (saved.coach) Object.assign(state.coach, saved.coach);
     if (saved.onb) Object.assign(state.onb, saved.onb);
     if (saved.voice === 'm') state.voice = 'm';
+    if (saved.today) Object.assign(state.today, saved.today);
     if (saved.log && saved.log.days) state.log = saved.log;
   } catch (e) { /* storage unavailable: run from defaults */ }
   const save = () => {
-    try { localStorage.setItem(KEY, JSON.stringify({ dialect: state.dialect, notify: state.notify, theme: state.theme, fz: state.fz, tkSec: state.tkSec, ratings: state.ratings, user: state.user, testPrefs: state.testPrefs, reward: state.reward, coach: state.coach, onb: state.onb, voice: state.voice, log: state.log })); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ dialect: state.dialect, notify: state.notify, theme: state.theme, fz: state.fz, tkSec: state.tkSec, ratings: state.ratings, user: state.user, testPrefs: state.testPrefs, reward: state.reward, coach: state.coach, onb: state.onb, voice: state.voice, today: state.today, log: state.log })); } catch (e) { /* ignore */ }
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -1844,7 +1885,7 @@
   const cheerEl = $('#cheer');
   const cheer = (title, body, titleHtml) => {
     if (titleHtml) $('#cheer-title').innerHTML = titleHtml; else $('#cheer-title').textContent = title; $('#cheer-body').textContent = body;
-    const colors = ['#f6b73c', '#5ac8ff', '#46e0a2', '#ff6b8b', '#9b6bff', '#ffffff'];
+    const colors = ['#f6b73c', '#2fdcd6', '#5fe08a', '#ff6b8b', '#9b6bff', '#ffffff'];
     $('#confetti').innerHTML = RM ? '' : Array.from({ length: 46 }, (_, i) => `<i style="--x:${(Math.random() * 100).toFixed(1)}%;--s:${(6 + Math.random() * 7).toFixed(1)}px;--c:${colors[i % colors.length]};--dx:${((Math.random() - .5) * 160).toFixed(0)}px;--r:${((Math.random() - .5) * 1400).toFixed(0)}deg;--t:${(1600 + Math.random() * 1500).toFixed(0)}ms;--d:${(Math.random() * 500).toFixed(0)}ms"></i>`).join('');
     cheerEl.hidden = false;
     buzz([14, 40, 14, 40, 30]);
@@ -2261,6 +2302,7 @@
   };
   const closeOnb = (msgOk) => {
     state.onb.done = true; save(); onbEl.hidden = true; renderOnbNow();
+    tdMaybe();
     if (msgOk) {
       const c = courseName(state.onb.course); const lv = state.onb.level ? `Level ${state.onb.level}` : '';
       if (c && lv) toast(`「${c}」コース・${lv} から始めます`);
@@ -2374,7 +2416,10 @@
   }));
 
   /* ---------- Test (swipe) ---------- */
-  const test = { queue: [], i: 0, flipped: false, drag: null, session: { ok: 0, warn: 0, no: 0 }, history: [], mini: false };
+  // 今日やること（仕様書 11/26）。step: 0＝していない／1＝3分 TickTock／2＝テスト
+  const TD_MS = 180000;
+  const td = { step: 0, left: 0, last: 0, sec: -1, ids: [], touches: 0 };
+  const test = { queue: [], i: 0, flipped: false, drag: null, session: { ok: 0, warn: 0, no: 0 }, history: [], mini: false, today: false };
   const tcard = $('#tcard');
   const deck = $('#deck');
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -2399,12 +2444,13 @@
     $('#t-count').textContent = n ? `${n}語を出題します` : '出題する単語がありません（全部「わかった」になっています）';
     $('#t-start').disabled = !n;
   };
-  const showSetup = () => { test.mini = false; testView.dataset.mode = 'setup'; $('#t-sub').textContent = '出題の内容を選んで、スタート'; renderSetup(); };
-  const startTest = (ids, mini) => {
-    test.queue = ids ? ids.slice() : orderIds(testPool()); test.mini = !!mini;
+  const showSetup = () => { test.mini = false; test.today = false; if (td.step === 2) td.step = 0; testView.dataset.mode = 'setup'; $('#t-sub').textContent = '出題の内容を選んで、スタート'; renderSetup(); };
+  const startTest = (ids, mini, today) => {
+    test.queue = ids ? ids.slice() : orderIds(testPool()); test.mini = !!mini; test.today = !!today;
+    if (!today && td.step === 2) td.step = 0;
     test.i = 0; test.session = { ok: 0, warn: 0, no: 0 }; test.history = [];
     testView.dataset.mode = 'play';
-    $('#t-sub').textContent = (mini ? '復習 3/3・ミニテスト。' : '') + (state.testPrefs.dir === 'ja' ? 'タップで英語。十字キーの向きにスワイプ' : 'タップで意味。十字キーの向きにスワイプ');
+    $('#t-sub').textContent = (mini ? '復習 3/3・ミニテスト。' : today ? `今日やること 2/3・ふれた単語から${test.queue.length}問。` : '') + (state.testPrefs.dir === 'ja' ? 'タップで英語。十字キーの向きにスワイプ' : 'タップで意味。十字キーの向きにスワイプ');
     deck.classList.remove('finished');
     showCard();
     showCoach('test');
@@ -2473,8 +2519,8 @@
     const off = RS_C * (1 - r.pct / 100);
     $('#rs-card').innerHTML = `<div class="rs-top"><svg aria-hidden="true"><use href="#i-monkey"/></svg>さる単<span>${jaDate()}の${r.mini ? 'ミニテスト' : 'テスト'}</span></div>
       <div class="rs-who"><div class="av-wrap" data-frame="${lastResult.frame}" aria-hidden="true">${avatarHtml()}</div><div><b><span class="nm${lastResult.badge === 'gold' ? ' gold' : ''}">${esc(state.user.name)}</span>${badgeHtml()}</b><span class="title-chip">${esc(lastResult.title)}</span></div></div>
-      <div class="rs-main"><svg class="rs-ring" viewBox="0 0 92 92" role="img" aria-label="正答率 ${r.pct}%"><defs><linearGradient id="rs-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ac8ff"/><stop offset="1" stop-color="#46e0a2"/></linearGradient></defs><circle class="bg" cx="46" cy="46" r="${RS_R}"/><circle class="fg" cx="46" cy="46" r="${RS_R}" stroke-dasharray="${RS_C.toFixed(1)}" stroke-dashoffset="${RM ? off.toFixed(1) : RS_C.toFixed(1)}"/><text x="46" y="53" text-anchor="middle">${r.pct}%</text></svg><div><span class="lbl">「わかった」の割合</span><span class="big">${r.total}語中 ${r.ok}語<br>わかった</span></div></div>
-      <div class="counts" id="done-counts"><div><b style="color:#46e0a2">${r.ok}</b><span>わかった</span></div><div><b style="color:#ffc857">${r.warn}</b><span>惜しい</span></div><div><b style="color:#ff6b8b">${r.no}</b><span>わからない</span></div></div>
+      <div class="rs-main"><svg class="rs-ring" viewBox="0 0 92 92" role="img" aria-label="正答率 ${r.pct}%"><defs><linearGradient id="rs-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fdcd6"/><stop offset="1" stop-color="#5fe08a"/></linearGradient></defs><circle class="bg" cx="46" cy="46" r="${RS_R}"/><circle class="fg" cx="46" cy="46" r="${RS_R}" stroke-dasharray="${RS_C.toFixed(1)}" stroke-dashoffset="${RM ? off.toFixed(1) : RS_C.toFixed(1)}"/><text x="46" y="53" text-anchor="middle">${r.pct}%</text></svg><div><span class="lbl">「わかった」の割合</span><span class="big">${r.total}語中 ${r.ok}語<br>わかった</span></div></div>
+      <div class="counts" id="done-counts"><div><b style="color:#5fe08a">${r.ok}</b><span>わかった</span></div><div><b style="color:#ffc857">${r.warn}</b><span>惜しい</span></div><div><b style="color:#ff6b8b">${r.no}</b><span>わからない</span></div></div>
       <div class="rs-stats"><div><b>${st}日</b>連続</div><div><b>${n}語</b>覚えた単語</div><div><b>${Math.min(tc, goal)}/${goal}</b>今日の目標</div></div>
       ${r.fresh.length ? `<div class="rs-new"><span>新しいごほうび：</span>${r.fresh.map(x => `<span>${esc(x.name)}</span>`).join('')}</div>` : ''}`;
     if (!RM) requestAnimationFrame(() => requestAnimationFrame(() => { const fg = $('#rs-card .fg'); if (fg) fg.style.strokeDashoffset = off.toFixed(1); }));
@@ -2513,7 +2559,7 @@
     const AX = 156; const AY = 300; const AR = 70;
     if (r.frame === 'glow') {
       const ring = c.createConicGradient ? c.createConicGradient(0, AX, AY) : c.createLinearGradient(AX - 90, AY - 90, AX + 90, AY + 90);
-      ['#fff5c8', '#5ac8ff', '#9b6bff', '#ff8fb8', '#ffe08a', '#fff5c8'].forEach((col, k, a) => ring.addColorStop(k / (a.length - 1), col));
+      ['#fff5c8', '#2fdcd6', '#9b6bff', '#ff8fb8', '#ffe08a', '#fff5c8'].forEach((col, k, a) => ring.addColorStop(k / (a.length - 1), col));
       c.lineWidth = 16; c.strokeStyle = ring; c.beginPath(); c.arc(AX, AY, AR + 12, 0, Math.PI * 2); c.stroke();
       [[-.9, 1.05, 5], [-2.3, 1.12, 6], [.6, 1.1, 4], [2.4, 1.08, 5], [-1.6, 1.2, 3]].forEach(([a, k, rad]) => { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(AX + Math.cos(a) * (AR + 12) * k + Math.cos(a) * 14, AY + Math.sin(a) * (AR + 12) * k + Math.sin(a) * 14, rad, 0, Math.PI * 2); c.fill(); });
     } else if (r.frame === 'crown') {
@@ -2525,7 +2571,7 @@
       c.lineWidth = 18; c.setLineDash([16, 10]); c.strokeStyle = '#2fbf6b'; c.beginPath(); c.arc(AX, AY, AR + 12, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
       [[-Math.PI / 2, '#e23b4e'], [0, '#ffd34d'], [Math.PI / 2, '#e23b4e'], [Math.PI, '#ffd34d']].forEach(([a, col]) => { c.fillStyle = col; c.beginPath(); c.arc(AX + Math.cos(a) * (AR + 12), AY + Math.sin(a) * (AR + 12), 11, 0, Math.PI * 2); c.fill(); });
     }
-    const ag = c.createLinearGradient(AX - AR, AY - AR, AX + AR, AY + AR); ag.addColorStop(0, '#5ac8ff'); ag.addColorStop(1, '#9b6bff');
+    const ag = c.createLinearGradient(AX - AR, AY - AR, AX + AR, AY + AR); ag.addColorStop(0, '#2fdcd6'); ag.addColorStop(1, '#9b6bff');
     c.fillStyle = ag; c.beginPath(); c.arc(AX, AY, AR, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#071022'; c.font = `800 64px ${FS}`; c.textAlign = 'center'; c.fillText(initial(), AX, AY + 4); c.textAlign = 'left';
     if (r.frame === 'crown') { c.save(); c.translate(AX, AY - AR - 24); c.rotate(-.21); sym('i-crown', 0, 0, 104, '#f6c443'); c.restore(); }
@@ -2547,13 +2593,13 @@
     // 正答率のリング
     const cx = 300; const cy = 660; const R = 165;
     c.lineWidth = 34; c.lineCap = 'round'; c.strokeStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
-    const lg = c.createLinearGradient(cx - R, cy - R, cx + R, cy + R); lg.addColorStop(0, '#5ac8ff'); lg.addColorStop(1, '#46e0a2'); c.strokeStyle = lg;
+    const lg = c.createLinearGradient(cx - R, cy - R, cx + R, cy + R); lg.addColorStop(0, '#2fdcd6'); lg.addColorStop(1, '#5fe08a'); c.strokeStyle = lg;
     if (r.pct > 0) { c.beginPath(); c.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * r.pct / 100); c.stroke(); }
     c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = `800 ${r.pct >= 100 ? 88 : 104}px ${FS}`; c.fillText(`${r.pct}%`, cx, cy + 6); c.textAlign = 'left';
     c.fillStyle = 'rgba(243,246,255,.65)'; c.font = `600 34px ${F}`; c.fillText('「わかった」の割合', 560, 580);
     c.fillStyle = '#fff'; c.font = `800 60px ${F}`; c.fillText(`${r.total}語中 ${r.ok}語`, 560, 660); c.fillText('わかった', 560, 736);
     // 仕分けの内訳
-    const cols = [['わかった', r.ok, '#46e0a2'], ['惜しい', r.warn, '#ffc857'], ['わからない', r.no, '#ff6b8b']];
+    const cols = [['わかった', r.ok, '#5fe08a'], ['惜しい', r.warn, '#ffc857'], ['わからない', r.no, '#ff6b8b']];
     c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(80, 880, W - 160, 2); c.fillRect(80, 1060, W - 160, 2);
     cols.forEach(([k, v, col], i) => { const x = 80 + (W - 160) / 6 * (i * 2 + 1); c.textAlign = 'center'; c.fillStyle = col; c.font = `800 84px ${FS}`; c.fillText(String(v), x, 950); c.fillStyle = 'rgba(243,246,255,.65)'; c.font = `600 32px ${F}`; c.fillText(k, x, 1012); });
     const st3 = [[`${r.st}日`, '連続'], [`${r.n}語`, '覚えた単語'], [`${Math.min(r.tc, r.goal)}/${r.goal}`, '今日の目標']];
@@ -2586,12 +2632,16 @@
     // 「惜しい」「わからない」にした単語が、復習したほうがよい単語
     const weak = test.history.filter(h => h.label !== 'ok').map(h => h.id);
     const wasMini = test.mini;
+    const wasToday = test.today; const touches = td.touches;
+    if (wasToday) { td.step = 0; test.today = false; state.today.done = dayKey(); state.today.shown = dayKey(); save(); tdChip(); }
+    $('#td-home').hidden = !wasToday; $('#t-towords').hidden = wasToday; $('#t-again').classList.toggle('primary', !wasToday);
     review.ids = weak; review.step = weak.length ? 1 : 0;
-    $('#done-title').textContent = wasMini ? (weak.length ? 'ミニテスト終了' : '復習完了！') : '今日の分はおしまい';
-    $('#done-sub').textContent = wasMini && !weak.length ? '復習した単語を、全部「わかった」にできました' : '結果は Progress の My単語帳に入りました';
+    $('#done-title').textContent = wasToday ? '今日やること、完了！' : wasMini ? (weak.length ? 'ミニテスト終了' : '復習完了！') : '今日の分はおしまい';
+    $('#done-sub').textContent = wasToday ? `のべ${touches}回、単語にふれました。結果は My単語帳に入りました` : wasMini && !weak.length ? '復習した単語を、全部「わかった」にできました' : '結果は Progress の My単語帳に入りました';
     renderReview(true);
     buzz([10, 40, 10]);
     setTimeout(() => {
+      if (wasToday) { const f = tdFeedback(pct, touches, weak.length, s.ok); cheer(f[0], f[1]); return; }
       if (fresh.length) { cheerReward(fresh[fresh.length - 1]); return; }
       if (pct === 100 && total >= 3 && hitMilestone('t100:' + dayKey(), '全問「わかった」！', '全部思い出せましたね。この正確さは、毎日の積み重ねがないと出せません。胸を張ってください。')) return;
       checkMilestones();
@@ -2619,7 +2669,7 @@
   const ascend = () => {
     // 「わかった」＝キラキラをまとって上へ昇天していく
     const box = document.createElement('div'); box.className = 'sparkles'; box.setAttribute('aria-hidden', 'true');
-    const colors = ['#fff5c8', '#ffffff', '#46e0a2', '#ffe08a', '#a8fbe0'];
+    const colors = ['#fff5c8', '#ffffff', '#5fe08a', '#ffe08a', '#a8fbe0'];
     for (let i = 0; i < 24; i++) {
       const sp = document.createElement('i');
       sp.style.cssText = `--x:${6 + Math.random() * 88}%;--y:${80 + Math.random() * 300}px;--s:${6 + Math.random() * 12}px;--dx:${(Math.random() - .5) * 100}px;--t:${1000 + Math.random() * 700}ms;--d:${Math.random() * 260}ms;--c:${colors[i % colors.length]}`;
@@ -2682,6 +2732,7 @@
   $('#t-again').addEventListener('click', () => { endReview(); showSetup(); });
   tcard.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); speakWord(b.dataset.say, b); } });
   $('#t-towords').addEventListener('click', () => showTab('words'));
+  $('#td-home').addEventListener('click', () => { endReview(); showSetup(); showTab('words'); });
   $('#t-undo').addEventListener('click', undo);
   $('#t-speak').addEventListener('click', e => { e.stopPropagation(); const id = test.queue[test.i]; if (id) speakWord(byId(id).word, e.currentTarget); });
   $('#t-more').addEventListener('click', () => { const id = test.queue[test.i]; if (id) openDetail(WORDS, WORDS.findIndex(w => w.id === id)); });
@@ -2768,7 +2819,7 @@
   };
   const kaiText = w => (w.kaisetsuD && w.kaisetsuD[state.dialect]) || w.kaisetsu;
   const SHEETS = {
-    pos: { t: '品詞', c: 'var(--c-pos)', ic: 'i-doc', body: w => `<p class="sh-lead">${esc(w.word)} の仲間の形（タップで発音）</p><ul class="forms">${w.forms.map(f => `<li class="${f[0] === w.word ? 'me' : ''}"><button class="say" type="button" data-say="${esc(f[0])}">${esc(f[0])}</button><span class="pos">${esc(f[1])}</span><span class="m">${esc(f[2])}</span></li>`).join('')}</ul>` },
+    pos: { t: '品詞', c: 'var(--c-pos)', ic: 'i-doc', body: w => `<p class="sh-lead">${esc(w.word)} の仲間の形（タップで発音）</p><ul class="forms">${w.forms.map(f => `<li class="${f[0] === w.word ? 'cur' : ''}"><button class="say" type="button" data-say="${esc(f[0])}">${esc(f[0])}</button><span class="pos">${esc(f[1])}</span><span class="m">${esc(f[2])}</span></li>`).join('')}</ul>` },
     syn: { t: '類義語', c: 'var(--c-syn)', ic: 'i-rings', body: w => `<p class="sh-lead">${esc(w.word)} と似た言葉と、その違い</p><ul class="syns">${w.syn.map(x => `<li><div class="top"><button class="say" type="button" data-say="${esc(x[0])}">${esc(x[0])}</button><span class="m">${esc(x[1])}</span></div><p class="diff">${esc(x[2])}</p></li>`).join('')}</ul>` },
     kaisetsu: { t: '解説', c: 'var(--c-kai)', ic: 'i-book', body: w => `<p class="sh-lead"><b>${esc(w.word)}</b>　${esc(w.meaning)}</p>${dialectBar('解説')}<div class="ja-text" id="ja-text">${kaiText(w).map(x => `<p>${esc(x)}</p>`).join('')}</div>${w.nuance ? `<div class="nuance-box"><span class="k">Nuance</span><b>${esc(w.nuance[0])}</b>　${esc(w.nuance[1])}</div>` : ''}${DIALECT_NOTE}` },
     share: { t: '結果をシェア', c: 'var(--cyan)', ic: 'i-share', body: x => `<img class="sh-img" src="${x.url}" alt="今回の結果の画像"><a class="ghost-btn primary sh-save" href="${x.url}" download="sarutan-${dayKey()}.png">画像を保存する</a><p class="sh-text" id="sh-text">${esc(x.text).replace(/\n/g, '<br>')}</p><button class="ghost-btn sh-copy" type="button" data-copy-share="1">文章をコピー</button><p class="sh-note">この端末では直接シェアできないため、画像を保存して SNS に投稿してください。スマホでは「結果をシェア」から、そのまま Instagram や X に送れます。</p>` },
@@ -2950,7 +3001,7 @@
   const tkBuild = () => {
     const rv = review.step === 1;   // 復習セッション①: 復習したほうがよい単語だけを流す
     tk.rvKey = rv ? review.ids.join() : '';
-    tk.list = rv ? review.ids.map(byId) : tk.order === 'freq' ? WORDS.slice().sort((a, b) => b.freq - a.freq) : shuffle(WORDS.slice());
+    tk.list = rv ? review.ids.map(byId) : td.step === 1 ? shuffle(WORDS.slice()) : tk.order === 'freq' ? WORDS.slice().sort((a, b) => b.freq - a.freq) : shuffle(WORDS.slice());
     tkView.classList.toggle('rv', rv); $('#tk-rv').hidden = !rv; $('#tk-rv').classList.remove('pulse');
     tkFeed.innerHTML = tk.list.map(w => `
       <article class="tk-item" data-id="${w.id}" style="--k:0">
@@ -3023,18 +3074,20 @@
     if (nel) tkVideo(nel, tk.list[tk.i + 1]);   // 次の動画を先に読んでおく
     tk.t0 = performance.now(); tk.elapsed = 0;
     tkBar.style.width = '0%';
+    if (td.step === 1) { td.touches++; if (!td.ids.includes(w.id)) td.ids.push(w.id); }
   };
   const tkGo = i => {
     const n = tk.list.length;
     if (!n) return;
     if (i >= n && review.step === 1) { tkPause(true); $('#tk-rv').classList.add('pulse'); toast('ひととおり見ました。次は Words で詳しく'); return; }
-    if (i >= n && tk.order === 'random') tkBuild();      // 一周したら混ぜ直す
+    if (i >= n && (tk.order === 'random' || td.step === 1)) tkBuild();      // 一周したら混ぜ直す
     else tk.i = (i + n) % n;
     tkShow();
   };
   const tkTick = now => {
     tk.raf = null;
     if (!tk.active || tk.paused) return;
+    if (td.step === 1 && tdTick(now)) return;
     const elapsed = tk.elapsed + (now - tk.t0);
     const dwell = tkDwell();
     tkBar.style.width = Math.min(100, elapsed / dwell * 100) + '%';
@@ -3143,7 +3196,68 @@
     else if (e.key === ' ') { e.preventDefault(); tkPause(!tk.paused); }
   });
 
+  // ---------- 今日やること（仕様書 11/26） ----------
+  // その日はじめて開いたら案内を出す → ①3分 TickTock（放っておいても進む）→ ②ふれた単語から最大10問 → ③結果とほめる言葉 → 通常の画面
+  const todayEl = $('#today');
+  const tdChip = () => { $('#td-chip').hidden = state.today.done === dayKey() || td.step > 0; };
+  const tdBar = () => {
+    const on = td.step === 1;
+    tkView.classList.toggle('td', on); $('#tk-td').hidden = !on;
+    if (on) { const s = Math.max(0, Math.ceil(td.left / 1000)); td.sec = s; $('#tk-td-t').textContent = `今日やること 1/3・残り ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+    tdChip();
+  };
+  // 再生している間だけ残り時間を減らす（一時停止・ほかのタブ・単語ページを開いている間は止まる）
+  function tdTick(now) {
+    const d = now - td.last; td.last = now;
+    if (d > 0 && d < 500) td.left -= d;
+    if (td.left <= 0) { toast('3分たちました。テストに進みます'); tdToTest(); return true; }
+    if (Math.ceil(td.left / 1000) !== td.sec) tdBar();
+    return false;
+  }
+  function tdFeedback(pct, touches, weak, ok) {
+    if (pct === 100) return ['全問「わかった」！', `のべ${touches}回ふれて、全部思い出せました。この集中力はすばらしいです。明日もこの調子でいきましょう。`];
+    if (pct >= 70) return ['いい調子です！', `のべ${touches}回、単語にふれました。あと${weak}語で全問です。下の復習で仕上げると、明日がぐっと楽になります。`];
+    if (pct >= 40) return ['ナイスチャレンジ！', `のべ${touches}回、単語にふれました。もう${ok}語、思い出せています。くり返すほど、覚えた単語が増えていきます。`];
+    return ['今日もふれられました！', `のべ${touches}回、単語にふれました。わからなかった単語こそ伸びしろです。明日もう一度ふれると、ぐっと覚えやすくなります。`];
+  }
+  const tdOpen = () => { todayEl.hidden = false; $('#today-h').focus({ preventScroll: true }); };
+  const tdMaybe = () => {
+    if (!state.onb.done || !onbEl.hidden || !todayEl.hidden || td.step) return;
+    if (!detailEl.hidden || testView.dataset.mode === 'play') return;   // 単語ページやテストの途中には割りこまない
+    if (state.today.shown === dayKey() || state.today.done === dayKey()) return;
+    tdOpen();
+  };
+  const tdStart = () => {
+    todayEl.hidden = true; state.today.shown = dayKey(); save();
+    endReview(); if (!detailEl.hidden) closeDetail();
+    tkStop();
+    Object.assign(td, { step: 1, left: TD_MS, last: 0, sec: -1, ids: [], touches: 0 });
+    tk.list = []; tdBar();
+    showTab('tiktak');
+  };
+  function tdToTest() {
+    if (td.step !== 1) return;
+    tkStop();
+    const ids = shuffle((td.ids.length ? td.ids : WORDS.map(w => w.id)).slice()).slice(0, 10);
+    td.step = 2; tdBar(); tk.list = [];
+    showTab('test'); startTest(ids, false, true);
+  }
+  const tdQuit = () => {
+    td.step = 0; tdBar();
+    tkBuild(); tk.paused = false; tkView.classList.remove('paused'); tkShow(); tkRun();
+    toast('「今日やること」を中断しました。Words の上のボタンからやり直せます');
+  };
+  $('#today-go').addEventListener('click', () => { buzz(10); tdStart(); });
+  $('#today-later').addEventListener('click', () => { todayEl.hidden = true; state.today.shown = dayKey(); save(); tdChip(); });
+  $('#today-reopen').addEventListener('click', tdOpen);
+  $('#td-chip').addEventListener('click', tdOpen);
+  $('#tk-td-next').addEventListener('click', () => { buzz(10); tdToTest(); });
+  $('#tk-td-x').addEventListener('click', tdQuit);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { tdChip(); tdMaybe(); } });   // 開いたまま日付が変わったとき
+
   renderWords();
   renderProfile();
+  tdChip();
+  tdMaybe();
 })();
 </script>
