@@ -452,7 +452,12 @@
   }
   .deck.finished { height: auto; }
   .deck.finished .done { padding-top: 6px; }
-  #view-test:has(.deck.finished) #t-sub, #view-test:has(.deck.finished) .tprog { display: none; }
+  #view-test:has(.deck.finished) #t-sub, #view-test:has(.deck.finished) .tprog, #view-test:has(.deck.finished) .t-timer { display: none; }
+  /* 今日やること 2/3 のテストは2分まで（3分 TickTock と合わせて最大5分）。残り時間を見出しの右に出す */
+  #view-test .view-head { position: relative; }
+  .t-timer { position: absolute; top: 4px; right: 0; margin: 0; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .t-timer[hidden] { display: none; }
+  .t-timer.low { color: var(--warn); border-color: currentColor; }
   .deck.finished .done h3 { font-size: 20px; margin-bottom: 4px; }
   .deck.finished .done > p { margin-bottom: 12px; }
   /* 背の低いスマホ（640px 前後）でも、結果カードと「結果をシェア」が最初の画面に収まるように詰める */
@@ -1070,10 +1075,10 @@
           <div class="onb-in">
             <p class="onb-eyebrow">TODAY</p>
             <h2 class="onb-h" id="today-h" tabindex="-1">今日やること</h2>
-            <p class="onb-p">3分で、<span class="nw">できるだけ多くの</span>単語にふれます。<span class="nw">何周もして、</span><span class="nw">ふれる回数をふやす</span>のがねらいです。</p>
+            <p class="onb-p">全部で5分。3分で、<span class="nw">できるだけ多くの</span>単語にふれます。<span class="nw">何周もして、</span><span class="nw">ふれる回数をふやす</span>のがねらいです。</p>
             <ol class="td-steps">
               <li><i>1</i><div><b>3分間 TickTock</b><span>スワイプでどんどん次へ。さわらなくても自動で進みます</span></div></li>
-              <li><i>2</i><div><b>テスト</b><span>いまふれた単語から10問</span></div></li>
+              <li><i>2</i><div><b>2分間 テスト</b><span>いまふれた単語から10問。2分たったら結果へ</span></div></li>
               <li><i>3</i><div><b>結果</b><span>今日のがんばりをふり返って、いつもの画面へ</span></div></li>
             </ol>
             <p class="onb-note">デモは6語なので、テストは最大6問です。</p>
@@ -1091,6 +1096,7 @@
         <section class="view" id="view-test" data-mode="setup" aria-labelledby="h-test">
           <header class="view-head">
             <h2 id="h-test">Test</h2>
+            <p class="t-timer" id="t-timer" aria-live="off" hidden>残り 2:00</p>
             <p class="sub" id="t-sub">出題の内容を選んで、スタート</p>
           </header>
           <!-- テスト開始前の設定画面（仕様書 10/1） -->
@@ -1200,7 +1206,7 @@
             <h2 id="h-words">Words</h2>
             <p class="sub">タップすると単語ページが開きます</p>
           </header>
-          <button class="td-chip" type="button" id="td-chip" hidden><span>今日やること <em>3分 → テスト</em></span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+          <button class="td-chip" type="button" id="td-chip" hidden><span>今日やること <em>3分 → テスト2分</em></span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
           <div class="search" id="search">
             <svg aria-hidden="true"><use href="#i-search"/></svg>
             <input type="search" id="q" placeholder="単語・意味で検索" autocomplete="off" aria-label="単語を検索">
@@ -1256,7 +1262,7 @@
             <div class="sp-demo"><button class="ghost-btn" type="button" id="sp-add">＋30分 進める（デモ）</button><button class="link-btn" type="button" id="sp-reset">戻す</button></div>
           </div>
           <p class="demo-note" id="demo-note">学習日数・連続記録・正答率には、デモ用の仮の記録が入っています。</p>
-          <p class="version">さる単 デモ v0.10（11/30 更新）</p>
+          <p class="version">さる単 デモ v0.10.1（12/3 更新）</p>
         </section>
 
         <!-- アカウント・設定（Progress のユーザーカードから開く下層ページ） -->
@@ -2418,7 +2424,8 @@
   /* ---------- Test (swipe) ---------- */
   // 今日やること（仕様書 11/26）。step: 0＝していない／1＝3分 TickTock／2＝テスト
   const TD_MS = 180000;
-  const td = { step: 0, left: 0, last: 0, sec: -1, ids: [], touches: 0 };
+  const TD_TEST_MS = 120000;   // 2/3 のテストは2分まで。TickTock と合わせて最大5分
+  const td = { step: 0, left: 0, last: 0, sec: -1, ids: [], touches: 0, tleft: 0, tlast: 0, timer: 0, timeUp: false, planned: 0 };
   const test = { queue: [], i: 0, flipped: false, drag: null, session: { ok: 0, warn: 0, no: 0 }, history: [], mini: false, today: false };
   const tcard = $('#tcard');
   const deck = $('#deck');
@@ -2632,16 +2639,16 @@
     // 「惜しい」「わからない」にした単語が、復習したほうがよい単語
     const weak = test.history.filter(h => h.label !== 'ok').map(h => h.id);
     const wasMini = test.mini;
-    const wasToday = test.today; const touches = td.touches;
-    if (wasToday) { td.step = 0; test.today = false; state.today.done = dayKey(); state.today.shown = dayKey(); save(); tdChip(); }
+    const wasToday = test.today; const touches = td.touches; const timeUp = wasToday && td.timeUp; td.timeUp = false;
+    if (wasToday) { tdTestStop(); td.step = 0; test.today = false; state.today.done = dayKey(); state.today.shown = dayKey(); save(); tdChip(); }
     $('#td-home').hidden = !wasToday; $('#t-towords').hidden = wasToday; $('#t-again').classList.toggle('primary', !wasToday);
     review.ids = weak; review.step = weak.length ? 1 : 0;
     $('#done-title').textContent = wasToday ? '今日やること、完了！' : wasMini ? (weak.length ? 'ミニテスト終了' : '復習完了！') : '今日の分はおしまい';
-    $('#done-sub').textContent = wasToday ? `のべ${touches}回、単語にふれました。結果は My単語帳に入りました` : wasMini && !weak.length ? '復習した単語を、全部「わかった」にできました' : '結果は Progress の My単語帳に入りました';
+    $('#done-sub').textContent = timeUp ? `2分で${td.planned}問中${total}問に答えました。結果は My単語帳に入りました` : wasToday ? `のべ${touches}回、単語にふれました。結果は My単語帳に入りました` : wasMini && !weak.length ? '復習した単語を、全部「わかった」にできました' : '結果は Progress の My単語帳に入りました';
     renderReview(true);
     buzz([10, 40, 10]);
     setTimeout(() => {
-      if (wasToday) { const f = tdFeedback(pct, touches, weak.length, s.ok); cheer(f[0], f[1]); return; }
+      if (wasToday) { const f = timeUp ? tdFeedbackTimeUp(total, s.ok, touches) : tdFeedback(pct, touches, weak.length, s.ok); cheer(f[0], f[1]); return; }
       if (fresh.length) { cheerReward(fresh[fresh.length - 1]); return; }
       if (pct === 100 && total >= 3 && hitMilestone('t100:' + dayKey(), '全問「わかった」！', '全部思い出せましたね。この正確さは、毎日の積み重ねがないと出せません。胸を張ってください。')) return;
       checkMilestones();
@@ -3220,6 +3227,11 @@
     if (pct >= 40) return ['ナイスチャレンジ！', `のべ${touches}回、単語にふれました。もう${ok}語、思い出せています。くり返すほど、覚えた単語が増えていきます。`];
     return ['今日もふれられました！', `のべ${touches}回、単語にふれました。わからなかった単語こそ伸びしろです。明日もう一度ふれると、ぐっと覚えやすくなります。`];
   }
+  // 2分で時間切れになったとき。答えた問題だけで「全問」とほめない
+  function tdFeedbackTimeUp(answered, ok, touches) {
+    if (!answered) return ['2分たちました', `のべ${touches}回、単語にふれました。明日はカードをどんどんスワイプして、答えてみましょう。`];
+    return ['2分、おつかれさま！', `${answered}問に答えて、${ok}問が「わかった」。のべ${touches}回、単語にふれました。テンポよく答えるほど、たくさん思い出せます。`];
+  }
   const tdOpen = () => { todayEl.hidden = false; $('#today-h').focus({ preventScroll: true }); };
   const tdMaybe = () => {
     if (!state.onb.done || !onbEl.hidden || !todayEl.hidden || td.step) return;
@@ -3241,6 +3253,32 @@
     const ids = shuffle((td.ids.length ? td.ids : WORDS.map(w => w.id)).slice()).slice(0, 10);
     td.step = 2; tdBar(); tk.list = [];
     showTab('test'); startTest(ids, false, true);
+    tdTestStart();
+  }
+  // テストの残り時間。TickTock と同じく、テストの画面を見ている間だけ減る（ほかのタブ・単語ページ・操作の説明・アプリを離れている間は止まる）
+  const tdTimerText = () => {
+    const s = Math.max(0, Math.ceil(td.tleft / 1000)); const el = $('#t-timer');
+    el.textContent = `残り ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; el.classList.toggle('low', s <= 15);
+  };
+  const tdTestStop = () => { clearInterval(td.timer); td.timer = 0; $('#t-timer').hidden = true; };
+  function tdTestStart() {
+    clearInterval(td.timer);
+    td.timeUp = false; td.planned = 0;
+    td.tleft = TD_TEST_MS; td.tlast = performance.now(); tdTimerText(); $('#t-timer').hidden = false;
+    td.timer = setInterval(() => {
+      const now = performance.now(); const d = now - td.tlast; td.tlast = now;
+      if (td.step !== 2 || !test.today) { tdTestStop(); return; }
+      if (document.hidden || state.tab !== 'test' || !detailEl.hidden || !coachEl.hidden || !sheetEl.hidden) return;   // 操作の説明や設定のシートを開いている間も止める
+      if (d > 0 && d < 1000) td.tleft -= d;
+      tdTimerText();
+      if (td.tleft <= 0) {
+        tdTestStop();
+        // 残りの問題は出さずに終える（スワイプの途中で時間が来ても、あとから採点されないように列を切る）
+        td.planned = test.queue.length; test.queue = test.queue.slice(0, test.i); td.timeUp = true;
+        toast('2分たちました。結果を見ましょう');
+        finishTest();
+      }
+    }, 250);
   }
   const tdQuit = () => {
     td.step = 0; tdBar();
