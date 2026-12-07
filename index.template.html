@@ -725,13 +725,15 @@
     .corner.bl { background: radial-gradient(130% 130% at 0 100%, color-mix(in srgb, var(--c) 40%, transparent), color-mix(in srgb, var(--c) 12%, transparent)); }
     .corner.br { background: radial-gradient(130% 130% at 100% 100%, color-mix(in srgb, var(--c) 40%, transparent), color-mix(in srgb, var(--c) 12%, transparent)); }
   }
+  /* 上の2つは映像に重なるので、下に背景色を敷いて字を読めるようにする（v0.11） */
+  .detail .corner.tl, .detail .corner.tr { background-color: rgba(var(--bg-rgb), .55); }
   @keyframes cfloat { 0%, 100% { translate: 0 0; } 50% { translate: var(--fx) var(--fy); } }
   @keyframes sway { to { rotate: 8deg; } }
   @keyframes spin { to { rotate: 360deg; } }
   .ex-say { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-left: 6px; padding: 0; vertical-align: middle; border: 1px solid var(--line); border-radius: 50%; background: rgba(var(--card-rgb), .5); color: var(--cyan); }
   .ex-say svg { width: 15px; height: 15px; }
   .ex-say.speaking { box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .3); }
-  :root[data-theme="light"] .d-word { text-shadow: 0 8px 26px rgba(var(--accent-rgb), .22); }
+  :root[data-theme="light"] .d-word { text-shadow: 0 0 14px rgba(255, 255, 255, .95), 0 0 4px rgba(255, 255, 255, .9); }
   .dl-bar { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
   .dl-bar .seg { flex: 1; }
   .dl-bar .seg-btn { padding: 7px 4px; font-size: 12px; }
@@ -742,47 +744,53 @@
   .sp-ety { margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(var(--card-rgb), .5); font-size: calc(12px * var(--fz, 1)); line-height: 1.65; }
   .sp-ety .k { display: block; margin-bottom: 2px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; color: var(--c-core); }
   .d-top { position: absolute; left: 50%; top: calc(var(--top-inset) - 4px); transform: translateX(-50%); z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-  .d-count { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .d-count { padding: 1px 8px; border-radius: 999px; background: rgba(var(--bg-rgb), .5); font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   /* 動画ボタン: 左上の「品詞」と右上の「類義語」の間。YouTube 風の再生マークは自作（ロゴは使わない） */
   .d-yt { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px 4px 7px; border: 1px solid var(--line); border-radius: 999px; background: rgba(var(--card-rgb), .6); color: var(--ink); font-size: 12px; font-weight: 700; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform .1s; }
   .d-yt[hidden] { display: none; }
   .d-yt:active { transform: scale(.96); }
   .d-yt svg { width: 22px; height: 16px; flex: none; }
-  .d-center { position: absolute; left: 20px; right: 20px; top: max(calc(var(--top-inset) + 90px), 128px); bottom: 150px; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: transform .35s var(--pop); }
+  .d-center { position: absolute; left: 20px; right: 20px; top: max(calc(var(--top-inset) + 90px), 128px); bottom: 150px; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; pointer-events: none; transition: transform .35s var(--pop); }
+  .d-center button { pointer-events: auto; }
   .d-center.panning { transition: none; }
-  .d-clip { position: relative; flex: none; width: clamp(96px, calc((100dvh - 520px) * 1.78 / var(--fz, 1)), 300px); max-width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2); box-shadow: 0 16px 40px rgba(0, 0, 0, .5); }
-  .d-clip img, .d-clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* 映像は縦長で上いっぱい（12/3 MTG の「右上」案・仕様書 12/6 コメント）。下の端は背景へ溶かして、語をそこに重ねる */
+  .d-clip { position: absolute; left: 0; right: 0; top: 0; bottom: calc(150px + 128px * var(--fz, 1)); z-index: 1; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; border-radius: 0; background: none; -webkit-mask-image: linear-gradient(to bottom, #000 58%, rgba(0, 0, 0, .55) 80%, transparent 100%); mask-image: linear-gradient(to bottom, #000 58%, rgba(0, 0, 0, .55) 80%, transparent 100%); }
+  .d-clip img, .d-clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50%) 50%; }
   .d-clip video { opacity: 0; transition: opacity .35s; }
   .d-clip video.on { opacity: 1; }
   .d-clip .d-play { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; display: grid; place-items: center; background: rgba(5, 9, 20, .6); opacity: 0; transition: opacity .2s; }
   .d-clip .d-play svg { width: 18px; height: 18px; margin-left: 2px; }
   .d-clip.paused .d-play { opacity: 1; }
-  .d-ipa { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 2px 6px; background: none; border: 0; color: var(--ink-2); font-size: calc(16px * var(--fz, 1)); }
-  .d-kana { margin: 0; font-size: calc(14px * var(--fz, 1)); line-height: 1.35; }
+  .d-say { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 10px; margin: 6px 0 0; }
+  .d-ipa { display: inline-flex; align-items: center; gap: 8px; padding: 2px 6px; background: none; border: 0; color: var(--ink-2); font-size: calc(16px * var(--fz, 1)); }
+  .d-kana { padding-left: 10px; border-left: 1px solid var(--line); font-size: calc(14px * var(--fz, 1)); line-height: 1.35; }
   .d-kana:empty { display: none; }
   .d-ipa svg { width: 20px; height: 20px; color: var(--cyan); }
   .d-ipa.speaking svg { animation: pulse .6s ease-in-out infinite alternate; }
-  .d-word { margin: 2px 0 0; font-size: var(--word-size); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; text-shadow: 0 0 30px rgba(var(--accent-rgb), .35); }
+  .d-word { margin: 0; font-size: var(--word-size); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; text-shadow: 0 2px 18px rgba(var(--bg-rgb, 5, 9, 20), .85), 0 0 30px rgba(var(--accent-rgb), .35); }
   .d-word::first-letter { text-transform: uppercase; }
   .d-meaning { margin: 8px 0 0; font-size: min(calc(16px * var(--fz, 1)), 5.2cqw);   /* 左右の矢印にかからない幅まで */ font-weight: 600; }
+  /* 意味の左に品詞（仕様書 12/3・12/6）。色は左上の「品詞」とそろえる */
+  .d-pos { margin-right: .5em; color: var(--c-pos); font-weight: 800; }
+  .d-pos:empty { display: none; }
+  .d-pos::after { content: '：'; }
   .d-rule { width: 56%; margin: 14px 0 12px; border: 0; border-top: 1px solid var(--line); }
   .d-ex { margin: 0; font-size: calc(17px * var(--fz, 1)); }
   .d-ex em { font-style: normal; font-weight: 700; color: var(--cyan); }
   .d-exja { margin: 4px 0 0; font-size: calc(14.5px * var(--fz, 1)); color: var(--ink-2); }
   /* 背の低い画面（360×640 など）では、文字を大きくしても四隅・閉じる・Tips に重ならないよう、中央の余白と行間を詰める */
   @container (max-height: 700px) {
-    .d-ipa { margin-top: 6px; }
+    .d-say { margin-top: 2px; }
     .d-meaning { margin-top: 4px; line-height: 1.35; }
     .d-rule { margin: 8px 0; }
     .d-ex { line-height: 1.4; }
     .d-exja { margin-top: 2px; line-height: 1.35; }
-    .d-clip { width: clamp(96px, calc((100dvh - 520px) * 1.78 / (var(--fz, 1) * var(--fz, 1))), 300px); }   /* 文字が大きいぶん動画を小さく */
   }
   .monkey { position: absolute; left: 50%; bottom: calc(var(--bottom-inset) + 18px); transform: translateX(-50%); z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 0; background: none; border: 0; color: var(--c-tips); font-size: 11px; font-weight: 700; }
   .monkey svg { color: var(--mark); width: 52px; height: 52px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .45)); animation: float 3.6s ease-in-out infinite; }
   .d-bottom { position: absolute; left: 50%; bottom: calc(var(--bottom-inset) + 92px); z-index: 4; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; }
   .d-close { width: 44px; height: 44px; }
-  .arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(var(--card-rgb), .6); display: grid; place-items: center; color: var(--ink); }
+  .arrow { position: absolute; top: var(--arrow-y, 60%); transform: translateY(-50%); z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(var(--card-rgb), .6); display: grid; place-items: center; color: var(--ink); }
   .arrow svg { width: 18px; height: 18px; }
   .arrow.prev { left: 6px; }
   .arrow.next { right: 6px; }
@@ -1262,7 +1270,7 @@
             <div class="sp-demo"><button class="ghost-btn" type="button" id="sp-add">＋30分 進める（デモ）</button><button class="link-btn" type="button" id="sp-reset">戻す</button></div>
           </div>
           <p class="demo-note" id="demo-note">学習日数・連続記録・正答率には、デモ用の仮の記録が入っています。</p>
-          <p class="version">さる単 デモ v0.10.1（12/3 更新）</p>
+          <p class="version">さる単 デモ v0.11（12/7 更新）</p>
         </section>
 
         <!-- アカウント・設定（Progress のユーザーカードから開く下層ページ） -->
@@ -1394,16 +1402,16 @@
           <span class="d-count" id="d-count"></span>
           <button class="d-yt" type="button" id="d-yt" data-act="yt" hidden aria-label="ちかさんの動画を見る"><svg viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="5" fill="#ff3d3d"/><path d="M9.6 4.4v8.2L16.6 8.5z" fill="#fff"/></svg>動画</button>
         </div>
+        <!-- 12/3 MTG・仕様書 12/6 コメント: 映像は縦長で上いっぱいに（枠なし）。語は映像の下の端に重ねる -->
+        <button class="d-clip" id="d-clip" type="button" data-act="play" aria-label="動画を再生・一時停止">
+          <img id="d-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+          <video id="d-video" muted playsinline loop preload="auto"></video>
+          <span class="d-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+        </button>
         <div class="d-center" id="d-center">
-          <button class="d-clip" id="d-clip" type="button" data-act="play" aria-label="動画を再生・一時停止">
-            <img id="d-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
-            <video id="d-video" muted playsinline loop preload="auto"></video>
-            <span class="d-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-          </button>
-          <button class="d-ipa" type="button" data-act="speak" aria-label="発音を聞く"><svg aria-hidden="true"><use href="#i-speaker"/></svg><span id="d-ipa"></span></button>
-          <p class="d-kana kana" id="d-kana"></p>
           <h1 class="d-word" id="d-word">explore</h1>
-          <p class="d-meaning" id="d-meaning"></p>
+          <p class="d-say"><button class="d-ipa" type="button" data-act="speak" aria-label="発音を聞く"><svg aria-hidden="true"><use href="#i-speaker"/></svg><span id="d-ipa"></span></button><span class="d-kana kana" id="d-kana"></span></p>
+          <p class="d-meaning"><span class="d-pos" id="d-pos"></span><span id="d-meaning"></span></p>
           <hr class="d-rule">
           <p class="d-ex"><span id="d-ex"></span><button class="ex-say" type="button" data-act="speak-ex" aria-label="例文を聞く"><svg aria-hidden="true"><use href="#i-speaker"/></svg></button></p>
           <p class="d-exja" id="d-exja"></p>
@@ -1520,7 +1528,7 @@
     },
     {
       id: 'qualified', word: 'qualified', ipa: '/ˈkwɑːlɪfaɪd/', kana: '[クワー]リファイド', meaning: '必要な資格・能力・経験がある', freq: 12, at: '1:12',
-      img: '{{IMG:qualified}}', vid: '{{VID:qualified}}',
+      img: '{{IMG:qualified}}', vid: '{{VID:qualified}}', focus: 68,
       ex: { en: 'She is highly [qualified] for the position.', ja: '彼女は、その職務に十分な能力と経験があります。' },
       chips: [['experience', '経験', 'globe'], ['skills', '能力', 'star'], ['certification', '資格', 'badge']],
       layout: 'long',
@@ -1543,7 +1551,7 @@
     },
     {
       id: 'reliable', word: 'reliable', ipa: '/rɪˈlaɪəbəl/', kana: 'リ[ライ]アボー', meaning: '信頼できる・頼りになる', freq: 27, at: '0:48',
-      img: '{{IMG:reliable}}', vid: '{{VID:reliable}}',
+      img: '{{IMG:reliable}}', vid: '{{VID:reliable}}', focus: 80,
       ex: { en: 'He is [reliable] and always keeps his promises.', ja: '彼は信頼でき、いつも約束を守ります。' },
       chips: [['keeps promises', '約束を守る', 'check'], ['on time', '時間を守る', 'clock'], ['consistent', 'いつも安定している', 'wave']],
       layout: 'long',
@@ -1566,7 +1574,7 @@
     },
     {
       id: 'silly', word: 'silly', ipa: '/ˈsɪli/', kana: '[スィ]リー', meaning: 'おどけた・ふざけた・ばかげた', freq: 33, at: '2:05',
-      img: '{{IMG:silly}}', vid: '{{VID:silly}}',
+      img: '{{IMG:silly}}', vid: '{{VID:silly}}', focus: 34,
       ex: { en: 'We took some [silly] pictures together.', ja: '私たちは一緒に、おどけた写真を撮りました。' },
       chips: [['funny pose', 'おどけたポーズ', 'camera'], ['playful', 'ふざけて楽しい', 'smile'], ['not serious', '真面目ではない', 'spark']],
       layout: 'short',
@@ -1589,7 +1597,7 @@
     },
     {
       id: 'afford', word: 'afford', ipa: '/əˈfɔːrd/', kana: 'ア[フォー]ド', meaning: '〜する余裕がある', freq: 19, at: '0:31',
-      img: '{{IMG:afford}}', vid: '{{VID:afford}}',
+      img: '{{IMG:afford}}', vid: '{{VID:afford}}', focus: 56,
       ex: { en: "I can't [afford] a new laptop right now.", ja: '今は、新しいノートパソコンを買う余裕がない。' },
       chips: [['budget', '予算', 'wallet'], ['price tag', '値札', 'tag'], ['savings', '貯金', 'coin']],
       layout: 'short',
@@ -1612,7 +1620,7 @@
     },
     {
       id: 'genuine', word: 'genuine', ipa: '/ˈdʒenjuɪn/', kana: '[ジェ]ニュイン', meaning: '本物の・心からの', freq: 24, at: '1:40',
-      img: '{{IMG:genuine}}', vid: '{{VID:genuine}}',
+      img: '{{IMG:genuine}}', vid: '{{VID:genuine}}', focus: 86,
       ex: { en: 'She gave me a [genuine] smile.', ja: '彼女は、心からの笑顔を見せてくれた。' },
       chips: [['real', '本物', 'check'], ['from the heart', '心から', 'heart'], ['no faking', '偽りなし', 'shield']],
       layout: 'long',
@@ -2892,12 +2900,14 @@
     closeSheet(); sphereEl.hidden = true;
     screen.style.setProperty('--word-size', wordSize(w) + 'px');
     $('#d-img').src = w.img; $('#d-back').src = w.img;
+    clipBtn.style.setProperty('--focus', (w.focus == null ? 50 : w.focus) + '%');   // 横長の映像を縦に切るので、主役が入る横位置を単語ごとに決める
     prepareVideo(w);
     clipBtn.classList.remove('paused');
     $('#d-ipa').textContent = w.ipa;
     $('#d-kana').innerHTML = kanaHtml(w);
     $('#d-yt').hidden = !YT[w.id];   // 動画があるのは explore・genuine・silly
     $('#d-word').textContent = w.word;
+    $('#d-pos').textContent = (w.forms.find(f => f[0] === w.word) || [])[1] || '';   // 品詞は「品詞」ポップアップと同じデータから
     $('#d-meaning').textContent = w.meaning;
     $('#d-ex').innerHTML = exHtml(w.ex.en);
     $('#d-exja').textContent = w.ex.ja;
@@ -2905,6 +2915,8 @@
     $('#d-count').textContent = `${detail.i + 1} / ${n}` + (rv2 ? '・復習 2/3' : '');
     $('#d-rv').hidden = !rv2; detailEl.classList.toggle('rv', rv2);
     if (video.src) video.play().catch(() => {});
+    // 前後の矢印は語の左右に置く（文字を大きくして行が増えても、意味や例文に重ならない）
+    requestAnimationFrame(() => { const r = $('#d-word').getBoundingClientRect(); const o = detailEl.getBoundingClientRect(); if (r.height) detailEl.style.setProperty('--arrow-y', Math.round(r.top - o.top + r.height / 2) + 'px'); });
   };
   const openDetail = (list, i) => {
     detail.list = list; detailEl.hidden = false;
