@@ -775,9 +775,9 @@
   .d-pos:empty { display: none; }
   .d-pos::after { content: '：'; }
   .d-rule { width: 56%; margin: 14px 0 12px; border: 0; border-top: 1px solid var(--line); }
-  .d-ex { margin: 0; font-size: calc(17px * var(--fz, 1)); }
+  .d-ex { margin: 0; font-size: calc(17px * var(--fz, 1) * var(--fit, 1)); }
   .d-ex em { font-style: normal; font-weight: 700; color: var(--cyan); }
-  .d-exja { margin: 4px 0 0; font-size: calc(14.5px * var(--fz, 1)); color: var(--ink-2); }
+  .d-exja { margin: 4px 0 0; font-size: calc(14.5px * var(--fz, 1) * var(--fit, 1)); color: var(--ink-2); }
   /* 背の低い画面（360×640 など）では、文字を大きくしても四隅・閉じる・Tips に重ならないよう、中央の余白と行間を詰める */
   @container (max-height: 700px) {
     .d-say { margin-top: 2px; }
@@ -2919,7 +2919,8 @@
     if (video.src) video.play().catch(() => {});
     // 前後の矢印は、どの単語でも afford のときの語の高さにそろえる（12/9 先方）。
     // 語の高さは例文や意味の行数で変わるので、単語ごとに測ると矢印が動き、続けて押すと映像に当たって一時停止してしまう
-    requestAnimationFrame(() => { const y = arrowY(); if (y) detailEl.style.setProperty('--arrow-y', y + 'px'); });
+    placeWord();
+    requestAnimationFrame(placeWord);
   };
   // afford の中身を見えない写しに入れて、語の中心の高さを測る（画面の大きさ・文字の大きさごとに1回）
   const arrowCache = {};
@@ -2931,7 +2932,7 @@
     const c = center.cloneNode(true);
     c.querySelectorAll('[id]').forEach(el => { el.dataset.k = el.id; el.removeAttribute('id'); });
     const q = k => c.querySelector(`[data-k="${k}"]`);
-    c.removeAttribute('id'); c.style.visibility = 'hidden'; c.style.transform = 'none'; c.setAttribute('aria-hidden', 'true');
+    c.removeAttribute('id'); c.style.justifyContent = ''; c.style.removeProperty('--fit'); c.querySelector('[data-k="d-word"]').style.marginTop = ''; c.style.visibility = 'hidden'; c.style.transform = 'none'; c.setAttribute('aria-hidden', 'true');
     q('d-word').style.fontSize = wordSize(w) + 'px';
     q('d-word').textContent = w.word;
     q('d-ipa').textContent = w.ipa;
@@ -2947,10 +2948,26 @@
     return (arrowCache[key] = Math.round(r.top - o.top + r.height / 2));
   };
   // 画面の回転・大きさの変更、書体の読み込みのあとも、矢印を afford の高さに置き直す（Codex 指摘 12/9）
+  // 語の中心も afford と同じ高さに置き、意味と例文はその下へ流す（12/9 先方「単語の座標も Afford に」）
+  const placeWord = () => {
+    if (detailEl.hidden || !detail.word) return;
+    const y = arrowY(); if (!y) return;
+    detailEl.style.setProperty('--arrow-y', y + 'px');
+    const center = $('#d-center'); const word = $('#d-word');
+    center.style.justifyContent = 'flex-start';
+    const top = Math.round(y - center.offsetTop - word.offsetHeight / 2);
+    // 例文が長くて閉じるボタンにかかるときは、まず例文の文字を少し小さく（最小 80%）、それでも入らなければ語を必要な分だけ上げる
+    const limit = $('.d-close', detailEl).getBoundingClientRect().top - 8;
+    const bottom = () => Math.max(...['.d-ex', '#d-exja'].map(q => $(q, center).getBoundingClientRect().bottom));
+    let fit = 1; center.style.setProperty('--fit', 1); word.style.marginTop = top + 'px';
+    while (bottom() > limit && fit > 0.81) { fit -= 0.05; center.style.setProperty('--fit', fit.toFixed(2)); }
+    const over = bottom() - limit;
+    if (over > 0) word.style.marginTop = Math.round(top - over) + 'px';
+  };
   const syncArrow = () => {
     if (detailEl.hidden || !detail.word) return;
     screen.style.setProperty('--word-size', wordSize(detail.word) + 'px');
-    const y = arrowY(); if (y) detailEl.style.setProperty('--arrow-y', y + 'px');
+    placeWord();
   };
   new ResizeObserver(() => requestAnimationFrame(syncArrow)).observe(detailEl);
   if (document.fonts) {
